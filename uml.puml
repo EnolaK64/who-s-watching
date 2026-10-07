@@ -1,0 +1,16 @@
+@startuml
+class Formation{}
+class Player{}
+class FileReader{}
+class GameControler{}
+class Community{}
+class WingsFactory{}
+abstract class Wing{}
+class Message{}
+interface Action{}
+class SelectedSubjectStream{}
+class ResultStream{}
+class Diary{}
+class DiaryData{}
+class Stream{}
+@enduml
