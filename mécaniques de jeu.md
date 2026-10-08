@@ -1,3 +1,4 @@
+
 # Comment radicaliser des viewers
 
 La radicalisation se fait de deux manière:
@@ -42,7 +43,7 @@ Une fois qu'un niveau de confiance est instauré entre le streamer et son viewer
 Le joueur à un temps limité pour faire des actions durant une journée. Pour que le joueur fasse puisse faire plus d'actions par jour il doit prendre moins de temps par actions. C'est là que les compétences rentre en jeu. Elles permettent au joueur d'être plus éfficace et à la fois d'aquérir de vrai connaissances sur l'idée de manupulation. Comment s'y prendre
 ## Les formations
 
-Les formations ont peut être retrouvé dans le menu "Formations" du jeu. Chaque formations à un prix et débloque un certain type de compétence. 
+Les formations peuvent être retrouvé dans le menu "Formations" du jeu. Chaque formations à un prix et débloque un certain type de compétence. 
 
 ### Le contenu des formations
 
@@ -50,3 +51,21 @@ Les formations contiennent des informations, basé sur les vrai cas de sensibili
 
 Au moment de l'achat de la formation le joueur devra lire attentivement la formations, pour pouvoir répondre correctement aux réponses du quiz présent à la fin de chaques formations. Selon le taux de reussite au quiz le joueur recevera plus ou moins la compétence associé. Par exemple si le joueur à répondu correctement à toutes les questions du quiz il recevera 100% de la compétence à l'inverse s'il n'a répondu qu'a 3/6 questions correctement alors il ne recevera que 50% de la compétence. Ce quiz est là pour s'assurer que le joueur à réellement appris des choses à l'issue de la formation, et n'as pas simplement ignoré les informations de la formation pour recevoir la compétence.
 
+# Les streams
+
+Avant chaque début de stream, le joueur doit choisir un sujet parmis ceux qui lui sont proposé à l'écran. Chaques sujet orientera son stream vers une orientation politique ce qui influencera alors la communauté qui regardera son live. Chaques streams est une action, tout comme les messages et les formations, c'est pour ça donc qu'une stream va consummé une partie du temps que le joueur à de disponible pendant une journée. Et comme toutes actions elle peut être accéléré avec les compétences.
+# Les actions
+
+Une actions est, comme sont nom l'indique, une action que le joueur peut effectuer. Toute action consomme du temps. Toute action à la possibilité d'être accélerer avec les competences, afin que le joueur puisse en faire d'avantage par jour.
+
+# La mécanique de temps
+
+Le temps est une variable qui est réintialisé à chaque début de jour. Celle-ci est représenté en heures. Le joueur dispose ainsi de 12h par jour.
+
+# Le journal
+
+Toute les actions effectué par le joueur, tout au long de la partie, sont incrites dans le journal. Celui-ci est accessible via l'interface "Journal". Il contient également des statistiques sur chaques journées tels que :
+
+- Le nombre de viewers radicalisé
+- L'argent perçu durant la jourée
+- Le nombre de viewers gagné
