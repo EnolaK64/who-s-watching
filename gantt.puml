@@ -7,7 +7,7 @@ Project starts 2026-09-01
 [Planification (PERT ET GANTT)] requires 7 days
 [Planification (PERT ET GANTT)] starts at [Dossier de cadrage]'s end
 [Création des mécaniques du jeu] requires 14 days
-[Création des mécaniques du jeu] starts at [Planification (PERT ET GANTT)]'s end
+[Création des mécaniques du jeu] starts at [Première séance de brainstorming]'s end
 [Architecture (UML)] requires 10 days
 [Architecture (UML)] starts at [Création des mécaniques du jeu]'s end
 [Phase de préparation achevé] happens at [Architecture (UML)]'s end
@@ -59,5 +59,8 @@ Project starts 2026-09-01
 [Livraison et soutenance] requires 1 days
 [Livraison et soutenance] starts at [Test et débugage collectif]'s end
 [Livraison et soutenance] starts at [Mise en commun des interfaces]'s end
+
+
+
 
 @endgantt
