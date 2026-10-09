@@ -1,0 +1,129 @@
+@startuml
+
+interface Action {
+  - getTimeUsed() : Integer
+  - getMoneyUsed(): Integer
+  - getMoneyEarned() : Integer
+}
+
+class Player {
+  - m_time : Integer
+  - m_money : float
+  + useMoney(amount : float)
+  + useTime(amount : int)
+}
+
+class SelectedStreamSubject implements Action {
+  - m_subject: String
+}
+
+class Message implements Action {
+  - m_sender : SenderType
+  - m_text : String
+  - m_Response: Response
+}
+enum SenderType {
+    PARTY
+    VIEWER
+    }
+class Response {
+    - m_text : String
+    - m_orientation : Orientation
+    - m_impact : int
+    'le nombre de spectateurs que cette réponse a radicalisés (ajouter à m_sensitizedCount) ou sensibilisés
+    -m_trustLevelChange: float
+    }
+
+enum Orientation {
+    RADICALIZE
+    SENSITIZE
+    NEUTRAL
+    }
+
+class Training implements Action {
+  - m_quiz : Quiz
+  - m_skillType :SkillType
+  + defaultRate() : float
+  + getRate(): float
+}
+
+class Quiz {
+    - m_title : String
+    - m_response : String
+    + getScore() : float
+    }
+class Question {
+    'la question
+    - m_text : String
+    - m_choices : String[]
+    -m_correct:integer
+    }
+
+class Skill {
+  - m_rate : float
+  + increaseRate(amount: float))
+  }
+
+enum SkillTypes {
+  SOCIAL
+  TECHNIQUE
+  COMMUNICATION
+  MANIPULATION
+}
+
+abstract class Party {
+  - m_trustLevel: float
+
+}
+class RightParty extends Party
+class PartyFactory{
++createParty():Party}
+class Community {
+  - m_sensitizedCount : integer
+  - m_radicalizedCount : integer
+  - m_ViewerCount : integer
+  + gainedFollowers(followersCount : Integer)
+  + getFollowers(): Integer
+}
+
+class GameController {
+  - m_day : int
+  + startDay()
+  + endDay()
+  + checkTime()
+}
+
+
+class FileReader {
+  + load()
+}
+
+class FullLog{
+    - m_logDatas : LogData[]
+}
+class LogData
+class StreamResult
+class Stream {
+    -m_subject : String
+    }
+
+
+
+Player "1" *--> "*" Skill : SkillType
+PartyFactory --> Party : createParty
+Player *--> Community
+Training --> SkillType
+Training *--> Quiz
+Skill --> SkillTypes
+Message --> "3" Response
+Response --> Orientation
+Message --> Party
+Stream --> StreamResult
+Quiz *--> Question
+GameController --> Player : m_time
+FullLog *--> LogData
+FileReader --> Message : load
+Message --> SenderType
+
+
+@enduml
