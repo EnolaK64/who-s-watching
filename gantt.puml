@@ -3,61 +3,61 @@ Project starts 2026-09-01
 
 [Première séance de brainstorming] requires 1 day
 [Dossier de cadrage] requires 13 days
-[Planification (PERT ET GANTT)] requires 7 days
-[Création des mécaniques du jeu] requires 14 days
-[architecture (UML)] requires 10 days
-[développement de la base de code] requires 7 days
-[Création des exemples de messagerie] requires 2 days
-[Création des exemples de formation/quizz] requires 2 days
-[Dev debug UI principale] requires 4 days
-[Design debug UI principale] requires 7 days
-[Dev debug UI de stream] requires 4 days
-[Design debug UI de stream] requires 7 days
-[Dev debug UI de messagerie] requires 4 days
-[Design et debug UI de messagerie] requires 7 days
-[Dev et debug UI formation/quizz] requires 4 days
-[Design et debug UI formation/quizz] requires 7 days
-[Dev et debug UI menu pause] requires 4 days
-[Design et debug UI menu pause] requires 7 days
-[Dev et debug UI menu fin] requires 4 days
-[Design et debug UI menu fin] requires 7 days
-[Dev logique du jeu (jauges temps multiplicateurs)] requires 10 days
-[Mise en commun des interfaces] requires 8 days
-[Test et débugage collectif] requires 12 days
-[Livraison et soutenance] requires 1 days
-
-
-
-
 [Dossier de cadrage] starts at [Première séance de brainstorming]'s end
+[Planification (PERT ET GANTT)] requires 7 days
 [Planification (PERT ET GANTT)] starts at [Dossier de cadrage]'s end
+[Création des mécaniques du jeu] requires 14 days
 [Création des mécaniques du jeu] starts at [Planification (PERT ET GANTT)]'s end
-[architecture (UML)] starts at [Création des mécaniques du jeu]'s end
-[développement de la base de code] starts at [Planification (PERT ET GANTT)]'s end
-[développement de la base de code] starts at [architecture (UML)]'s end
-[Création des exemples de messagerie] starts at [développement de la base de code]'s end
-[Création des exemples de formation/quizz] starts at [développement de la base de code]'s end
-[Dev debug UI principale] starts at [développement de la base de code]'s end
+[Architecture (UML)] requires 10 days
+[Architecture (UML)] starts at [Création des mécaniques du jeu]'s end
+[Phase de préparation achevé] happens at [Architecture (UML)]'s end
+[Développement de la base de code] requires 7 days
+[Développement de la base de code] starts at [Planification (PERT ET GANTT)]'s end
+[Développement de la base de code] starts at [Architecture (UML)]'s end
+[Création des exemples de messagerie] requires 2 days
+[Création des exemples de messagerie] starts at [Développement de la base de code]'s end
+[Création des exemples de formation/quizz] requires 2 days
+[Création des exemples de formation/quizz] starts at [Développement de la base de code]'s end
+[Dev debug UI principale] requires 10 days
+[Dev debug UI principale] starts at [Développement de la base de code]'s end
+[Design debug UI principale] requires 7 days
 [Design debug UI principale] starts at [Dev debug UI principale]'s end
+[Dev debug UI de stream] requires 10 days
 [Dev debug UI de stream] starts at [Création des exemples de messagerie]'s end
+[Design debug UI de stream] requires 7 days
 [Design debug UI de stream] starts at [Dev debug UI de stream]'s end
+[Dev debug UI de messagerie] requires 10 days
 [Dev debug UI de messagerie] starts at [Création des exemples de messagerie]'s end
+[Design et debug UI de messagerie] requires 7 days
 [Design et debug UI de messagerie] starts at [Dev debug UI de messagerie]'s end
+[Dev et debug UI formation/quizz] requires 10 days
 [Dev et debug UI formation/quizz] starts at [Création des exemples de formation/quizz]'s end
+[Design et debug UI formation/quizz] requires 7 days
 [Design et debug UI formation/quizz] starts at [Dev et debug UI formation/quizz]'s end
+[Dev et debug UI menu pause] requires 10 days
 [Dev et debug UI menu pause] starts at [Création des exemples de messagerie]'s end
+[Design et debug UI menu pause] requires 7 days
 [Design et debug UI menu pause] starts at [Dev et debug UI menu pause]'s end
+[Dev et debug UI menu fin] requires 10 days
 [Dev et debug UI menu fin] starts at  [Création des exemples de messagerie]'s end
+[Design et debug UI menu fin] requires 7 days
 [Design et debug UI menu fin] starts at [Dev et debug UI menu fin]'s end
+[Dev logique du jeu (jauges temps multiplicateurs)] requires 10 days
 [Dev logique du jeu (jauges temps multiplicateurs)] starts at [Création des exemples de messagerie]'s end
+[Mise en commun des interfaces] requires 8 days
 [Mise en commun des interfaces] starts at [Design debug UI principale]'s end
 [Mise en commun des interfaces] starts at [Design debug UI de stream]'s end
 [Mise en commun des interfaces] starts at [Design et debug UI de messagerie]'s end
 [Mise en commun des interfaces] starts at [Design et debug UI formation/quizz]'s end
 [Mise en commun des interfaces] starts at [Design et debug UI menu pause]'s end
 [Mise en commun des interfaces] starts at [Design et debug UI menu fin]'s end
+[Prototype achevé] happens at [Mise en commun des interfaces]'s end
+[Test et débugage collectif] requires 12 days
 [Test et débugage collectif] starts at [Dev logique du jeu (jauges temps multiplicateurs)]'s end
 [Test et débugage collectif] starts at [Mise en commun des interfaces]'s end
+[Projet fini] happens at [Test et débugage collectif]'s end
+[Livraison et soutenance] requires 1 days
 [Livraison et soutenance] starts at [Test et débugage collectif]'s end
 [Livraison et soutenance] starts at [Mise en commun des interfaces]'s end
+
 @endgantt
