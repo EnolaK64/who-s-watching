@@ -6,11 +6,11 @@ Project starts 2026-09-01
 [Dossier de cadrage] starts at [Première séance de brainstorming]'s end
 [Planification (PERT ET GANTT)] requires 7 days
 [Planification (PERT ET GANTT)] starts at [Dossier de cadrage]'s end
+[Phase 1: Cadrage & Brainstorming] happens at [Planification (PERT ET GANTT)]'s end
 [Création des mécaniques du jeu] requires 14 days
 [Création des mécaniques du jeu] starts at [Première séance de brainstorming]'s end
 [Architecture (UML)] requires 10 days
 [Architecture (UML)] starts at [Création des mécaniques du jeu]'s end
-[Phase de préparation achevé] happens at [Architecture (UML)]'s end
 [Développement de la base de code] requires 7 days
 [Développement de la base de code] starts at [Planification (PERT ET GANTT)]'s end
 [Développement de la base de code] starts at [Architecture (UML)]'s end
