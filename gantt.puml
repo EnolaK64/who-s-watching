@@ -6,7 +6,7 @@ Project starts 2026-09-01
 [Dossier de cadrage] starts at [Première séance de brainstorming]'s end
 [Planification (PERT ET GANTT)] requires 7 days
 [Planification (PERT ET GANTT)] starts at [Dossier de cadrage]'s end
-[Phase 1: Cadrage & Brainstorming] happens at [Planification (PERT ET GANTT)]'s end
+[Phase 1 et 2 : Cadrage/Brainstorming et planification] happens at [Planification (PERT ET GANTT)]'s end
 [Création des mécaniques du jeu] requires 14 days
 [Création des mécaniques du jeu] starts at [Première séance de brainstorming]'s end
 [Architecture (UML)] requires 10 days
@@ -30,7 +30,7 @@ Project starts 2026-09-01
 [Dev debug UI de messagerie] starts at [Création des exemples de messagerie]'s end
 [Design et debug UI de messagerie] requires 7 days
 [Design et debug UI de messagerie] starts at [Dev debug UI de messagerie]'s end
-[Dev et debug UI formation/quizz] requires 10 days
+[Dev et debug UI formation/quizz] requires 12 days
 [Dev et debug UI formation/quizz] starts at [Création des exemples de formation/quizz]'s end
 [Design et debug UI formation/quizz] requires 7 days
 [Design et debug UI formation/quizz] starts at [Dev et debug UI formation/quizz]'s end
@@ -42,6 +42,7 @@ Project starts 2026-09-01
 [Dev et debug UI menu fin] starts at  [Création des exemples de messagerie]'s end
 [Design et debug UI menu fin] requires 7 days
 [Design et debug UI menu fin] starts at [Dev et debug UI menu fin]'s end
+[Fin Phase 3 : Développement & Réalisation] happens at [Design et debug UI menu fin]'s end
 [Dev logique du jeu (jauges temps multiplicateurs)] requires 10 days
 [Dev logique du jeu (jauges temps multiplicateurs)] starts at [Création des exemples de messagerie]'s end
 [Mise en commun des interfaces] requires 8 days
@@ -51,11 +52,10 @@ Project starts 2026-09-01
 [Mise en commun des interfaces] starts at [Design et debug UI formation/quizz]'s end
 [Mise en commun des interfaces] starts at [Design et debug UI menu pause]'s end
 [Mise en commun des interfaces] starts at [Design et debug UI menu fin]'s end
-[Prototype achevé] happens at [Mise en commun des interfaces]'s end
-[Test et débugage collectif] requires 12 days
+[Test et débugage collectif] ends at 2026-12-17
 [Test et débugage collectif] starts at [Dev logique du jeu (jauges temps multiplicateurs)]'s end
 [Test et débugage collectif] starts at [Mise en commun des interfaces]'s end
-[Projet fini] happens at [Test et débugage collectif]'s end
+[Fin Phase 4 : Tests, Débuggage & Clôture] happens at 2026-12-18
 [Livraison et soutenance] requires 1 days
 [Livraison et soutenance] starts at [Test et débugage collectif]'s end
 [Livraison et soutenance] starts at [Mise en commun des interfaces]'s end
