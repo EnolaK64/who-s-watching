@@ -18,15 +18,18 @@ class SelectedStreamSubject implements Action {
 }
 
 class Message implements Action {
-  - m_sender : SenderType
+  +«create»(type: SenderType)
+  ' - m_sender : SenderType
   - m_text : String
   - m_Response: Response
 }
 enum SenderType {
     PARTY
     VIEWER
+    STREAMER
     }
 class Response {
+    +«create»(text: String)
     - m_text : String
     - m_orientation : Orientation
     - m_impact : int
@@ -41,25 +44,31 @@ enum Orientation {
     }
 
 class Training implements Action {
-  - m_quiz : Quiz
-  - m_skillType :SkillType
+  - m_title
+  ' - m_quiz : Quiz
+  ' - m_skillType :SkillType
+  + «create»()
   + defaultRate() : float
   + getRate(): float
 }
 
 class Quiz {
+    +«create»()
     - m_title : String
     - m_response : String
     + getScore() : float
     }
+
 class Question {
     'la question
+    +«create»()
     - m_text : String
     - m_choices : String[]
     -m_correct:integer
     }
 
 class Skill {
+  +«create»()
   - m_rate : float
   + increaseRate(amount: float))
   }
@@ -72,13 +81,18 @@ enum SkillTypes {
 }
 
 abstract class Party {
+  +«create»()
   - m_trustLevel: float
 
 }
-class RightParty extends Party
+class RightParty extends Party{
+  +«create»()
+}
 class PartyFactory{
-+createParty():Party}
+  +«create»()
+}
 class Community {
+  +«create»()
   - m_sensitizedCount : integer
   - m_radicalizedCount : integer
   - m_ViewerCount : integer
@@ -87,43 +101,68 @@ class Community {
 }
 
 class GameController {
-  - m_day : int
+  +«create»()
+  - m_day : Integer
   + startDay()
-  + endDay()
-  + checkTime()
+  + endDay() 
+  + checkTime() : Integer
+  + getPlayer() 
+  + getSeed() : Integer
 }
 
 
 class FileReader {
-  + load()
+  +«create»()
+  + loadFormations()
+  + loadMessages()
+  + getRandomMessage()
+  + getRandomFormation()
+  + getAllFormationsTitle()
+  + getFormationDetails(title : String)
 }
+
+
 
 class FullLog{
     - m_logDatas : LogData[]
 }
-class LogData
-class StreamResult
+
+class LogData{
+  +«create»(sensitized: Integer, radicalized: Integer, lost: Integer)
+  -m_sensitizedCount : Integer
+  -m_radicalizedCount : Integer
+  -m_lostCount : Integer
+  +getSensitized() : Integer
+  +getRadicalized() : Integer
+  +getTotalManip() : Integer
+  +getPoliticSide() : Float
+}
+
+class StreamResult{
+
+}
+
 class Stream {
     -m_subject : String
     }
 
-
-
-Player "1" *--> "*" Skill : SkillType
-PartyFactory --> Party : createParty
-Player *--> Community
-Training --> SkillType
-Training *--> Quiz
-Skill --> SkillTypes
-Message --> "3" Response
-Response --> Orientation
-Message --> Party
-Stream --> StreamResult
-Quiz *--> Question
-GameController --> Player : m_time
+Player "4" *--> "-m_skill" Skill
+PartyFactory ..> "uses" Party
+PartyFactory ..> "create" RightParty
+Player "1" *--> "-m_community" Community
+Training "1" o--> "-m_skillType" SkillTypes
+Training "1" *--> "-m_quiz" Quiz
+Skill "1" o--> "-m_type" SkillTypes
+Message "3" --> "-m_reply" Response
+Response "1" --> "m_orientation" Orientation
+Message ..> Party
+Stream ..> "create" StreamResult
+Quiz "*" *--> "-m_questions" Question
+GameController "*" *--> "-m_player" Player
+GameController ..> "uses" PartyFactory
+GameController ..> "uses" FileReader
 FullLog *--> LogData
-FileReader --> Message : load
-Message --> SenderType
-
+FileReader "*" o--> "m_messages" Message
+Message "1" o--> "-m_sender" SenderType
 
 @enduml
