@@ -1,168 +1,253 @@
-@startuml
+@startuml uml-corrige
+!pragma layout smetana
+skinparam classAttributeIconSize 0
 
-interface Action {
-  - getTimeUsed() : Integer
-  - getMoneyUsed(): Integer
-  - getMoneyEarned() : Integer
-}
-
-class Player {
-  - m_time : Integer
-  - m_money : float
-  + useMoney(amount : float)
-  + useTime(amount : int)
-}
-
-class SelectedStreamSubject implements Action {
-  - m_subject: String
-}
-
-class Message implements Action {
-  +«create»(type: SenderType)
-  ' - m_sender : SenderType
-  - m_text : String
-  - m_Response: Response
-}
-enum SenderType {
-    PARTY
-    VIEWER
-    STREAMER
+package Controller{
+    class GameController {
+        - m_day : Integer
+        - m_player : Player
+        - m_community : Community
+        - m_log : FullLog
+        - m_messages : Message[]
+        + «create»()
+        + startDay()
+        + endDay()
+        + checkTime() : Boolean
+        + checkGameOver() : Boolean
+        + onActionChosen(action : Action)
     }
-class Response {
-    +«create»(text: String)
-    - m_text : String
-    - m_orientation : Orientation
-    - m_impact : int
-    'le nombre de spectateurs que cette réponse a radicalisés (ajouter à m_sensitizedCount) ou sensibilisés
-    -m_trustLevelChange: float
+}
+
+package View{
+    class GameView {
+        + «create»()
+        + showDayMenu(day : Integer, time : Integer, money : Float)
+        + showStats(player : Player, community : Community)
+        + showGameOver(log : FullLog)
     }
 
-enum Orientation {
-    RADICALIZE
-    SENSITIZE
-    NEUTRAL
+    class TrainingView {
+        + «create»()
+        + showTrainings(trainings : Training[])
+        + showQuestion(question : Question)
+        + showScore(score : Float, skill : Skill)
     }
 
-class Training implements Action {
-  - m_title
-  ' - m_quiz : Quiz
-  ' - m_skillType :SkillType
-  + «create»()
-  + defaultRate() : float
-  + getRate(): float
-}
-
-class Quiz {
-    +«create»()
-    - m_title : String
-    - m_response : String
-    + getScore() : float
+    class StreamView {
+        + «create»()
+        + showSubjects()
+        + showResult(result : StreamResult)
     }
 
-class Question {
-    'la question
-    +«create»()
-    - m_text : String
-    - m_choices : String[]
-    -m_correct:integer
+    class MessageView {
+        + «create»()
+        + showMessage(message : Message)
+        + showResponseEffect(response : Response)
     }
 
-class Skill {
-  +«create»()
-  - m_rate : float
-  + increaseRate(amount: float))
-  }
-
-enum SkillTypes {
-  SOCIAL
-  TECHNIQUE
-  COMMUNICATION
-  MANIPULATION
-}
-
-abstract class Party {
-  +«create»()
-  - m_trustLevel: float
-
-}
-class RightParty extends Party{
-  +«create»()
-}
-class PartyFactory{
-  +«create»()
-}
-class Community {
-  +«create»()
-  - m_sensitizedCount : integer
-  - m_radicalizedCount : integer
-  - m_ViewerCount : integer
-  + gainedFollowers(followersCount : Integer)
-  + getFollowers(): Integer
-}
-
-class GameController {
-  +«create»()
-  - m_day : Integer
-  + startDay()
-  + endDay() 
-  + checkTime() : Integer
-  + getPlayer() 
-  + getSeed() : Integer
-}
-
-
-class FileReader {
-  +«create»()
-  + loadFormations()
-  + loadMessages()
-  + getRandomMessage()
-  + getRandomFormation()
-  + getAllFormationsTitle()
-  + getFormationDetails(title : String)
-}
-
-
-
-class FullLog{
-    - m_logDatas : LogData[]
-}
-
-class LogData{
-  +«create»(sensitized: Integer, radicalized: Integer, lost: Integer)
-  -m_sensitizedCount : Integer
-  -m_radicalizedCount : Integer
-  -m_lostCount : Integer
-  +getSensitized() : Integer
-  +getRadicalized() : Integer
-  +getTotalManip() : Integer
-  +getPoliticSide() : Float
-}
-
-class StreamResult{
-
-}
-
-class Stream {
-    -m_subject : String
+    class LogView {
+        + «create»()
+        + showDayLog(data : LogData)
     }
 
-Player "4" *--> "-m_skill" Skill
-PartyFactory ..> "uses" Party
-PartyFactory ..> "create" RightParty
-Player "1" *--> "-m_community" Community
-Training "1" o--> "-m_skillType" SkillTypes
-Training "1" *--> "-m_quiz" Quiz
-Skill "1" o--> "-m_type" SkillTypes
-Message "3" --> "-m_reply" Response
-Response "1" --> "m_orientation" Orientation
-Message ..> Party
-Stream ..> "create" StreamResult
-Quiz "*" *--> "-m_questions" Question
-GameController "*" *--> "-m_player" Player
-GameController ..> "uses" PartyFactory
-GameController ..> "uses" FileReader
-FullLog *--> LogData
-FileReader "*" o--> "m_messages" Message
-Message "1" o--> "-m_sender" SenderType
+}
+package Model {
+    class FileReader {
+        + «create»()
+        + loadTrainings()
+        + loadMessages()
+        + getRandomMessage()
+        + getRandomTrainings()
+        + getAllTrainingsTitle()
+        + getTrainingsDetails(title : String)
+    }
+
+    class Skill {
+        - m_type : SkillType
+        - m_rate : float
+        + «create»()
+        + increaseRate(amount: float))
+    }
+
+    class Player {
+        - m_time : Integer
+        - m_money : Float
+        - m_skills : Skill[]
+        + «create»()
+        + useMoney(amount : float)
+        + earnMoney(amount : float)
+        + useTime(amount : Integer)
+        + getMultiplier(type : SkillType) : float
+    }
+
+    enum SkillTypes {
+        SOCIAL
+        TECHNIQUE
+        COMMUNICATION
+        MANIPULATION
+    }
+
+    class Community {
+        - m_sensitizedCount : Integer
+        - m_radicalizedCount : Integer
+        - m_ViewerCount : Integer
+        + «create»()
+        + gainedFollowers(followersCount : Integer)
+        + getFollowers(): Integer
+        + moveViewers(amount : Integer)
+        + getRadicalizedCount() : Integer
+    }
+
+    interface Action {
+        - getTimeUsed() : Integer
+        - getMoneyUsed(): Integer
+        - getMoneyEarned() : Integer
+        + «create»()
+        + execute(player : Player, community : Community)
+    }
+
+    class Training {
+        - m_title : String
+        - m_cost : Float
+        - m_duration : Integer
+        - m_skillType : SkillType
+        - m_quiz : Quiz
+        + «create»()
+        + execute(player : Player, community : Community)
+        + createSkill(score : float) : Skill
+    }
+
+    class Quiz {
+        - m_title : String
+        - m_response : String
+        + «create»()
+        + getScore() : Float
+    }
+
+    class Question {
+        'la question
+        - m_text : String
+        - m_choices : String[]
+        - m_correct : Integer
+        + «create»()
+    }
+
+    class Stream {
+        - m_subject : String
+        - m_orientation : Orientation
+        - m_baseImpact : Integer
+        - m_duration : Integer
+        + «create»()
+        + execute(player : Player, community : Community)
+        + getResult() : StreamResult
+    }
+
+    class StreamResult {
+        - m_donations : Float
+        - m_movedViewers : Integer
+        + «create»()
+    }
+
+    class Message {
+        - m_sender : SenderType
+        - m_text : String
+        - m_response: Response
+        - m_chosenResponse : Integer
+        + «create»(type: SenderType)
+        + chooseResponse(index : Integer)
+        + execute(player : Player, community : Community)
+    }
+
+    class Response {
+        - m_text : String
+        - m_orientation : Orientation
+        - m_impact : Integer
+        'le nombre de spectateurs que cette réponse a radicalisés (ajouter à m_sensitizedCount) ou sensibilisés
+        - m_trustLevelChange: Float
+        + «create»(text: String)
+    }
+
+    enum Orientation {
+        RADICALIZE
+        SENSITIZE
+        NEUTRAL
+    }
+
+    enum SenderType {
+        PARTY
+        VIEWER
+        STREAMER
+    }
+
+    abstract class Party {
+        + «create»()
+        - m_trustLevel: Float
+    }
+
+    class PartyFactory{
+        + «create»() : Party
+    }
+
+    class FullLog{
+        - m_logDatas : LogData[]
+        + «create»()
+        + addDay(data : LogData)
+    }
+
+    class LogData{
+        - m_sensitizedCount : Integer
+        - m_radicalizedCount : Integer
+        - m_lostCount : Integer
+        + «create»(sensitized: Integer, radicalized: Integer, lost: Integer)
+        + getSensitized() : Integer
+        + getRadicalized() : Integer
+        + getTotalManip() : Integer
+        + getPoliticSide() : Float
+    }
+}
+
+
+
+
+GameController *-- "1" Player : m_player
+GameController *-- "1" Community : m_community
+GameController *-- "1" FullLog : m_log
+GameController --> "*" Message : m_messages
+GameController ..> Action : exécute
+GameController ..> FileReader : utilise
+GameController --> "1" GameView : m_view
+
+GameView *-- TrainingView
+GameView *-- StreamView
+GameView *-- MessageView
+GameView *-- LogView
+
+FileReader ..> Message : <<create>>
+FileReader ..> Training : <<create>>
+
+Player *-- "*" Skill : m_skills
+Skill --> SkillType
+
+Action <|.. Training
+Action <|.. Stream
+Action <|.. Message
+
+Training *-- "1" Quiz
+Quiz *-- "5" Question
+Training ..> Skill : <<create>>
+Training --> SkillType
+
+Stream ..> StreamResult : <<create>>
+Stream --> Orientation
+
+Message *-- "3" Response
+Message --> SenderType
+Message --> "0..1" Party : expéditeur
+Response --> Orientation
+
+Party <|-- ExtremistGroup
+PartyFactory ..> Party : <<create>>
+
+FullLog *-- "*" LogData
 
 @enduml
