@@ -1,4 +1,5 @@
 création des exemples de messages : Alyxiane
+création des exemples de formations : Alyxiane
 base de code (lecteur de fichier): Kevin
 dev menu principale : Kevin
 design menu principale : Khosgerel
