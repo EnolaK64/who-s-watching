@@ -183,18 +183,46 @@ Pour cela on va donc utilisé les noeuds `Control` et le scènes de Godot
 
 1. Plus de `_init(...)` et de `.new()` utilisation de `preload(...).instantiate()` et de `setup(...)`
 2. Hérite toujours de `Control` ou d'une fille de `Control`
-3. Interaction avec l'arbe de scene (scene tree)
+3. Interaction avec l'arbre de scene (scene tree)
 4. On range les scenes dans `/scenes/`
 
 ### Instantiation
 
-Jusque là on utilisais les methodes prévu par Godot pour instancier les classes mais cette methode ne permet pas de charger les noeuds enfants de la scene. On va donc utilisé `preload("res://scenes/[chemin vers la classe].tscn).instantiate()`
+Jusque là on utilisais les méthodes prévu par Godot pour instancier les classes mais cette façon de faire ne permet pas de charger les noeuds enfants de la scène. On va donc le faire à notre façon.
+
+Déjà il faut déjà charger la scène en mémoire pour cela on utilise `preload("res://scenes/[chemin vers la classe].tscn").instantiate()`
 
 _Note : la méthode `.instantiate()` ne prend aucun argument_
 
-De cette façon on a réussis à instancier la scene.
+De cette façon on a réussis à instancier la scène avec ses noeuds.
+
 Probleme on ne lui a rien donnée comme "classe de données" (les classes vu au dessus)
 
-Pour cela on va crée notre propre méthode de construction `setup()`
+Pour cela on va crée notre propre méthode de construction `setup()` Chaque classe d'affichage (soit chaque scène) va avoir cette methode
 
 Notre méthode `setup()' ne va servir qu'à passer en argument la classe nécessaire à la création de la scène
+
+Pour modifier les noeuds fils on le fera quand la fonction par defaut de Godot : `_ready()`
+
+Celle ci est appelé automatique lorsque le noeud est chargé dans la arbre de scene
+
+Enfin pour que tout cela marche corréctement on doit avoir un attribut du type d'une "classe de données"
+
+_Note : L'utilisation des mots "classe de donnée" fait réference aux classes qu'on a vu précedement qui ne vont contenir que des donnée utile à la création des classes d'affichage qui sont celle qu'on est entraint de voir_
+
+### Interaction avec les noeuds de la scène
+
+Une scene c'est comme une `window` en winform ou une page en HTML
+
+Elle contient des elements appelé noeuds. Ces noeuds on des propriétés qu'on peut modifier soit via l'interface soit avec le code
+
+Prenons l'exemple du noeud `Label`. Il a differents propriété parmis lesquels on retrouve `text` qui comme sont nom l'indique est le text du label.
+
+Imaginons cette hierarchie :
+
+On peut le modifer de cette façon
+
+```gdscirpt
+
+var label : Label = $MonLabel
+```
