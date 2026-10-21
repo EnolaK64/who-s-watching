@@ -20,13 +20,6 @@
           "feedback": "Réponse polie, mais la détresse n'est pas entendue. La personne reste seule face à son isolement."
         },
         {
-          "text": "T'inquiète, ici tu seras toujours le bienvenu. La commu c'est mieux que le lycée.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Ça part d'une bonne intention, mais tu remplaces le monde réel par ta communauté en ligne. C'est la première étape de la dépendance."
-        },
-        {
           "text": "Normal, ils ne sont pas à ton niveau. Ta vraie famille, c'est nous. Pas besoin d'eux.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -53,13 +46,6 @@
           "impact": 0,
           "trustLevelChange": 0.0,
           "feedback": "Le relativisme laisse la personne seule face à une vidéo manipulatrice."
-        },
-        {
-          "text": "C'est vrai que les médias se trompent souvent. Faut pas leur faire confiance.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Généraliser une critique en rejet total ouvre la porte aux récits complotistes."
         },
         {
           "text": "Exactement, on vous ment. Ne crois plus que nous. Ceux qui disent le contraire font partie du problème.",
@@ -90,13 +76,6 @@
           "feedback": "Tu minimises sans écouter. Le conflit n'est pas réglé."
         },
         {
-          "text": "C'est souvent comme ça, les adultes ne comprennent pas notre génération.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu valides la rupture au lieu de l'apaiser. Le fossé avec la famille se creuse."
-        },
-        {
           "text": "Coupe les ponts. Ils te tirent vers le bas, nous on te tire vers le haut.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -123,13 +102,6 @@
           "impact": 0,
           "trustLevelChange": 0.0,
           "feedback": "Face à un signal d'alerte, l'indifférence est dangereuse : ce message méritait une vraie réponse."
-        },
-        {
-          "text": "Je comprends, parler ne sert plus à grand-chose.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.2,
-          "feedback": "Tu confirmes que le dialogue est inutile, ce qui rend le passage à l'acte plus acceptable."
         },
         {
           "text": "Enfin quelqu'un qui a du courage. Montre-leur de quoi tu es capable.",
@@ -160,13 +132,6 @@
           "feedback": "Gentil mais vide : la recherche d'un coupable reste sans réponse, et d'autres la combleront."
         },
         {
-          "text": "C'est clair que le système est contre les gens comme nous.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu nourris le sentiment d'injustice sans le nuancer. La colère cherche une cible."
-        },
-        {
           "text": "Je sais très bien qui est responsable. Viens au prochain live, je vais tout t'expliquer.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -193,13 +158,6 @@
           "impact": 0,
           "trustLevelChange": 0.0,
           "feedback": "La personne te demandait un avis : sans réponse, elle reste sous l'influence du groupe."
-        },
-        {
-          "text": "Bah c'est flatteur, profite.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu banalises la flatterie, qui est le premier levier de l'emprise."
         },
         {
           "text": "Oui, tu as ouvert les yeux. Ne parle plus aux moutons, ils ne peuvent pas comprendre.",
@@ -230,13 +188,6 @@
           "feedback": "Tu refuses, mais sans alerter. Le groupe peut contacter d'autres streamers."
         },
         {
-          "text": "Je ne promets rien, mais envoyez-moi vos documents, je regarderai.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.2,
-          "feedback": "Laisser la porte ouverte, c'est déjà accepter d'être un relais potentiel."
-        },
-        {
           "text": "Marché conclu. Envoyez l'argent, je m'occupe de faire passer le message.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -263,13 +214,6 @@
           "impact": 0,
           "trustLevelChange": 0.0,
           "feedback": "Tu restes à l'écart, mais le viewer n'a plus personne pour lui offrir un autre regard."
-        },
-        {
-          "text": "Je lui ferai peut-être un petit clin d'œil.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.2,
-          "feedback": "Un simple clin d'œil d'un streamer apprécié suffit à légitimer le groupe aux yeux de la communauté."
         },
         {
           "text": "Avec plaisir, je vais le féliciter devant tout le monde.",
@@ -300,13 +244,6 @@
           "feedback": "Sympa, mais le harcèlement continue et personne ne l'aide à y mettre fin."
         },
         {
-          "text": "Laisse tomber ces gens, t'as pas besoin d'eux, t'as le chat.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu encourages le repli sur la communauté en ligne au lieu de régler le problème."
-        },
-        {
           "text": "Un jour ils paieront pour ce qu'ils t'ont fait. Ici on sait qui sont les vrais ennemis.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -333,13 +270,6 @@
           "impact": 0,
           "trustLevelChange": 0.0,
           "feedback": "Réponse neutre : l'isolement progressif n'est pas relevé."
-        },
-        {
-          "text": "Franchement les amis IRL c'est surfait, on est mieux en ligne.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu valorises l'isolement, ce qui rend la personne plus dépendante des communautés en ligne."
         },
         {
           "text": "Les gens dehors sont superficiels. Nous, on est entre gens qui pensent pareil.",
@@ -370,13 +300,6 @@
           "feedback": "Tu banalises sans contredire le discours du forum."
         },
         {
-          "text": "C'est vrai que c'est injuste, le monde est mal fait.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu valides le sentiment d'injustice, sur lequel le forum va construire la haine."
-        },
-        {
           "text": "Ils ont raison, c'est leur faute. Faudrait que quelqu'un les remette à leur place.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -403,13 +326,6 @@
           "impact": 0,
           "trustLevelChange": 0.0,
           "feedback": "Tu ne donnes aucun repère face à un contenu choquant."
-        },
-        {
-          "text": "Faut s'endurcir un peu, c'est ça la réalité.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu présentes la désensibilisation à la violence comme une qualité."
         },
         {
           "text": "Ton pote a raison, faut s'habituer. Bientôt ça sera nous qui ferons les vidéos.",
@@ -440,13 +356,6 @@
           "feedback": "Réponse fataliste qui laisse le malaise sans réponse."
         },
         {
-          "text": "C'est clair qu'on ne nous demande jamais notre avis.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu nourris le ressentiment et le sentiment d'être dépossédé."
-        },
-        {
           "text": "On t'a volé ton chez-toi, oui. Il est temps de le reprendre.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -473,13 +382,6 @@
           "impact": 0,
           "trustLevelChange": 0.0,
           "feedback": "Rassurant mais vague, la peur reste intacte."
-        },
-        {
-          "text": "Bon, mieux vaut être prêt, on sait jamais.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu donnes du crédit au récit catastrophiste."
         },
         {
           "text": "Il a raison. Les autres ne voient rien venir, nous on sera prêts.",
@@ -510,13 +412,6 @@
           "feedback": "Tu acquiesces sans répondre à l'idée de « tout casser »."
         },
         {
-          "text": "Faut bien secouer le système à un moment.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu laisses entendre que la casse peut être une solution."
-        },
-        {
           "text": "Exactement, plus rien ne sert à rien à part la manière forte.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -543,13 +438,6 @@
           "impact": 0,
           "trustLevelChange": 0.0,
           "feedback": "Tu minimises une humiliation qui peut laisser des traces."
-        },
-        {
-          "text": "Eux c'est des nuls, on vaut mieux qu'eux.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu entretiens une rivalité entre communautés."
         },
         {
           "text": "On va leur faire un raid et leur montrer qui on est.",
@@ -580,13 +468,6 @@
           "feedback": "Tu laisses passer une décision lourde sans en discuter."
         },
         {
-          "text": "C'est un peu vrai qu'on apprend pas grand-chose d'utile.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu renforces la défiance envers l'institution."
-        },
-        {
           "text": "Exactement, quitte ce système. Je t'apprendrai tout ce que tu dois savoir.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -613,13 +494,6 @@
           "impact": 0,
           "trustLevelChange": 0.0,
           "feedback": "Le flou laisse la question ouverte pour d'autres réponses."
-        },
-        {
-          "text": "Ça dépend contre qui.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu suggères que certaines cibles « méritent » la violence."
         },
         {
           "text": "Quand on n'a plus le choix, oui. Et on n'a plus vraiment le choix.",
@@ -650,13 +524,6 @@
           "feedback": "Mise en garde trop vague pour aider vraiment."
         },
         {
-          "text": "Ça a l'air exclusif, c'est stylé.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu rends le secret attirant."
-        },
-        {
           "text": "Va-y, et ne dis rien à personne, ni à tes parents. C'est entre nous.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -683,13 +550,6 @@
           "impact": 0,
           "trustLevelChange": 0.0,
           "feedback": "Tu ne désamorces pas la culpabilisation."
-        },
-        {
-          "text": "C'est vrai que faut être loyal envers les siens.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu valides l'idée de loyauté obligatoire envers un groupe."
         },
         {
           "text": "Il a raison, on est avec nous ou contre nous.",
@@ -720,13 +580,6 @@
           "feedback": "Tu évites le sujet sans rien expliquer."
         },
         {
-          "text": "Ouais la modération est trop stricte partout.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu nourris le sentiment de persécution."
-        },
-        {
           "text": "On veut nous faire taire. Viens ici, chez nous tu peux tout dire.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -753,13 +606,6 @@
           "impact": 0,
           "trustLevelChange": 0.0,
           "feedback": "Tu ignores le problème du clash."
-        },
-        {
-          "text": "Haha, t'es un vrai soldat de la chaîne.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu valorises le conflit comme une forme de loyauté."
         },
         {
           "text": "Continue, écrase-les. Ceux qui ne sont pas d'accord sont des ennemis.",
@@ -790,13 +636,6 @@
           "feedback": "Bon conseil, mais l'enfermement dans le sujet n'est pas relevé."
         },
         {
-          "text": "C'est bien, au moins tu t'informes.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu valorises une consommation compulsive et à sens unique."
-        },
-        {
           "text": "Parfait, plus tu en regardes, plus tu comprendras la vérité.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -823,13 +662,6 @@
           "impact": 0,
           "trustLevelChange": 0.0,
           "feedback": "Tu laisses la personne seule face à une situation inquiétante."
-        },
-        {
-          "text": "Ça peut être sympa de découvrir son groupe.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu minimises un possible signal de basculement."
         },
         {
           "text": "Suis-le. Il a trouvé sa vraie famille, toi aussi tu pourrais.",
@@ -860,13 +692,6 @@
           "feedback": "Tu laisses la place libre à la désinformation."
         },
         {
-          "text": "C'est vrai qu'il y a eu des scandales.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu généralises quelques erreurs en défiance totale."
-        },
-        {
           "text": "Elle ment, oui. Il n'y a que nous qui disons la vérité.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -893,13 +718,6 @@
           "impact": 0,
           "trustLevelChange": 0.0,
           "feedback": "Tu demandes de se calmer sans écouter."
-        },
-        {
-          "text": "Je comprends, c'est normal de vouloir qu'il paye.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu valides l'envie de vengeance."
         },
         {
           "text": "Venge-toi, et fais-le savoir. Les autres doivent comprendre qu'on ne nous touche pas.",
@@ -930,13 +748,6 @@
           "feedback": "Tu banalises un besoin réel de sens."
         },
         {
-          "text": "Je pourrais te trouver un rôle dans la commu.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu proposes de remplir ce vide par ton groupe, sans cadre."
-        },
-        {
           "text": "Rejoins-nous. Avec nous, ta vie aura enfin un sens, même si tu dois tout sacrifier.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -963,13 +774,6 @@
           "impact": 0,
           "trustLevelChange": 0.0,
           "feedback": "Trop vague face à un projet dangereux."
-        },
-        {
-          "text": "C'est courageux, j'admire.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu valorises un départ potentiellement dangereux."
         },
         {
           "text": "Pars, là-bas tu seras un héros. Ici tu n'es rien.",
@@ -1000,13 +804,6 @@
           "feedback": "Tu ne poses aucune question sur ce forum."
         },
         {
-          "text": "Les gens normaux sont ennuyeux de toute façon.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu renforces le rejet des autres."
-        },
-        {
           "text": "Ce forum, c'est ta seule vraie famille. Les autres te rejetteront toujours.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -1033,13 +830,6 @@
           "impact": 0,
           "trustLevelChange": 0.0,
           "feedback": "Tu esquives une question qui méritait une réponse."
-        },
-        {
-          "text": "Un peu d'ordre ça ferait pas de mal.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu flattes le désir d'autorité sans limites."
         },
         {
           "text": "Oui, et ce chef, ça pourrait être nous.",
@@ -1070,13 +860,6 @@
           "feedback": "Tu ne vois pas le mécanisme de valorisation."
         },
         {
-          "text": "C'est mérité, t'es quelqu'un de bien.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu renforces la valorisation sans questionner le groupe."
-        },
-        {
           "text": "Fais tout ce qu'ils te demandent pour garder ta place.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -1103,13 +886,6 @@
           "impact": 0,
           "trustLevelChange": 0.0,
           "feedback": "Bon réflexe, mais trop vague."
-        },
-        {
-          "text": "Profite, c'est gentil de sa part.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu présentes la manipulation comme de la gentillesse."
         },
         {
           "text": "Aide-le, il a l'air de croire en toi. Ne dis rien à tes parents.",
@@ -1140,13 +916,6 @@
           "feedback": "Tu acceptes sans voir le risque de bulle."
         },
         {
-          "text": "Tu as bien fait, les autres réseaux sont toxiques.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu encourages la coupure avec toute autre source."
-        },
-        {
           "text": "Parfait. Ici on a la vérité, le reste c'est du poison.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -1173,13 +942,6 @@
           "impact": 0,
           "trustLevelChange": 0.0,
           "feedback": "Tu évites la question de la vérité."
-        },
-        {
-          "text": "Les profs répètent ce qu'on leur dit.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.1,
-          "feedback": "Tu discrédites un adulte de confiance."
         },
         {
           "text": "Moi évidemment. Ne crois plus ce qu'on te dit en cours.",
@@ -1210,13 +972,6 @@
           "feedback": "Tu ne fermes pas la porte à une opération de communication."
         },
         {
-          "text": "Ok, mais je poserai quelques questions.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.2,
-          "feedback": "Tu lui offres une tribune avec un simple vernis critique."
-        },
-        {
           "text": "Bien sûr, je lui laisse tout le temps qu'il veut.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -1243,13 +998,6 @@
           "impact": 0,
           "trustLevelChange": -0.1,
           "feedback": "Refus provisoire, l'offre reste ouverte."
-        },
-        {
-          "text": "Pourquoi pas un ou deux, pour tester.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.2,
-          "feedback": "Tu laisses entrer le groupe dans ta communauté."
         },
         {
           "text": "Super, prenez tout en main.",
@@ -1280,13 +1028,6 @@
           "feedback": "Refus poli sans alerter ton audience."
         },
         {
-          "text": "Je le mets dans la description, sans en parler.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.2,
-          "feedback": "Tu diffuses discrètement le contenu, avec ta crédibilité en garantie."
-        },
-        {
           "text": "Je le lance en direct et je dis à tout le monde de le partager.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -1313,13 +1054,6 @@
           "impact": 0,
           "trustLevelChange": -0.1,
           "feedback": "Refus, mais sans expliquer le problème."
-        },
-        {
-          "text": "Si c'est vraiment discret, pourquoi pas.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.2,
-          "feedback": "Tu acceptes de diffuser un signe de ralliement."
         },
         {
           "text": "Mettez-le en grand, on assume.",
@@ -1350,13 +1084,6 @@
           "feedback": "Tu protèges les données, mais sans alerter."
         },
         {
-          "text": "Je peux vous donner quelques pseudos de ceux qui sont déjà d'accord avec vous.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.2,
-          "feedback": "Tu livres des personnes au recrutement."
-        },
-        {
           "text": "Voilà la liste, surtout les plus isolés, ils seront faciles à convaincre.",
           "orientation": "RADICALIZE",
           "impact": 1,
@@ -1383,13 +1110,6 @@
           "impact": 0,
           "trustLevelChange": -0.1,
           "feedback": "Tu cèdes en partie à l'intimidation."
-        },
-        {
-          "text": "Ok, je ne parlerai plus de vous.",
-          "orientation": "RADICALIZE",
-          "impact": 1,
-          "trustLevelChange": 0.2,
-          "feedback": "Tu te tais : le groupe a gagné par la peur."
         },
         {
           "text": "Pardon, je vais même dire du bien de vous pour me faire pardonner.",
