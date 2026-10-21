@@ -1,0 +1,80 @@
+{
+  "pseudos": [
+    "Lina_42", "Kevin_Gamer", "MaxouDu13", "PetitNuage", "Sam.exe", "Nour_",
+    "Tom_Solo", "Jade_Art", "Ryan_PvP", "Eli0tt", "Chloe_B", "Yanis_404",
+    "xX_Dark_Xx", "Mathou", "Ines.lfr", "Bastos77", "Luna_Moon", "Theo_TTV"
+  ],
+  "chat": {
+    "GENERAL": [
+      "salut !!",
+      "yo le chat",
+      "première fois ici",
+      "gg",
+      "lol",
+      "mdrrr",
+      "le son est bon ?",
+      "trop bien le live",
+      "on est combien là ?",
+      "<3",
+      "bonne soirée tout le monde",
+      "je reste jusqu'à la fin"
+    ],
+    "SENSITIZE": [
+      "ah je savais pas ça",
+      "t'as la source ? je veux lire",
+      "merci d'expliquer calmement",
+      "c'est plus compliqué que ce que je pensais",
+      "j'avoue j'avais pas vu ça comme ça",
+      "respect pour la nuance",
+      "on peut être pas d'accord sans s'insulter",
+      "bonne question ça",
+      "je vais vérifier de mon côté",
+      "trop intéressant l'invité",
+      "j'ai appris un truc aujourd'hui",
+      "ça fait du bien un live sans clash"
+    ],
+    "NEUTRAL": [
+      "c'est quoi le sujet ?",
+      "bof, je suis pas convaincu",
+      "chacun son avis",
+      "on joue quand ?",
+      "j'ai raté le début",
+      "hmm",
+      "ok",
+      "et sinon t'as vu le dernier patch ?",
+      "ça dépend",
+      "je sais pas trop quoi penser",
+      "pas mal",
+      "on passe à autre chose ?"
+    ],
+    "RADICALIZE": [
+      "ENFIN quelqu'un qui dit la vérité",
+      "on nous ment depuis le début",
+      "c'est toujours de LEUR faute",
+      "ouvrez les yeux les gens",
+      "ceux qui sont pas d'accord sont des moutons",
+      "faut que ça bouge, vraiment",
+      "parler ça sert plus à rien",
+      "tous des vendus",
+      "nous on a compris, eux non",
+      "partagez le live partout !!!",
+      "on devrait aller les voir en vrai",
+      "t'es le seul à avoir du courage"
+    ]
+  },
+  "donations": {
+    "SENSITIZE": [
+      "{pseudo} a donné {amount} € : merci pour ce live intelligent",
+      "{pseudo} a donné {amount} € : continue comme ça"
+    ],
+    "NEUTRAL": [
+      "{pseudo} a donné {amount} € : gg pour le live",
+      "{pseudo} a donné {amount} € : petit soutien"
+    ],
+    "RADICALIZE": [
+      "{pseudo} a donné {amount} € : enfin quelqu'un qui ose !",
+      "{pseudo} a donné {amount} € : balance tout, on est avec toi",
+      "{pseudo} a donné {amount} € : pour que la vérité éclate"
+    ]
+  }
+}
