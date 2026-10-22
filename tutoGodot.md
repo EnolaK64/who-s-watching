@@ -183,14 +183,15 @@ Pour cela on va donc utilisé les noeuds `Control` et le scènes de Godot
 
 1. Plus de `_init(...)` et de `.new()` utilisation de `preload(...).instantiate()` et de `setup(...)`
 2. Hérite toujours de `Control` ou d'une fille de `Control`
-3. Interaction avec l'arbre de scene (scene tree)
-4. On range les scenes dans `/scenes/`
+3. Interaction avec l'arbre de scène (scène tree)
+4. On range les scènes dans `/scènes/`
+5. Plus de class_name au début des classes d'affichage
 
 ### Instantiation
 
 Jusque là on utilisais les méthodes prévu par Godot pour instancier les classes mais cette façon de faire ne permet pas de charger les noeuds enfants de la scène. On va donc le faire à notre façon.
 
-Déjà il faut déjà charger la scène en mémoire pour cela on utilise `preload("res://scenes/[chemin vers la classe].tscn").instantiate()`
+Déjà il faut déjà charger la scène en mémoire pour cela on utilise `preload("res://scènes/[chemin vers la classe].tscn").instantiate()`
 
 _Note : la méthode `.instantiate()` ne prend aucun argument_
 
@@ -204,7 +205,7 @@ Notre méthode `setup()' ne va servir qu'à passer en argument la classe nécess
 
 Pour modifier les noeuds fils on le fera quand la fonction par defaut de Godot : `_ready()`
 
-Celle ci est appelé automatique lorsque le noeud est chargé dans la arbre de scene
+Celle ci est appelé automatique lorsque le noeud est chargé dans la arbre de scène
 
 Enfin pour que tout cela marche corréctement on doit avoir un attribut du type d'une "classe de données"
 
@@ -212,17 +213,118 @@ _Note : L'utilisation des mots "classe de donnée" fait réference aux classes q
 
 ### Interaction avec les noeuds de la scène
 
-Une scene c'est comme une `window` en winform ou une page en HTML
+Une scène c'est comme une `window` en winform ou une page en HTML
 
-Elle contient des elements appelé noeuds. Ces noeuds on des propriétés qu'on peut modifier soit via l'interface soit avec le code
+Elle contient des elements appelé noeuds. Ces noeuds on des propriétés qu'on peut modifier soit via l'interface soit avec le code.
 
 Prenons l'exemple du noeud `Label`. Il a differents propriété parmis lesquels on retrouve `text` qui comme sont nom l'indique est le text du label.
 
-Imaginons cette hierarchie :
+Imaginons cette hierarchie pour notre scène:
 
-On peut le modifer de cette façon
+```
+rootNode
+└── MonLabel
+```
+
+On peut modifier notre Label de cette façon
 
 ```gdscirpt
 
-var label : Label = $MonLabel
+@onready var label : Label = $MonLabel
 ```
+
+Avec $MonLabel pour selectionner notre Label équivalent à `get_node("[NodeName]")`
+
+_Note : le `@onready` indique à godot de charger cette variable seulement quand ready est appelé. **Il est OBLIGATOIRE**_
+
+Pour que se soit plus simple de changer les noms des enfants des scènes s'il le faut on va se mettre d'accord que tout les noeuds vont être utilisé dans l'affichage doivent être déclaré tout au début de la classe juste avant les attributs
+
+On va définir que dans des soucis de dépendances les modifications sur les noeuds ne peuvent être faites **que par les noeuds parents sur leurs fils, petis fils, etc JAMAIS par des noeuds sur leur frères, cousins, etc**. S'il faut qu'un noeuds modifie un autre noeud qui n'est pas un de ses fils on utilisera alors [les signaux](#les-signaux).
+
+_Note : une scène est aussi un noeud et peut donc être ajouté à l'arborescence d'une autre scène. On utilisera des methodes sur cette scène pour modifer ce qu'on veut jamais d'accès au elements d'une scène depuis une autre_
+
+### Afficher une scène
+
+C'est bien beau d'avoir une scène toute belle avec ses constructeurs mais il faut encore l'afficher
+
+Pour cela on va établir que ça sera une classe factory qui va instancier nos classes d'affichage.
+
+Exemple
+
+**MaFactory.gd**
+
+```gdscript
+# pas de construteur pour une factory
+# toutes les fonctions sont statiques
+static func getMaClasseAffichage(maClasse : MaClasse):
+    var maClasseAffichage = preload("res://scenes/MaClasseAffichage.tscn").instantiate()
+    maClasseAffichage.setup(maClasse)
+    return maClasseAffichage
+```
+
+\
+**MaClasse.gd**
+
+```
+class_name MaClasse
+
+var m_text : String
+
+func _init(text : String):
+    m_text = text
+
+func getText() -> String:
+    return m_text
+
+```
+
+_arborescence MaClasseAffichage.tscn_
+
+```
+rootNode
+    └── Label
+```
+
+\
+**MaClasseAffichage.gd**
+
+```
+extends Control
+
+@onready var label = $Label
+var m_maClasse : MaClasse
+func _ready() -> void:
+    label.text = m_maClasse.getText()
+
+# constructeur custom
+func setup(maClasse : MaClasse) -> void:
+    m_maClasse = maClasse
+
+```
+
+\
+**main.gd**
+
+```
+var maClasse : MaClasse = MaClasse.new("salut")
+var maClasseAffichage = MaClassAffichage.getMaClasseAffichage(maClasse)
+
+# gestion de l'ajout à l'arborecence par le script instantiateur
+
+```
+
+# Les signaux
+
+Les signaux sont l'implémentation du conception pattern Observer dans godot
+
+Il en existe des préehistant mais on peut aussi en créer avec `signal nomSignal`
+
+_Note : on utilisera le camelCase pour nommer les signaux_
+
+Les signaux peuvent aussi prendrent des paramètres comme ceci `signal nomSignal(arg1, arg2, ...)`
+
+Pour réagir à un signal on utilise soit l'interface soit le code (je recommande d'utiliser le code plutot que l'interface mais aucune obligation). Pour le faire via le code on utilise la methode `.connect(nomFonctionÀAppeler)` sur le signal.
+
+_Note : dans la methode `.connect()` on ne donne que le nom de la fonction qu'on veut appeler sans ses parenthèses_
+
+Pour plus de détails allez voir [la doc](https://docs.godotengine.org/fr/4.x/getting_started/step_by_step/signals.html)
