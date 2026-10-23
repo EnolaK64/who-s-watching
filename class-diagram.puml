@@ -62,13 +62,6 @@ package Model {
         + getTrainingsDetails(title : String)
     }
 
-    class Skill {
-        - m_type : SkillType
-        - m_rate : float
-        + «create»()
-        + increaseRate(amount: float))
-    }
-
     class Player {
         - m_time : Integer
         - m_money : Float
@@ -77,14 +70,30 @@ package Model {
         + useMoney(amount : float)
         + earnMoney(amount : float)
         + useTime(amount : Integer)
-        + getMultiplier(type : SkillType) : float
+        + getMultiplier(effect : SkillEffect) : Float
     }
 
-    enum SkillTypes {
-        SOCIAL
-        TECHNIQUE
-        COMMUNICATION
-        MANIPULATION
+    class Skill {
+        - m_name : String
+        - m_description : String
+        - m_effect : SkillEffect
+        - m_rate : float
+        + increaseRate(amount : float)
+    }
+
+    enum SkillEffect {
+        STREAM_IMPACT
+        STREAM_AUDIENCE
+        DONATIONS
+        DM_IMPACT
+        DM_DURATION
+        DM_PROTECT
+        PASSIVE_DRIFT
+        BLOCK_RADICAL_CHAT
+        REVEAL_AT_RISK
+        REPORT_CONTENT
+        RESISTANCE
+        PREVENT_GAME_OVER
     }
 
     class Community {
@@ -102,26 +111,27 @@ package Model {
         - getTimeUsed() : Integer
         - getMoneyUsed(): Integer
         - getMoneyEarned() : Integer
-        + «create»()
         + execute(player : Player, community : Community)
     }
 
     class Training {
+        - m_id : Integer
         - m_title : String
+        - m_source : String
+        - m_sourceUrl : String
+        - m_orientation : Orientation
         - m_cost : Float
         - m_duration : Integer
-        - m_skillType : SkillType
+        - m_skill : Skill
         - m_quiz : Quiz
-        + «create»()
         + execute(player : Player, community : Community)
         + createSkill(score : float) : Skill
     }
 
     class Quiz {
         - m_title : String
-        - m_response : String
         + «create»()
-        + getScore() : Float
+        + getScore(answers : Integer[]) : Float
     }
 
     class Question {
@@ -151,7 +161,7 @@ package Model {
     class Message {
         - m_sender : SenderType
         - m_text : String
-        - m_response: Response
+        - m_responses : Response[3]
         - m_chosenResponse : Integer
         + «create»(sender: SenderType, text : String, responses : Response[3])
         + chooseResponse(index : Integer)
@@ -185,7 +195,8 @@ package Model {
     }
 
     class PartyFactory{
-        + «create»() : Party
+        + «create»()
+        + createParty() : Party
     }
 
     class FullLog{
@@ -204,6 +215,8 @@ package Model {
         + getTotalManip() : Integer
         + getPoliticSide() : Float
     }
+
+    class ExtremistGroup
 }
 
 
@@ -226,7 +239,7 @@ FileReader ..> Message : <<create>>
 FileReader ..> Training : <<create>>
 
 Player *-- "*" Skill : m_skills
-Skill --> SkillType
+Skill --> SkillEffect
 
 Action <|.. Training
 Action <|.. Stream
@@ -235,7 +248,8 @@ Action <|.. Message
 Training *-- "1" Quiz
 Quiz *-- "5" Question
 Training ..> Skill : <<create>>
-Training --> SkillType
+Training *-- "1" Skill : m_skill
+Training --> Orientation
 
 Stream ..> StreamResult : <<create>>
 Stream --> Orientation

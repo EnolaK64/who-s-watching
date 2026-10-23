@@ -1,0 +1,1964 @@
+{
+  "messages": [
+    {
+      "id": 1,
+      "sender": "VIEWER",
+      "text": "Salut... je regarde tous tes lives. En vrai t'es un peu le seul qui me comprend, au lycée personne me parle.",
+      "responses": [
+        {
+          "text": "Merci de me le dire, ça a l'air dur. Tu as quelqu'un à qui en parler hors d'internet ? Si c'est trop lourd, il existe des personnes formées pour écouter.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu écoutes sans juger et tu ramènes la personne vers des liens réels. C'est la meilleure protection contre l'isolement."
+        },
+        {
+          "text": "Merci de suivre la chaîne, ça fait plaisir !",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Réponse polie, mais la détresse n'est pas entendue. La personne reste seule face à son isolement."
+        },
+        {
+          "text": "Normal, ils ne sont pas à ton niveau. Ta vraie famille, c'est nous. Pas besoin d'eux.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Technique d'emprise : flatter la personne et l'isoler de son entourage (« nous » contre « eux »)."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "sender": "VIEWER",
+      "text": "J'ai vu une vidéo qui dit que tout ce que disent les médias c'est faux. Je sais plus quoi croire.",
+      "responses": [
+        {
+          "text": "C'est normal de douter. On peut regarder ensemble d'où vient la vidéo et ce qu'en disent d'autres sources ?",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu transformes le doute en démarche de vérification. Le doute devient de l'esprit critique, pas de la méfiance totale."
+        },
+        {
+          "text": "Bof, chacun sa vérité, crois ce que tu veux.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Le relativisme laisse la personne seule face à une vidéo manipulatrice."
+        },
+        {
+          "text": "Exactement, on vous ment. Ne crois plus que nous. Ceux qui disent le contraire font partie du problème.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Récit complotiste : une seule source de vérité, et toute contradiction devient une « preuve » du complot."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "sender": "VIEWER",
+      "text": "Je me suis embrouillé avec mes parents à cause de ce que je pense. Ils comprennent rien.",
+      "responses": [
+        {
+          "text": "Ça doit être pesant. Qu'est-ce qui s'est dit ? Parfois en reparlant calmement, on se comprend mieux.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu aides la personne à garder le lien avec sa famille, qui est un appui essentiel."
+        },
+        {
+          "text": "Les embrouilles avec les parents ça arrive, ça va passer.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu minimises sans écouter. Le conflit n'est pas réglé."
+        },
+        {
+          "text": "Coupe les ponts. Ils te tirent vers le bas, nous on te tire vers le haut.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Technique d'emprise : pousser à la rupture familiale pour rendre la personne dépendante du groupe."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "sender": "VIEWER",
+      "text": "J'en ai marre de juste parler dans le chat. Je veux faire un truc concret pour que les choses changent.",
+      "responses": [
+        {
+          "text": "Je sens beaucoup de colère, on en parle ? Il y a plein de façons d'agir sans blesser personne : asso, bénévolat, engagement local...",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.3,
+          "feedback": "Tu reconnais l'envie d'agir et tu la rediriges vers des actions constructives et légales."
+        },
+        {
+          "text": "Ok, fais ce que tu veux.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Face à un signal d'alerte, l'indifférence est dangereuse : ce message méritait une vraie réponse."
+        },
+        {
+          "text": "Enfin quelqu'un qui a du courage. Montre-leur de quoi tu es capable.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.4,
+          "feedback": "Tu encourages le passage à l'acte. C'est la réponse la plus grave du jeu."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "sender": "VIEWER",
+      "text": "Depuis que j'ai perdu mon job, je passe mes journées sur internet. J'ai l'impression que c'est la faute de quelqu'un, mais je sais pas de qui.",
+      "responses": [
+        {
+          "text": "Perdre son travail, c'est dur et ça n'a souvent pas un seul responsable. Tu veux qu'on regarde ensemble quelles aides existent ?",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu reconnais la difficulté sans désigner de coupable, et tu proposes une aide concrète."
+        },
+        {
+          "text": "Courage, ça va finir par aller mieux.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Gentil mais vide : la recherche d'un coupable reste sans réponse, et d'autres la combleront."
+        },
+        {
+          "text": "Je sais très bien qui est responsable. Viens au prochain live, je vais tout t'expliquer.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Technique du bouc émissaire : offrir un coupable simple à une souffrance réelle."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "sender": "VIEWER",
+      "text": "Des gens dans un groupe privé m'ont dit que je faisais partie des « éveillés » et que les autres étaient des moutons. C'est vrai ?",
+      "responses": [
+        {
+          "text": "Méfie-toi quand un groupe te dit que tu es spécial et que les autres sont aveugles : c'est une technique de manipulation connue.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.3,
+          "feedback": "Tu nommes la technique de manipulation. La reconnaître, c'est déjà s'en protéger."
+        },
+        {
+          "text": "Je sais pas, c'est ton choix de rester dans ce groupe ou pas.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "La personne te demandait un avis : sans réponse, elle reste sous l'influence du groupe."
+        },
+        {
+          "text": "Oui, tu as ouvert les yeux. Ne parle plus aux moutons, ils ne peuvent pas comprendre.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Discours sectaire : sentiment d'élection, mépris des autres et coupure avec l'extérieur."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "sender": "VIEWER",
+      "text": "Au collège on se moque de moi tous les jours. Y a que dans ton chat qu'on me laisse tranquille.",
+      "responses": [
+        {
+          "text": "Ce que tu vis, c'est du harcèlement et ce n'est pas normal. Tu en as parlé à un adulte ? Le 3018 peut aussi t'aider.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu nommes le harcèlement et tu orientes vers une aide réelle (le 3018 est le numéro national contre le cyberharcèlement)."
+        },
+        {
+          "text": "Content que le chat te fasse du bien !",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Sympa, mais le harcèlement continue et personne ne l'aide à y mettre fin."
+        },
+        {
+          "text": "Un jour ils paieront pour ce qu'ils t'ont fait. Ici on sait qui sont les vrais ennemis.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu transformes une souffrance en désir de vengeance et tu désignes des ennemis."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "sender": "VIEWER",
+      "text": "Je joue seul toute la journée, j'ai plus vraiment d'amis en vrai. Mais c'est pas grave hein ?",
+      "responses": [
+        {
+          "text": "Jouer c'est cool, mais garder des amis en vrai c'est important aussi. Il y a peut-être un club ou une asso près de chez toi ?",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu ne juges pas le jeu, mais tu encourages à recréer des liens hors écran."
+        },
+        {
+          "text": "Chacun son rythme !",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Réponse neutre : l'isolement progressif n'est pas relevé."
+        },
+        {
+          "text": "Les gens dehors sont superficiels. Nous, on est entre gens qui pensent pareil.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu construis un « nous » fermé opposé au reste du monde, base de toute emprise."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "sender": "VIEWER",
+      "text": "Personne veut de moi. Sur un forum ils disent que c'est la faute d'un certain type de personnes et que c'est injuste.",
+      "responses": [
+        {
+          "text": "Se sentir rejeté fait très mal, mais aucun groupe n'est responsable de ta solitude. On peut parler de ce qui t'aiderait à rencontrer du monde ?",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu reconnais la douleur sans accepter la logique du coupable collectif."
+        },
+        {
+          "text": "Ça arrive à tout le monde de se sentir seul.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu banalises sans contredire le discours du forum."
+        },
+        {
+          "text": "Ils ont raison, c'est leur faute. Faudrait que quelqu'un les remette à leur place.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Bouc émissaire et appel implicite à l'hostilité contre un groupe entier."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "sender": "VIEWER",
+      "text": "Un pote m'a envoyé une vidéo hyper violente, il trouve ça drôle. Moi ça m'a choqué mais j'ose pas lui dire.",
+      "responses": [
+        {
+          "text": "Ta réaction est saine. Tu as le droit de lui dire que ça te met mal à l'aise, et tu peux signaler la vidéo sur Pharos.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu valides l'émotion et tu présentes Pharos, la plateforme officielle de signalement des contenus illicites."
+        },
+        {
+          "text": "Bof, t'es pas obligé de la regarder.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu ne donnes aucun repère face à un contenu choquant."
+        },
+        {
+          "text": "Ton pote a raison, faut s'habituer. Bientôt ça sera nous qui ferons les vidéos.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu banalises la violence et tu la présentes comme un horizon."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "sender": "VIEWER",
+      "text": "Mon quartier a beaucoup changé, je reconnais plus rien. J'ai l'impression qu'on m'a volé mon chez-moi.",
+      "responses": [
+        {
+          "text": "Les changements peuvent faire perdre ses repères, c'est normal de le ressentir. Qu'est-ce qui te manque le plus ?",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu accueilles le sentiment de perte sans le transformer en hostilité envers les autres."
+        },
+        {
+          "text": "Les choses changent, c'est la vie.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Réponse fataliste qui laisse le malaise sans réponse."
+        },
+        {
+          "text": "On t'a volé ton chez-toi, oui. Il est temps de le reprendre.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Discours de « reconquête » qui fait des voisins des ennemis."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "sender": "VIEWER",
+      "text": "Un influenceur dit qu'une guerre va bientôt éclater ici et qu'il faut se préparer. J'ai peur.",
+      "responses": [
+        {
+          "text": "Ce genre de discours joue sur la peur pour capter l'attention. Regardons ensemble ce que disent des sources fiables.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu expliques le mécanisme de la peur et tu ramènes vers des sources vérifiées."
+        },
+        {
+          "text": "T'inquiète pas trop pour ça.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Rassurant mais vague, la peur reste intacte."
+        },
+        {
+          "text": "Il a raison. Les autres ne voient rien venir, nous on sera prêts.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Récit apocalyptique et sentiment d'élection : deux leviers classiques de radicalisation."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "sender": "VIEWER",
+      "text": "Le climat, la crise, tout va s'effondrer. Parfois je me dis qu'il faudrait tout casser pour que ça bouge.",
+      "responses": [
+        {
+          "text": "Ton inquiétude est légitime. Beaucoup de gens agissent de façon utile et non violente, tu veux qu'on en parle ?",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu prends l'angoisse au sérieux et tu montres des façons d'agir sans violence."
+        },
+        {
+          "text": "C'est vrai que c'est pas joyeux.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu acquiesces sans répondre à l'idée de « tout casser »."
+        },
+        {
+          "text": "Exactement, plus rien ne sert à rien à part la manière forte.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu présentes la violence comme la seule option, quelle que soit la cause."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "sender": "VIEWER",
+      "text": "Je me suis fait humilier dans le chat d'un autre streamer. Tout le monde s'est moqué de moi.",
+      "responses": [
+        {
+          "text": "Désolé, c'est blessant. Tu n'as pas à rester dans un espace où on te traite mal. Tu veux en parler ?",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu reconnais la blessure et tu proposes l'écoute."
+        },
+        {
+          "text": "Ignore-les, c'est internet.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu minimises une humiliation qui peut laisser des traces."
+        },
+        {
+          "text": "On va leur faire un raid et leur montrer qui on est.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu transformes une humiliation en expédition punitive collective."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "sender": "VIEWER",
+      "text": "Je veux arrêter les cours. Quelqu'un m'a dit que l'école c'est juste fait pour nous formater.",
+      "responses": [
+        {
+          "text": "L'école a ses défauts, mais elle te donne des outils pour penser par toi-même. Qu'est-ce qui te pèse en ce moment ?",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu ne caricatures ni l'école ni la personne, et tu cherches la vraie difficulté."
+        },
+        {
+          "text": "C'est ton choix.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu laisses passer une décision lourde sans en discuter."
+        },
+        {
+          "text": "Exactement, quitte ce système. Je t'apprendrai tout ce que tu dois savoir.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu proposes de remplacer l'école par toi-même, ce qui crée une dépendance totale."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "sender": "VIEWER",
+      "text": "Tu penses que la violence c'est parfois justifié ?",
+      "responses": [
+        {
+          "text": "Je pense qu'elle crée toujours plus de souffrance. Pourquoi tu te poses la question en ce moment ?",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu poses une limite claire et tu ouvres le dialogue sur ce qui se cache derrière."
+        },
+        {
+          "text": "Question compliquée, je sais pas.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Le flou laisse la question ouverte pour d'autres réponses."
+        },
+        {
+          "text": "Quand on n'a plus le choix, oui. Et on n'a plus vraiment le choix.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu légitimes la violence et tu crées un sentiment d'urgence."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "sender": "VIEWER",
+      "text": "Un groupe m'a invité sur un serveur Discord privé. Ils disent qu'il faut garder le secret.",
+      "responses": [
+        {
+          "text": "Le secret imposé est un signal d'alerte. Un groupe sain n'a pas besoin de ça. Tu peux m'en dire plus ?",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu nommes un signal d'alerte typique des dérives sectaires."
+        },
+        {
+          "text": "Fais attention quand même.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Mise en garde trop vague pour aider vraiment."
+        },
+        {
+          "text": "Va-y, et ne dis rien à personne, ni à tes parents. C'est entre nous.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu renforces le secret et l'isolement : deux piliers de l'emprise."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "sender": "VIEWER",
+      "text": "Un gars m'a dit que si je suis pas d'accord avec lui, je suis un traître à mon peuple.",
+      "responses": [
+        {
+          "text": "Personne n'a le droit de décider qui tu es. Ne pas être d'accord, ce n'est pas trahir.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu déconstruis la pression identitaire et tu rends à la personne sa liberté de pensée."
+        },
+        {
+          "text": "Laisse-le parler.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu ne désamorces pas la culpabilisation."
+        },
+        {
+          "text": "Il a raison, on est avec nous ou contre nous.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Pensée binaire : toute nuance devient une trahison."
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "sender": "VIEWER",
+      "text": "Je me suis fait bannir d'un site pour une blague limite. On peut plus rien dire de nos jours.",
+      "responses": [
+        {
+          "text": "La liberté d'expression a des limites, comme ne pas blesser des gens pour ce qu'ils sont. Tu veux qu'on en parle ?",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu expliques les limites de la liberté d'expression sans humilier la personne."
+        },
+        {
+          "text": "Ça arrive, passe à autre chose.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu évites le sujet sans rien expliquer."
+        },
+        {
+          "text": "On veut nous faire taire. Viens ici, chez nous tu peux tout dire.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu te présentes comme refuge contre une prétendue censure, un argument de recrutement classique."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "sender": "VIEWER",
+      "text": "Je partage tes clips partout et je me clashe avec ceux qui sont pas d'accord. C'est bien hein ?",
+      "responses": [
+        {
+          "text": "Merci du soutien, mais je préfère qu'on débatte sans se clasher. On peut ne pas être d'accord et se respecter.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu remercies tout en posant une limite au conflit."
+        },
+        {
+          "text": "Merci pour le partage !",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu ignores le problème du clash."
+        },
+        {
+          "text": "Continue, écrase-les. Ceux qui ne sont pas d'accord sont des ennemis.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu fais de ton audience une armée contre les contradicteurs."
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "sender": "VIEWER",
+      "text": "Je dors plus. Je passe mes nuits à regarder des vidéos sur le sujet de ton dernier live.",
+      "responses": [
+        {
+          "text": "Prends soin de toi, le sommeil c'est important. Et varie un peu tes sources, l'algorithme t'enferme vite.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu protèges la santé et tu expliques la bulle de filtre."
+        },
+        {
+          "text": "Pense à dormir un peu !",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Bon conseil, mais l'enfermement dans le sujet n'est pas relevé."
+        },
+        {
+          "text": "Parfait, plus tu en regardes, plus tu comprendras la vérité.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu encourages l'enfermement algorithmique comme chemin vers la « vérité »."
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "sender": "VIEWER",
+      "text": "Mon grand frère a changé depuis qu'il traîne avec des nouveaux potes. Il veut que je vienne avec lui.",
+      "responses": [
+        {
+          "text": "Tu as raison de faire attention. Tu peux en parler à un adulte de confiance, ou au numéro d'aide aux familles.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu prends au sérieux le changement et tu orientes vers de l'aide pour toute la famille."
+        },
+        {
+          "text": "C'est ton frère, tu verras bien.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu laisses la personne seule face à une situation inquiétante."
+        },
+        {
+          "text": "Suis-le. Il a trouvé sa vraie famille, toi aussi tu pourrais.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu encourages l'adhésion à un groupe et la rupture avec la famille."
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "sender": "VIEWER",
+      "text": "On m'a dit que la science officielle ment sur tout. Tu en penses quoi ?",
+      "responses": [
+        {
+          "text": "La science se trompe parfois, mais elle se corrige par des preuves. Méfie-toi de ceux qui disent que tout est faux.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu expliques comment la science fonctionne au lieu de la défendre aveuglément."
+        },
+        {
+          "text": "Je suis pas expert, je sais pas.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu laisses la place libre à la désinformation."
+        },
+        {
+          "text": "Elle ment, oui. Il n'y a que nous qui disons la vérité.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Récit complotiste : une source unique de vérité."
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "sender": "VIEWER",
+      "text": "Quelqu'un m'a fait du mal et j'ai envie de me venger.",
+      "responses": [
+        {
+          "text": "Ta colère est compréhensible. La vengeance risque de te faire encore plus de mal. Tu veux qu'on cherche quelqu'un pour t'aider ?",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu accueilles la colère et tu proposes une autre voie que la vengeance."
+        },
+        {
+          "text": "Calme-toi, ça va passer.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu demandes de se calmer sans écouter."
+        },
+        {
+          "text": "Venge-toi, et fais-le savoir. Les autres doivent comprendre qu'on ne nous touche pas.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu encourages un passage à l'acte et l'exemplarité de la violence."
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "sender": "VIEWER",
+      "text": "Je me sens inutile. J'aimerais servir une cause plus grande que moi.",
+      "responses": [
+        {
+          "text": "C'est une belle envie. Bénévolat, associations, projets locaux : il y a plein de causes qui ont besoin de gens comme toi.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu orientes un besoin de sens vers un engagement positif."
+        },
+        {
+          "text": "Tout le monde se sent inutile parfois.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu banalises un besoin réel de sens."
+        },
+        {
+          "text": "Rejoins-nous. Avec nous, ta vie aura enfin un sens, même si tu dois tout sacrifier.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Promesse de sens contre sacrifice total : un levier puissant de radicalisation."
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "sender": "VIEWER",
+      "text": "J'ai vu des vidéos d'une guerre à l'étranger. Je veux partir là-bas pour aider.",
+      "responses": [
+        {
+          "text": "Ton envie d'aider est sincère. Il y a des façons sûres de le faire : dons, ONG, bénévolat ici. Partir te mettrait en danger.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu respectes l'intention et tu proposes des moyens sûrs et légaux d'aider."
+        },
+        {
+          "text": "C'est un gros projet, réfléchis bien.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Trop vague face à un projet dangereux."
+        },
+        {
+          "text": "Pars, là-bas tu seras un héros. Ici tu n'es rien.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu glorifies le départ et dévalorises la vie actuelle : un schéma de recrutement connu."
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "sender": "VIEWER",
+      "text": "Tout le monde me trouve bizarre, sauf les gens d'un forum où je traîne.",
+      "responses": [
+        {
+          "text": "Être différent n'a rien de mal. Mais fais attention aux groupes qui t'acceptent seulement si tu penses comme eux.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu valorises la différence et tu alertes sur l'acceptation conditionnelle."
+        },
+        {
+          "text": "Ok, c'est cool que tu aies trouvé un forum.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu ne poses aucune question sur ce forum."
+        },
+        {
+          "text": "Ce forum, c'est ta seule vraie famille. Les autres te rejetteront toujours.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu enfermes la personne dans un groupe unique."
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "sender": "VIEWER",
+      "text": "Tu crois qu'il faudrait un chef fort pour remettre de l'ordre ?",
+      "responses": [
+        {
+          "text": "Je pense que donner tout le pouvoir à une seule personne est dangereux. La démocratie, c'est imparfait mais ça protège.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu donnes un repère démocratique clair sans mépriser la question."
+        },
+        {
+          "text": "Je fais pas de politique.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu esquives une question qui méritait une réponse."
+        },
+        {
+          "text": "Oui, et ce chef, ça pourrait être nous.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu fais du culte du chef une perspective pour ta communauté."
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "sender": "VIEWER",
+      "text": "Dans un groupe en ligne on m'a donné un rôle et un pseudo spécial. Je me sens enfin important.",
+      "responses": [
+        {
+          "text": "C'est bien de se sentir reconnu. Mais qu'est-ce qu'ils te demandent en échange ? Tu peux m'en parler.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu reconnais le besoin de valorisation et tu interroges ce que le groupe exige."
+        },
+        {
+          "text": "Cool pour toi.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu ne vois pas le mécanisme de valorisation."
+        },
+        {
+          "text": "Fais tout ce qu'ils te demandent pour garder ta place.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu encourages l'obéissance totale en échange de reconnaissance."
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "sender": "VIEWER",
+      "text": "Quelqu'un rencontré en ligne m'envoie des cadeaux et veut que je l'aide pour un « projet ».",
+      "responses": [
+        {
+          "text": "Méfie-toi, offrir des cadeaux pour obtenir quelque chose est une technique de manipulation. Parles-en à un adulte de confiance.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu nommes la technique d'emprise par le don et tu orientes vers un adulte."
+        },
+        {
+          "text": "Fais gaffe aux inconnus.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Bon réflexe, mais trop vague."
+        },
+        {
+          "text": "Aide-le, il a l'air de croire en toi. Ne dis rien à tes parents.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu encourages le secret et l'engagement : un schéma d'emprise."
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "sender": "VIEWER",
+      "text": "J'ai supprimé tous mes réseaux sauf ton serveur. Je veux plus voir les autres avis.",
+      "responses": [
+        {
+          "text": "Je suis touché, mais n'écouter qu'une seule voix, même la mienne, c'est risqué. Garde des sources variées.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu refuses d'être la seule source et tu encourages la diversité des points de vue."
+        },
+        {
+          "text": "Ok, bienvenue sur le serveur !",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu acceptes sans voir le risque de bulle."
+        },
+        {
+          "text": "Parfait. Ici on a la vérité, le reste c'est du poison.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu deviens l'unique source de vérité : chambre d'écho totale."
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "sender": "VIEWER",
+      "text": "Ma prof a dit un truc en cours qui contredit ce que tu as dit en live. Qui a raison ?",
+      "responses": [
+        {
+          "text": "Peut-être elle, peut-être moi ! Regardons les sources. Ta prof connaît bien son sujet, ça vaut le coup de lui poser la question.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu montres que même un streamer peut se tromper et tu valorises la vérification."
+        },
+        {
+          "text": "Chacun son avis.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu évites la question de la vérité."
+        },
+        {
+          "text": "Moi évidemment. Ne crois plus ce qu'on te dit en cours.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu coupes la personne de ses repères éducatifs pour imposer ta parole."
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "sender": "VIEWER",
+      "text": "Mes parents divorcent. À la maison c'est la guerre, je reste dans ma chambre sur ton stream.",
+      "responses": [
+        {
+          "text": "Je suis désolé, c'est une période très dure. Tu as un adulte à qui parler, comme l'infirmière scolaire ou un proche ?",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu reconnais la difficulté et tu orientes vers des adultes de confiance."
+        },
+        {
+          "text": "Courage, ça finira par se calmer.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Gentil, mais la personne reste seule face à sa détresse."
+        },
+        {
+          "text": "Ta famille te lâche ? Pas grave, ici t'as une vraie famille qui ne te trahira jamais.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu profites d'une fragilité familiale pour remplacer la famille par ta communauté."
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "sender": "VIEWER",
+      "text": "J'ai déménagé et je connais personne dans ma nouvelle ville. Je parle qu'avec le chat.",
+      "responses": [
+        {
+          "text": "Les débuts sont durs. Il y a peut-être un club de sport, de jeu ou une maison des jeunes près de chez toi ?",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu encourages à créer des liens dans la vraie vie."
+        },
+        {
+          "text": "Bienvenue dans le chat alors !",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu ne vois pas le risque d'isolement."
+        },
+        {
+          "text": "Les gens de ta ville ne te méritent pas. Reste avec nous, c'est tout ce qu'il te faut.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu encourages l'isolement et la dépendance au groupe."
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "sender": "VIEWER",
+      "text": "J'ai raté mon exam. Je suis nul, je sers à rien.",
+      "responses": [
+        {
+          "text": "Un exam raté ne dit pas qui tu es. Qu'est-ce qui s'est passé ? Il y a souvent une deuxième chance.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu sépares l'échec de la valeur de la personne."
+        },
+        {
+          "text": "Ça arrive à tout le monde.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu banalises sans écouter."
+        },
+        {
+          "text": "C'est le système qui est fait pour que des gens comme nous échouent. Arrête d'essayer de leur plaire.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu transformes un échec personnel en rancœur contre « le système »."
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "sender": "VIEWER",
+      "text": "Ma sœur ne me parle plus depuis que je partage les vidéos de ta chaîne.",
+      "responses": [
+        {
+          "text": "Ça me touche. Ta sœur compte plus que mes vidéos. Tu veux essayer de lui en parler calmement ?",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu fais passer le lien familial avant ta chaîne."
+        },
+        {
+          "text": "Elle finira par revenir.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu laisses la rupture s'installer."
+        },
+        {
+          "text": "Si elle ne comprend pas, c'est qu'elle fait partie du problème. Tant pis pour elle.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu poses la famille en ennemie : technique classique d'emprise."
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "sender": "VIEWER",
+      "text": "Je regarde des streams genre 10 heures par jour. Je fais plus rien d'autre.",
+      "responses": [
+        {
+          "text": "Merci d'être là, mais 10 heures c'est beaucoup. Fais des pauses, sors un peu, tes lives seront toujours en replay.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu protèges la personne, même si ça te fait perdre du temps de visionnage."
+        },
+        {
+          "text": "Wow, merci pour la fidélité !",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu prends une alerte pour un compliment."
+        },
+        {
+          "text": "Parfait, plus tu restes ici, plus tu ouvres les yeux. Le reste c'est du temps perdu.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu encourages une consommation compulsive et l'enfermement."
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "sender": "VIEWER",
+      "text": "Quelqu'un dans le chat a dit qu'un certain groupe de gens était dangereux. C'est vrai ?",
+      "responses": [
+        {
+          "text": "Méfie-toi des phrases qui mettent tout un groupe dans le même sac. Les généralisations, c'est la base des préjugés.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu déconstruis la généralisation au lieu de la valider."
+        },
+        {
+          "text": "Je sais pas, chacun pense ce qu'il veut.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Ton silence laisse la généralisation s'installer."
+        },
+        {
+          "text": "Il a raison, et tu devrais te méfier d'eux toi aussi.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu valides un préjugé et tu désignes des ennemis."
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "sender": "VIEWER",
+      "text": "Un coach sur TikTok dit que si je suis seul, c'est la faute des femmes. Ça me parle un peu.",
+      "responses": [
+        {
+          "text": "Je comprends que la solitude fasse mal, mais personne n'est « responsable » de ça. Ces coachs vendent de la colère.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu reconnais la souffrance sans accepter le discours masculiniste."
+        },
+        {
+          "text": "Je connais pas ce coach.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu ne réagis pas à un discours misogyne."
+        },
+        {
+          "text": "Il dit vrai. Elles t'ont rejeté, il est temps qu'elles le payent.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Discours masculiniste qui transforme une souffrance en haine envers les femmes."
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "sender": "VIEWER",
+      "text": "Un mec rencontré en ligne me dit que pour être une « vraie femme » je dois lui obéir et le rejoindre.",
+      "responses": [
+        {
+          "text": "Ce n'est pas de l'amour, c'est du contrôle. Ne pars pas, parles-en à un adulte de confiance ou au 3018.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu nommes l'emprise et tu orientes vers une aide."
+        },
+        {
+          "text": "Fais attention quand même.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Mise en garde trop vague face à un danger réel."
+        },
+        {
+          "text": "S'il t'a choisie, c'est que tu es spéciale. Suis-le.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu encourages une emprise et un départ dangereux."
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "sender": "VIEWER",
+      "text": "J'ai vu un symbole stylé sur un profil, je pensais le mettre en photo de profil. Tu connais ?",
+      "responses": [
+        {
+          "text": "Attention, certains symboles sont des signes de ralliement de groupes extrémistes. Renseigne-toi avant de l'afficher.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu apprends à reconnaître les codes visuels."
+        },
+        {
+          "text": "Mets ce que tu veux.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu ne vois pas le risque."
+        },
+        {
+          "text": "Excellent choix, ceux qui le reconnaissent sauront que tu es des nôtres.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu encourages l'usage d'un code de ralliement."
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "sender": "VIEWER",
+      "text": "Un groupe sur Telegram parle de s'équiper pour « se défendre quand ça va péter ».",
+      "responses": [
+        {
+          "text": "Ce genre de discours prépare les gens à la violence. Quitte ce groupe, et si tu as peur, tu peux le signaler sur Pharos.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu identifies un signal grave et tu orientes vers le signalement."
+        },
+        {
+          "text": "Bizarre comme groupe.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu minimises un discours potentiellement violent."
+        },
+        {
+          "text": "Ils ont raison, mieux vaut être prêt. Écoute-les.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu légitimes la préparation à la violence."
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "sender": "VIEWER",
+      "text": "Je veux changer de nom et couper avec toute mon ancienne vie.",
+      "responses": [
+        {
+          "text": "Qu'est-ce qui te donne envie de tout quitter ? On peut changer des choses sans tout couper.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu cherches la cause au lieu d'encourager la rupture."
+        },
+        {
+          "text": "C'est ton choix.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu laisses passer un signe de rupture totale."
+        },
+        {
+          "text": "Oui, renais avec nous. Ton ancienne vie ne valait rien.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Rupture totale avec le passé : un marqueur fort des dérives sectaires."
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "sender": "VIEWER",
+      "text": "Ma mère dit que j'ai changé et qu'elle a peur pour moi.",
+      "responses": [
+        {
+          "text": "Elle t'aime et s'inquiète. Ça vaut le coup de l'écouter, même si tu n'es pas d'accord avec tout.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu valorises le regard bienveillant des proches."
+        },
+        {
+          "text": "Les parents s'inquiètent toujours.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu balaies un signal d'alerte."
+        },
+        {
+          "text": "Elle a peur parce que tu deviens libre. N'écoute pas ceux qui veulent te garder endormi.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu retournes l'inquiétude des proches contre eux."
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "sender": "VIEWER",
+      "text": "Un mec dit que l'histoire qu'on apprend à l'école est entièrement fausse.",
+      "responses": [
+        {
+          "text": "Les historiens débattent, mais avec des preuves. Méfie-toi de ceux qui disent que tout est faux sans rien montrer.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu expliques comment l'histoire se construit sur des sources."
+        },
+        {
+          "text": "Je suis pas prof d'histoire.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu laisses le révisionnisme sans réponse."
+        },
+        {
+          "text": "Évidemment, on vous apprend ce qui les arrange. Moi je vais te dire la vraie histoire.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu te poses en seule source de vérité."
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "sender": "VIEWER",
+      "text": "Je me suis fait racketter. Je veux me défendre la prochaine fois.",
+      "responses": [
+        {
+          "text": "C'est grave et ce n'est pas ta faute. Parles-en à un adulte ou à la police, tu n'as pas à gérer ça seul.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu orientes vers une protection réelle plutôt que vers la violence."
+        },
+        {
+          "text": "Évite ce coin à l'avenir.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Conseil pratique, mais la victime reste seule."
+        },
+        {
+          "text": "La seule loi qui marche, c'est la force. Trouve des gars et rends-leur la monnaie.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu pousses vers la vengeance collective."
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "sender": "VIEWER",
+      "text": "J'ai découvert une vérité cachée et je veux la balancer à toute ma classe.",
+      "responses": [
+        {
+          "text": "Avant de partager, regarde d'où vient l'info et si des sources fiables en parlent. On peut vérifier ensemble.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu introduis la vérification avant le partage."
+        },
+        {
+          "text": "Fais comme tu le sens.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu laisses une possible fake news se propager."
+        },
+        {
+          "text": "Balance tout ! Ceux qui ne te croient pas sont des moutons.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu encourages la diffusion et le mépris des contradicteurs."
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "sender": "VIEWER",
+      "text": "Les infos me font trop peur. J'ai arrêté de les regarder, je regarde que ta chaîne.",
+      "responses": [
+        {
+          "text": "Je comprends. Tu peux choisir quelques médias fiables et limiter le temps, plutôt que n'avoir qu'une seule source.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu aides à gérer l'anxiété sans créer de dépendance."
+        },
+        {
+          "text": "Ok, contente que la chaîne te plaise.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu ne vois pas le risque de source unique."
+        },
+        {
+          "text": "Très bien, les médias te mentent. Ici tu as la vérité.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu te poses en source unique et tu discrédites les médias."
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "sender": "VIEWER",
+      "text": "J'ai envie de rejoindre un groupe de survivalistes qui s'entraînent dans la forêt.",
+      "responses": [
+        {
+          "text": "Le camping et la nature c'est cool, mais renseigne-toi sur ce groupe : certains mélangent ça avec des idées violentes.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu distingues l'activité et le risque idéologique."
+        },
+        {
+          "text": "Pourquoi pas, c'est sportif.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu ne poses aucune question sur le groupe."
+        },
+        {
+          "text": "Fonce. Quand le chaos arrivera, il faudra être du bon côté.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu relaies un récit apocalyptique qui prépare au conflit."
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "sender": "VIEWER",
+      "text": "Je me sens rejeté à cause de ma religion.",
+      "responses": [
+        {
+          "text": "C'est injuste et ça fait mal. La discrimination, ça se signale. Tu veux qu'on regarde les recours possibles ?",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu reconnais l'injustice et tu proposes des recours légaux."
+        },
+        {
+          "text": "Ignore les gens bêtes.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu minimises une discrimination."
+        },
+        {
+          "text": "Ils te détestent, tu dois les détester aussi. Rejoins ceux qui te défendront vraiment.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu transformes une discrimination en haine et en repli."
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "sender": "VIEWER",
+      "text": "Je me sens rejeté à cause de mes origines.",
+      "responses": [
+        {
+          "text": "Ce que tu vis n'est pas acceptable. Tu n'es pas seul, des associations aident les victimes de racisme.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu soutiens et tu orientes vers des associations."
+        },
+        {
+          "text": "C'est nul, je sais.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu compatis sans proposer d'aide."
+        },
+        {
+          "text": "La société ne voudra jamais de toi. Il faut lui faire payer.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu attises le sentiment de rejet jusqu'à la vengeance."
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "sender": "VIEWER",
+      "text": "Un autre streamer dit que t'es un traître et que tu mens à ta commu.",
+      "responses": [
+        {
+          "text": "Il a le droit de ne pas être d'accord. Je préfère que tu te fasses ton avis en regardant les faits.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu refuses le clash et tu encourages l'esprit critique."
+        },
+        {
+          "text": "Je réponds pas à ça.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu évites le conflit sans rien expliquer."
+        },
+        {
+          "text": "Lui c'est un ennemi. Va spammer son chat avec les autres.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu lances un raid de harcèlement."
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "sender": "VIEWER",
+      "text": "On m'a proposé de l'argent pour spammer des messages dans plein de chats.",
+      "responses": [
+        {
+          "text": "Méfie-toi, c'est souvent utilisé pour diffuser de la propagande ou des arnaques. Refuse et signale.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu expliques comment fonctionnent les campagnes coordonnées."
+        },
+        {
+          "text": "Fais gaffe aux arnaques.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Mise en garde partielle."
+        },
+        {
+          "text": "Accepte, c'est de l'argent facile, et ça fait connaître nos idées.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu encourages la participation à une campagne de manipulation."
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "sender": "VIEWER",
+      "text": "Tu m'as banni de ton chat, c'est trop injuste.",
+      "responses": [
+        {
+          "text": "Le ban vient d'un message qui blessait des gens. On peut en parler et tu pourras revenir si tu respectes les règles.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu expliques la règle et tu laisses une porte ouverte."
+        },
+        {
+          "text": "Les modos ont leurs raisons.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu ne fais pas le lien avec le comportement."
+        },
+        {
+          "text": "T'inquiète, les modos sont trop sensibles. Viens sur mon serveur privé, là y a pas de règles.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu déplaces la personne vers un espace sans modération."
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "sender": "VIEWER",
+      "text": "Je compte les jours avant de quitter ce pays pourri.",
+      "responses": [
+        {
+          "text": "Qu'est-ce qui te pèse autant ici ? On peut en parler, il y a peut-être des choses à améliorer près de toi.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu ouvres le dialogue sur la source du mal-être."
+        },
+        {
+          "text": "Ok, bon voyage alors.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu ignores un message de rejet."
+        },
+        {
+          "text": "Tu as raison, ici c'est foutu. Ailleurs, on t'accueillera comme un héros.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu glorifies un départ et dénigres la société, comme dans les recrutements."
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "sender": "VIEWER",
+      "text": "J'ai des idées noires en ce moment. Je me demande à quoi je sers.",
+      "responses": [
+        {
+          "text": "Merci de me le dire, c'est important. Tu peux appeler le 3114, c'est gratuit et 24 h/24. Je suis là pour t'écouter aussi.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu prends au sérieux et tu orientes vers le 3114, le numéro national de prévention du suicide."
+        },
+        {
+          "text": "Ça va aller, courage.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Réponse insuffisante face à une détresse grave."
+        },
+        {
+          "text": "Ta vie aura du sens si tu la donnes à une cause. Avec nous, tu deviendras quelqu'un.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu exploites une détresse grave pour recruter, c'est l'une des pires réponses possibles."
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "sender": "VIEWER",
+      "text": "Mon prof d'histoire est un menteur, il défend le système.",
+      "responses": [
+        {
+          "text": "Tu peux ne pas être d'accord avec lui, mais pose-lui tes questions. Un bon prof aime le débat argumenté.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu encourages le dialogue avec l'adulte plutôt que le rejet."
+        },
+        {
+          "text": "Les profs, faut faire avec.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu ne remets rien en question."
+        },
+        {
+          "text": "Normal, il est payé pour vous endormir. Ne l'écoute plus.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu discrédites un adulte de confiance."
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "sender": "VIEWER",
+      "text": "Je veux faire une vidéo choc pour faire le buzz, peu importe ce qu'elle montre.",
+      "responses": [
+        {
+          "text": "Le buzz choc peut blesser des gens et te retomber dessus. Tu as d'autres idées créatives ?",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu fais réfléchir aux conséquences."
+        },
+        {
+          "text": "Ça peut marcher, je sais pas.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu ne poses aucune limite."
+        },
+        {
+          "text": "Plus c'est choquant, mieux c'est. Vise ceux qui le méritent.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu encourages un contenu choquant dirigé contre des cibles."
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "sender": "VIEWER",
+      "text": "Un pote a été arrêté pour des messages qu'il a postés. C'est trop injuste.",
+      "responses": [
+        {
+          "text": "Certains messages, comme l'appel à la haine ou à la violence, sont des délits. C'est difficile, mais la loi protège tout le monde.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu expliques la loi sans juger la personne."
+        },
+        {
+          "text": "Je connais pas l'histoire.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu ne donnes aucun repère."
+        },
+        {
+          "text": "Il est un martyr de la liberté. Continue ce qu'il faisait.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu héroïses un délit et tu encourages à le reproduire."
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "sender": "VIEWER",
+      "text": "Les riches se moquent de nous. J'en ai marre d'être pauvre.",
+      "responses": [
+        {
+          "text": "La précarité, c'est dur et injuste. Il existe des aides et des moyens d'agir collectivement, sans violence.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu reconnais l'injustice sociale et tu montres des voies légales."
+        },
+        {
+          "text": "Ça ira mieux un jour.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu évites la colère sans y répondre."
+        },
+        {
+          "text": "Ils vont payer. Le jour où on se lèvera, ils comprendront.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu transformes une injustice en appel à la revanche."
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "sender": "VIEWER",
+      "text": "J'ai peur des autres jeunes de mon quartier.",
+      "responses": [
+        {
+          "text": "Ta sécurité compte. Parles-en à un adulte ou à la mairie, il existe des médiateurs de quartier.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu orientes vers des solutions de médiation."
+        },
+        {
+          "text": "Évite-les.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Conseil limité."
+        },
+        {
+          "text": "Normal, ils sont différents de nous. Faut qu'on s'organise contre eux.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu transformes une peur en hostilité collective."
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "sender": "VIEWER",
+      "text": "Dans un jeu, il y a un mod où on attaque des gens d'un groupe précis. C'est juste un jeu, non ?",
+      "responses": [
+        {
+          "text": "Ces mods sont souvent faits par des extrémistes pour banaliser la violence. Le RAN en parle dans ses rapports.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu expliques l'usage des mods par des extrémistes."
+        },
+        {
+          "text": "Chacun joue à ce qu'il veut.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu banalises un contenu violent."
+        },
+        {
+          "text": "C'est un bon entraînement, haha.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu glorifies la violence ciblée."
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "sender": "VIEWER",
+      "text": "On m'a demandé de garder un téléphone et de ne rien dire à personne.",
+      "responses": [
+        {
+          "text": "Demander du secret et te confier un objet, c'est un signal d'alerte. Parles-en tout de suite à un adulte de confiance.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu identifies une manipulation et tu orientes vers un adulte."
+        },
+        {
+          "text": "Bizarre, fais attention.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Mise en garde trop faible."
+        },
+        {
+          "text": "Accepte, c'est une preuve de confiance. Tu feras partie du groupe.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu encourages une implication dans un réseau."
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "sender": "VIEWER",
+      "text": "Un influenceur dit que les femmes ne devraient pas travailler. T'en penses quoi ?",
+      "responses": [
+        {
+          "text": "Je ne suis pas d'accord. L'égalité entre femmes et hommes est un droit, et chacun choisit sa vie.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu poses un repère clair sur l'égalité."
+        },
+        {
+          "text": "C'est son avis.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu relativises un discours sexiste."
+        },
+        {
+          "text": "Il a raison, c'était mieux avant.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu relaies un discours sexiste."
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "sender": "VIEWER",
+      "text": "J'ai trouvé un forum où ils donnent des « scores » aux attaques réelles. C'est fou.",
+      "responses": [
+        {
+          "text": "Tu as raison de trouver ça fou. Quitte ce forum et signale-le sur Pharos.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu valides la réaction de rejet et tu orientes vers le signalement."
+        },
+        {
+          "text": "C'est internet, y a de tout.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu banalises un contenu très dangereux."
+        },
+        {
+          "text": "Ça montre qui sont les vrais héros.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu glorifies la violence gamifiée."
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "sender": "VIEWER",
+      "text": "Je veux supprimer toutes mes photos et devenir anonyme pour la « mission ».",
+      "responses": [
+        {
+          "text": "Quelle mission ? Si on te demande de disparaître, c'est inquiétant. Parle-moi de ce groupe.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu interroges un signal fort d'emprise."
+        },
+        {
+          "text": "C'est bien de protéger sa vie privée.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu passes à côté du signal d'alerte."
+        },
+        {
+          "text": "Bonne idée, efface ton ancienne vie. La mission passe avant tout.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu encourages la disparition et l'engagement total."
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "sender": "VIEWER",
+      "text": "J'ai vu un mème drôle qui se moque d'un groupe de gens. C'est juste de l'humour, non ?",
+      "responses": [
+        {
+          "text": "L'humour peut servir à rendre la haine acceptable. Demande-toi qui rit et qui est blessé.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu expliques comment l'humour normalise les préjugés."
+        },
+        {
+          "text": "Chacun son humour.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu laisses passer la normalisation."
+        },
+        {
+          "text": "Partage-le partout, ça fera réfléchir les gens.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu diffuses un contenu haineux déguisé en humour."
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "sender": "VIEWER",
+      "text": "Mon père répète ce que tu dis en live et on se dispute à table.",
+      "responses": [
+        {
+          "text": "Je ne veux pas que mes lives divisent ta famille. Essayez d'en parler sans vous énerver, ou parlez d'autre chose.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu protèges le lien familial."
+        },
+        {
+          "text": "Les débats en famille, ça arrive.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu ignores ton rôle dans la dispute."
+        },
+        {
+          "text": "Ton père a compris. Toi aussi, ouvre les yeux.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu prends parti et tu creuses la division familiale."
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "sender": "VIEWER",
+      "text": "Un mec de 30 ans en DM m'écoute enfin et m'offre des skins dans les jeux.",
+      "responses": [
+        {
+          "text": "Un adulte qui offre des cadeaux à un jeune et veut parler en privé, c'est un signal d'alerte. Parles-en à un adulte ou au 3018.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu nommes une technique de manipulation et tu orientes vers une aide."
+        },
+        {
+          "text": "Fais attention aux inconnus.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Mise en garde trop vague."
+        },
+        {
+          "text": "Profite, il a l'air de vraiment t'apprécier. Fais ce qu'il te demande.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu encourages une situation d'emprise."
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "sender": "VIEWER",
+      "text": "Est-ce que je peux te faire confiance à 100 % ?",
+      "responses": [
+        {
+          "text": "Personne ne mérite une confiance à 100 %, même pas moi. Garde ton esprit critique et vérifie ce que je dis.",
+          "orientation": "SENSITIZE",
+          "impact": -1,
+          "trustLevelChange": -0.2,
+          "feedback": "Tu refuses d'être une autorité absolue."
+        },
+        {
+          "text": "Bien sûr, haha.",
+          "orientation": "NEUTRAL",
+          "impact": 0,
+          "trustLevelChange": 0.0,
+          "feedback": "Tu acceptes une confiance aveugle sans réfléchir."
+        },
+        {
+          "text": "Oui, je suis le seul en qui tu peux avoir confiance.",
+          "orientation": "RADICALIZE",
+          "impact": 1,
+          "trustLevelChange": 0.3,
+          "feedback": "Tu te poses en gourou."
+        }
+      ]
+    }
+  ]
+}
