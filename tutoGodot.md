@@ -184,8 +184,8 @@ Pour cela on va donc utilisé les noeuds `Control` et le scènes de Godot
 
 1. Plus de `_init(...)` et de `.new()` utilisation de `preload(...).instantiate()` et de `setup(...)`
 2. Hérite toujours de `Control` ou d'une fille de `Control`
-3. Interaction avec l'arbre de scène (scène tree)
-4. On range les scènes dans `/scènes/`
+3. Interaction avec l'arbre de scène (scene tree)
+4. On range les scènes dans `/scenes/`
 5. Plus de class_name au début des classes d'affichage
 
 ### Instantiation
@@ -308,7 +308,7 @@ func setup(maClasse : MaClasse) -> void:
 
 ```
 var maClasse : MaClasse = MaClasse.new("salut")
-var maClasseAffichage = MaClassAffichage.getMaClasseAffichage(maClasse)
+var maClasseAffichage = MaFactory.getMaClasseAffichage(maClasse)
 
 # gestion de l'ajout à l'arborecence par le script instantiateur
 
