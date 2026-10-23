@@ -1,39 +1,48 @@
-extends Node
 class_name Message
 
 enum SenderType {
 	PARTY,
 	VIEWER,
-	STREAMER
-	}
+	STREAMER,
+}
 
-var m_sender : SenderType
-var m_text : String
-var m_response : Array[Response]
+var m_sender: SenderType
+var m_text: String
+var m_response: Array[Response]
+
 
 func _init(sender: String, text: String, responses: Array[Response]):
 	var senderType
-	match sender :
+	match sender:
 		"VIEWER":
-			senderType = SenderType.VIEWER 
+			senderType = SenderType.VIEWER
 		"STREAMER":
-			senderType = SenderType.STREAMER 
+			senderType = SenderType.STREAMER
 		"PARTY":
-			senderType = SenderType.PARTY 
-		
-	
+			senderType = SenderType.PARTY
+
+	m_sender = senderType
+
+
+func _init(sender: String, text: String, responses: Array[Response]):
+	var senderType
+	match sender:
+		"VIEWER":
+			senderType = SenderType.VIEWER
+		"STREAMER":
+			senderType = SenderType.STREAMER
+		"PARTY":
+			senderType = SenderType.PARTY
+
 	m_sender = senderType
 	m_text = text
 	m_response = responses
 	pass
 
 
-func chooseResponse(index: int): 
+func chooseResponse(index: int):
 	return m_response[index]
 
 
-#func loadScene() -> MessageScene:
-	#var message_scene: MessageScene = preload("res://scenes/MessageScene.tscn").instantiate()
-	#message_scene.m_message = self
-	#return message_scene
-	
+func getText() -> String:
+	return m_text

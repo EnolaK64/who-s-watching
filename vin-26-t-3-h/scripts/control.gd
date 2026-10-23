@@ -4,7 +4,9 @@ extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var loader = FileLoader.new()
-	print(loader.getRandomMessage())
+	#print(loader.getRandomMessage())
+	var message = loader.getRandomMessage()
+	add_child(message.getScene())
 	pass # Replace with function body.
 
 
