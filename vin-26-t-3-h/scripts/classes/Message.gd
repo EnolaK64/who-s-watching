@@ -1,12 +1,8 @@
 class_name Message
 
-enum SenderType {
-	PARTY,
-	VIEWER,
-	STREAMER,
-}
 
-var m_sender: SenderType
+
+var m_sender: Enums.SenderType
 var m_text: String
 var m_response: Array[Response]
 
@@ -15,11 +11,11 @@ func _init(sender: String, text: String, responses: Array[Response]):
 	var senderType
 	match sender:
 		"VIEWER":
-			senderType = SenderType.VIEWER
+			senderType = Enums.SenderType.VIEWER
 		"STREAMER":
-			senderType = SenderType.STREAMER
+			senderType = Enums.SenderType.STREAMER
 		"PARTY":
-			senderType = SenderType.PARTY
+			senderType = Enums.SenderType.PARTY
 
 	m_sender = senderType
 	m_text = text

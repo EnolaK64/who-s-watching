@@ -12,11 +12,6 @@ func _init() -> void:
 	pass
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
 func _loadMessages():
 	var file := FileAccess.open(MESSAGE_JSON_PATH, FileAccess.READ)
 	var json_string := file.get_as_text()
