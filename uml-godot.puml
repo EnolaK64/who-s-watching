@@ -1,0 +1,273 @@
+@startuml uml-godot
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+' Godot 4 / GDScript
+' - chaque classe = un fichier .gd avec "class_name"
+' - le stéréotype <<...>> = la classe Godot dont elle hérite (extends)
+' - "_" devant un nom = privé (convention GDScript)
+' - _init() remplace le constructeur «create»
+
+' =====================================================================
+package Controller {
+  class GameController <<Node>> {
+    - _day : int
+    - _player : Player
+    - _community : Community
+    - _log : FullLog
+    - _messages : Array[Message]
+    - _view : GameView
+    + _ready() : void
+    + start_day() : void
+    + end_day() : void
+    + check_time(hours : int) : bool
+    + check_game_over() : bool
+    - _on_action_chosen(action : Action) : void
+    - _on_response_chosen(message : Message, index : int) : void
+    - _on_quiz_finished(training : Training, answers : Array[int]) : void
+  }
+
+  class DataLoader <<Node, autoload>> {
+    + load_trainings(path : String) : Array[Training]
+    + load_messages(path : String) : Array[Message]
+    + load_stream_subjects(path : String) : Array[Stream]
+    + get_random_message() : Message
+    - _read_json(path : String) : Dictionary
+  }
+}
+
+' =====================================================================
+package View {
+  class GameView <<Control>> {
+    + signal action_chosen(action : Action)
+    + signal next_day_requested()
+    + show_day_menu(day : int, time : int, money : float) : void
+    + show_stats(player : Player, community : Community) : void
+    + show_game_over(log : FullLog) : void
+  }
+
+  class TrainingView <<Control>> {
+    + signal training_chosen(training : Training)
+    + signal quiz_finished(training : Training, answers : Array[int])
+    + show_trainings(trainings : Array[Training]) : void
+    + show_question(question : Question) : void
+    + show_score(score : float, skill : Skill) : void
+  }
+
+  class StreamView <<Control>> {
+    + signal subject_chosen(stream : Stream)
+    + show_subjects(subjects : Array[Stream]) : void
+    + show_chat_line(pseudo : String, text : String) : void
+    + show_result(result : StreamResult) : void
+  }
+
+  class MessageView <<Control>> {
+    + signal response_chosen(message : Message, index : int)
+    + show_message(message : Message) : void
+    + show_response_effect(response : Response) : void
+  }
+
+  class LogView <<Control>> {
+    + show_day_log(data : LogData) : void
+  }
+}
+
+' =====================================================================
+package Model {
+  class Enums <<RefCounted>> {
+    + enum Orientation { RADICALIZE, SENSITIZE, NEUTRAL }
+    + enum SenderType { PARTY, VIEWER, STREAMER }
+    + enum SkillEffect { STREAM_IMPACT, STREAM_AUDIENCE, DONATIONS, DM_IMPACT, DM_DURATION, DM_PROTECT, PASSIVE_DRIFT, BLOCK_RADICAL_CHAT, REVEAL_AT_RISK, REPORT_CONTENT, RESISTANCE, PREVENT_GAME_OVER }
+  }
+
+  class Player <<RefCounted>> {
+    + signal stats_changed()
+    - _time : int
+    - _money : float
+    - _skills : Array[Skill]
+    + _init(time : int, money : float)
+    + use_money(amount : float) : void
+    + earn_money(amount : float) : void
+    + use_time(amount : int) : void
+    + add_skill(skill : Skill) : void
+    + get_multiplier(effect : Enums.SkillEffect) : float
+  }
+
+  class Skill <<RefCounted>> {
+    - _name : String
+    - _description : String
+    - _effect : Enums.SkillEffect
+    - _rate : float
+    + _init(name : String, description : String, effect : Enums.SkillEffect)
+    + increase_rate(amount : float) : void
+  }
+
+  class Community <<RefCounted>> {
+    + signal community_changed()
+    - _viewer_count : int
+    - _radicalized_count : int
+    - _sensitized_count : int
+    + _init(viewer_count : int)
+    + gained_followers(count : int) : void
+    + get_followers() : int
+    + move_viewers(amount : int) : void
+    + get_radicalized_count() : int
+  }
+
+  class Action <<RefCounted>> {
+    ' classe de base : remplace l'interface (pas d'interface en GDScript)
+    + get_time_used() : int
+    + get_money_used() : float
+    + get_money_earned() : float
+    + execute(player : Player, community : Community) : void
+  }
+
+  class Training {
+    - _id : int
+    - _title : String
+    - _source : String
+    - _source_url : String
+    - _orientation : Enums.Orientation
+    - _cost : float
+    - _duration : int
+    - _skill : Skill
+    - _quiz : Quiz
+    + _init(data : Dictionary)
+    + execute(player : Player, community : Community) : void
+    + create_skill(score : float) : Skill
+  }
+
+  class Quiz <<RefCounted>> {
+    - _title : String
+    - _questions : Array[Question]
+    + _init(data : Dictionary)
+    + get_score(answers : Array[int]) : float
+  }
+
+  class Question <<RefCounted>> {
+    - _text : String
+    - _choices : Array[String]
+    - _correct : int
+    + _init(data : Dictionary)
+    + is_correct(index : int) : bool
+  }
+
+  class Stream {
+    - _subject : String
+    - _orientation : Enums.Orientation
+    - _base_impact : int
+    - _duration : int
+    - _donation_rate : float
+    + _init(data : Dictionary)
+    + execute(player : Player, community : Community) : void
+    + get_result() : StreamResult
+  }
+
+  class StreamResult <<RefCounted>> {
+    - _donations : float
+    - _moved_viewers : int
+    + _init(donations : float, moved_viewers : int)
+  }
+
+  class Message {
+    - _id : int
+    - _sender : Enums.SenderType
+    - _text : String
+    - _responses : Array[Response]
+    - _chosen_response : int
+    - _party : Party
+    + _init(data : Dictionary)
+    + choose_response(index : int) : void
+    + execute(player : Player, community : Community) : void
+  }
+
+  class Response <<RefCounted>> {
+    - _text : String
+    - _orientation : Enums.Orientation
+    - _impact : int
+    - _trust_level_change : float
+    - _feedback : String
+    + _init(data : Dictionary)
+  }
+
+  class Party <<RefCounted>> {
+    ' classe de base (Godot 4.5+ : peut être marquée @abstract)
+    - _trust_level : float
+    + change_trust(amount : float) : void
+  }
+
+  class ExtremistGroup
+  class PreventionGroup
+
+  class PartyFactory <<RefCounted>> {
+    + {static} create_party(orientation : Enums.Orientation) : Party
+  }
+
+  class FullLog <<RefCounted>> {
+    - _log_datas : Array[LogData]
+    + add_day(data : LogData) : void
+  }
+
+  class LogData <<RefCounted>> {
+    - _day : int
+    - _money_earned : float
+    - _sensitized_count : int
+    - _radicalized_count : int
+    - _lost_count : int
+    + _init(day : int, sensitized : int, radicalized : int, lost : int)
+    + get_sensitized() : int
+    + get_radicalized() : int
+    + get_total_manip() : int
+    + get_radicalization_rate() : float
+  }
+}
+
+' ===== Controller =====
+GameController *-- "1" Player : _player
+GameController *-- "1" Community : _community
+GameController *-- "1" FullLog : _log
+GameController --> "*" Message : _messages
+GameController --> "1" GameView : _view
+GameController ..> DataLoader : utilise
+GameController ..> Action : exécute
+
+' ===== Signaux (la vue prévient le contrôleur) =====
+GameView ..> GameController : <<signal>> action_chosen
+TrainingView ..> GameController : <<signal>> quiz_finished
+MessageView ..> GameController : <<signal>> response_chosen
+StreamView ..> GameController : <<signal>> subject_chosen
+
+' ===== Scènes enfants de la vue =====
+GameView *-- TrainingView
+GameView *-- StreamView
+GameView *-- MessageView
+GameView *-- LogView
+
+' ===== Model =====
+DataLoader ..> Training : <<create>>
+DataLoader ..> Message : <<create>>
+DataLoader ..> Stream : <<create>>
+
+Player *-- "*" Skill : _skills
+Skill ..> Enums
+
+Action <|-- Training
+Action <|-- Stream
+Action <|-- Message
+
+Training *-- "1" Quiz
+Training *-- "1" Skill : _skill
+Quiz *-- "5" Question
+
+Stream ..> StreamResult : <<create>>
+
+Message *-- "3" Response
+Message --> "0..1" Party : _party
+
+Party <|-- ExtremistGroup
+Party <|-- PreventionGroup
+PartyFactory ..> Party : <<create>>
+
+FullLog *-- "*" LogData
+@enduml
