@@ -62,5 +62,4 @@ func getRandomMessage():
 			)
 			responsesObj.push_front(responseObj)
 		return Message.new(randomMessage.sender, randomMessage.text, responsesObj)
-
 	pass

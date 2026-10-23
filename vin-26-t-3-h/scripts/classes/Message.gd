@@ -22,19 +22,6 @@ func _init(sender: String, text: String, responses: Array[Response]):
 			senderType = SenderType.PARTY
 
 	m_sender = senderType
-
-
-func _init(sender: String, text: String, responses: Array[Response]):
-	var senderType
-	match sender:
-		"VIEWER":
-			senderType = SenderType.VIEWER
-		"STREAMER":
-			senderType = SenderType.STREAMER
-		"PARTY":
-			senderType = SenderType.PARTY
-
-	m_sender = senderType
 	m_text = text
 	m_response = responses
 	pass
