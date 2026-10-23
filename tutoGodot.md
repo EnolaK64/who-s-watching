@@ -99,7 +99,7 @@ class_name [Nom Classe]
 
 # constructeur
 func _init() :
-    return ...
+    ...
 ```
 
 Pour instancier une classe on utilise la methode `.new()` avec les arguments du constucteur dans les parenthèses de la methode
@@ -108,7 +108,7 @@ Pour instancier une classe on utilise la methode `.new()` avec les arguments du 
 
 **MaClasse.gd**
 
-```
+```gdscript
 class_name MaClasse
 func _init(arg1, arg2) :
     #do something...
@@ -162,7 +162,8 @@ func sayHello() -> void:
 func sayBye(personne : String) -> void:
     print("Aurevoir ", personne)
 
-func sum()
+func sum(a : number)-> int :
+    
 ```
 
 **main.gd**
