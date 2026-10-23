@@ -7,12 +7,22 @@ enum SenderType {
 	STREAMER
 	}
 
-var m_sender := SenderType
+var m_sender : SenderType
 var m_text : String
 var m_response : Array[Response]
 
-func _init(sender: SenderType, text: String, responses: Array[Response]):
-	m_sender = sender
+func _init(sender: String, text: String, responses: Array[Response]):
+	var senderType
+	match sender :
+		"VIEWER":
+			senderType = SenderType.VIEWER 
+		"STREAMER":
+			senderType = SenderType.STREAMER 
+		"PARTY":
+			senderType = SenderType.PARTY 
+		
+	
+	m_sender = senderType
 	m_text = text
 	m_response = responses
 	pass
@@ -20,4 +30,10 @@ func _init(sender: SenderType, text: String, responses: Array[Response]):
 
 func chooseResponse(index: int): 
 	return m_response[index]
+
+
+#func loadScene() -> MessageScene:
+	#var message_scene: MessageScene = preload("res://scenes/MessageScene.tscn").instantiate()
+	#message_scene.m_message = self
+	#return message_scene
 	

@@ -39,17 +39,19 @@ func _loadTrainings() :
 	file.close()
 	pass
 
-func getRandomMessage() : 
+func getRandomMessage()  : 
 	var randomIndex = randi_range(0, m_messages.size())
 	var randomMessage = m_messages[randomIndex]
-	var senderType : Message.SenderType
-	match randomMessage.sender :
-		"VIEWER":
-			senderType = Message.SenderType.VIEWER 
-		"STREAMER":
-			senderType = Message.SenderType.STREAMER 
-		"PARTY":
-			senderType = Message.SenderType.PARTY 
+	
 		
-	Message.new(senderType, randomMessage.text, randomMessage.responses)
+	if typeof(randomMessage.responses) == TYPE_ARRAY:
+		var responses = randomMessage.responses
+		var responsesObj : Array[Response] = []
+		for res in responses: 
+			print(res.text)
+			var responseObj = Response.new(res.text, res.orientation,res.impact, res.trustLevelChange)
+			responsesObj.push_front(responseObj)
+		return Message.new(randomMessage.sender, randomMessage.text,responsesObj) 
+		
+		
 	pass
