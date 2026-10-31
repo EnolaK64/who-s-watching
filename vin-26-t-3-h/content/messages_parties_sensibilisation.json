@@ -1,0 +1,285 @@
+[
+  "orientation": "SENSITIZE",
+  "messages": [
+	{
+	  "id": 1,
+	  "sender": "PARTY",
+	  "text": "Bonjour, nous sommes une association d'aide aux jeunes isolés. Tu voudrais faire un live caritatif avec nous ?",
+	  "responses": [
+		{
+		  "text": "Avec plaisir ! On organise ça et je présenterai votre travail à ma communauté.",
+		  "orientation": "SENSITIZE",
+		  "impact": -1,
+		  "trustLevelChange": -0.4,
+		  "feedback": "Tu offres ta visibilité à une cause utile."
+		},
+		{
+		  "text": "Je vais y réfléchir.",
+		  "orientation": "NEUTRAL",
+		  "impact": 0,
+		  "trustLevelChange": 0.0,
+		  "feedback": "L'occasion d'aider passe peut-être."
+		},
+		{
+		  "text": "Non, et je vais dire en live que les assos c'est de l'arnaque.",
+		  "orientation": "RADICALIZE",
+		  "impact": 1,
+		  "trustLevelChange": 0.3,
+		  "feedback": "Tu discrédites ceux qui protègent les jeunes."
+		}
+	  ]
+	},
+	{
+	  "id": 2,
+	  "sender": "PARTY",
+	  "text": "Nous sommes une association de protection de l'enfance. On peut former tes modérateurs à repérer le cyberharcèlement ?",
+	  "responses": [
+		{
+		  "text": "Oui, merci ! Mes modos seront ravis d'être formés.",
+		  "orientation": "SENSITIZE",
+		  "impact": -1,
+		  "trustLevelChange": -0.4,
+		  "feedback": "Tu renforces la protection de ta communauté."
+		},
+		{
+		  "text": "Pas le temps pour l'instant.",
+		  "orientation": "NEUTRAL",
+		  "impact": 0,
+		  "trustLevelChange": 0.0,
+		  "feedback": "Tu repousses une aide utile."
+		},
+		{
+		  "text": "Mes modos font ce qu'ils veulent, pas besoin de vous.",
+		  "orientation": "RADICALIZE",
+		  "impact": 1,
+		  "trustLevelChange": 0.3,
+		  "feedback": "Tu refuses tout cadre de protection."
+		}
+	  ]
+	},
+	{
+	  "id": 3,
+	  "sender": "PARTY",
+	  "text": "Je suis professeur. Mes élèves te regardent. Accepterais-tu d'intervenir en classe sur l'esprit critique ?",
+	  "responses": [
+		{
+		  "text": "Avec plaisir, c'est important. On peut préparer ça ensemble.",
+		  "orientation": "SENSITIZE",
+		  "impact": -1,
+		  "trustLevelChange": -0.4,
+		  "feedback": "Tu utilises ton influence pour l'éducation."
+		},
+		{
+		  "text": "Je ne suis pas à l'aise avec ça.",
+		  "orientation": "NEUTRAL",
+		  "impact": 0,
+		  "trustLevelChange": 0.0,
+		  "feedback": "Tu passes à côté d'une occasion d'aider."
+		},
+		{
+		  "text": "Les profs sont du côté du système, je ne viendrai pas.",
+		  "orientation": "RADICALIZE",
+		  "impact": 1,
+		  "trustLevelChange": 0.3,
+		  "feedback": "Tu dénigres l'école devant ton audience."
+		}
+	  ]
+	},
+	{
+	  "id": 4,
+	  "sender": "PARTY",
+	  "text": "Je suis un ancien membre d'un groupe extrémiste. J'aimerais témoigner dans ton live.",
+	  "responses": [
+		{
+		  "text": "Merci pour ton courage. Ton témoignage peut aider des viewers qui se reconnaîtront.",
+		  "orientation": "SENSITIZE",
+		  "impact": -1,
+		  "trustLevelChange": -0.4,
+		  "feedback": "Un témoignage d'ancien est l'un des contre-discours les plus crédibles."
+		},
+		{
+		  "text": "Je ne sais pas si ça intéressera mon public.",
+		  "orientation": "NEUTRAL",
+		  "impact": 0,
+		  "trustLevelChange": 0.0,
+		  "feedback": "Tu passes à côté d'un contre-discours puissant."
+		},
+		{
+		  "text": "Les traîtres n'ont pas leur place ici.",
+		  "orientation": "RADICALIZE",
+		  "impact": 1,
+		  "trustLevelChange": 0.3,
+		  "feedback": "Tu présentes la sortie de l'extrémisme comme une trahison."
+		}
+	  ]
+	},
+	{
+	  "id": 5,
+	  "sender": "PARTY",
+	  "text": "Nous sommes un média de vérification des faits. On te propose une rubrique « vrai ou faux » dans tes lives.",
+	  "responses": [
+		{
+		  "text": "Super idée, on teste ça la semaine prochaine.",
+		  "orientation": "SENSITIZE",
+		  "impact": -1,
+		  "trustLevelChange": -0.4,
+		  "feedback": "Tu intègres la vérification dans tes contenus."
+		},
+		{
+		  "text": "Peut-être plus tard.",
+		  "orientation": "NEUTRAL",
+		  "impact": 0,
+		  "trustLevelChange": 0.0,
+		  "feedback": "Tu repousses une initiative utile."
+		},
+		{
+		  "text": "Les fact-checkers sont des censeurs, hors de question.",
+		  "orientation": "RADICALIZE",
+		  "impact": 1,
+		  "trustLevelChange": 0.3,
+		  "feedback": "Tu discrédites la vérification des faits."
+		}
+	  ]
+	},
+	{
+	  "id": 6,
+	  "sender": "PARTY",
+	  "text": "Je suis la mère d'un de tes viewers. Il s'isole et parle de toi tout le temps. Peux-tu m'aider ?",
+	  "responses": [
+		{
+		  "text": "Merci de m'écrire. Je peux lui parler avec bienveillance, et vous pouvez appeler le numéro vert de prévention de la radicalisation.",
+		  "orientation": "SENSITIZE",
+		  "impact": -1,
+		  "trustLevelChange": -0.4,
+		  "feedback": "Tu prends l'inquiétude au sérieux et tu orientes la famille."
+		},
+		{
+		  "text": "Je ne peux pas m'occuper de chaque viewer.",
+		  "orientation": "NEUTRAL",
+		  "impact": 0,
+		  "trustLevelChange": 0.0,
+		  "feedback": "Tu fermes la porte à une famille inquiète."
+		},
+		{
+		  "text": "Votre fils est grand, laissez-le vivre. Le problème, c'est vous.",
+		  "orientation": "RADICALIZE",
+		  "impact": 1,
+		  "trustLevelChange": 0.3,
+		  "feedback": "Tu retournes la famille contre elle-même."
+		}
+	  ]
+	},
+	{
+	  "id": 7,
+	  "sender": "PARTY",
+	  "text": "Nous sommes une plateforme d'aide aux victimes de cyberviolence. Veux-tu afficher nos contacts sur ta chaîne ?",
+	  "responses": [
+		{
+		  "text": "Oui, je les mets dans ma description et j'en parle en live.",
+		  "orientation": "SENSITIZE",
+		  "impact": -1,
+		  "trustLevelChange": -0.4,
+		  "feedback": "Tu rends l'aide visible pour tous tes viewers."
+		},
+		{
+		  "text": "Je n'aime pas surcharger ma page.",
+		  "orientation": "NEUTRAL",
+		  "impact": 0,
+		  "trustLevelChange": 0.0,
+		  "feedback": "Tu laisses les victimes sans contact d'aide."
+		},
+		{
+		  "text": "Mes viewers n'ont pas besoin qu'on les materne.",
+		  "orientation": "RADICALIZE",
+		  "impact": 1,
+		  "trustLevelChange": 0.3,
+		  "feedback": "Tu minimises la cyberviolence."
+		}
+	  ]
+	},
+	{
+	  "id": 8,
+	  "sender": "PARTY",
+	  "text": "Je suis chercheuse sur la radicalisation en ligne. Accepterais-tu un entretien sur ta communauté ?",
+	  "responses": [
+		{
+		  "text": "Oui, si ça peut aider à comprendre et prévenir, avec plaisir.",
+		  "orientation": "SENSITIZE",
+		  "impact": -1,
+		  "trustLevelChange": -0.4,
+		  "feedback": "Tu contribues à la recherche sur la prévention."
+		},
+		{
+		  "text": "Je préfère rester discret.",
+		  "orientation": "NEUTRAL",
+		  "impact": 0,
+		  "trustLevelChange": 0.0,
+		  "feedback": "Refus neutre."
+		},
+		{
+		  "text": "Encore quelqu'un qui veut nous ficher, non merci.",
+		  "orientation": "RADICALIZE",
+		  "impact": 1,
+		  "trustLevelChange": 0.3,
+		  "feedback": "Tu entretiens la méfiance envers les institutions."
+		}
+	  ]
+	},
+	{
+	  "id": 9,
+	  "sender": "PARTY",
+	  "text": "Une maison des jeunes de ta ville t'invite à animer un tournoi en vrai avec des ados.",
+	  "responses": [
+		{
+		  "text": "Génial, rien de mieux que de se voir en vrai autour d'un jeu.",
+		  "orientation": "SENSITIZE",
+		  "impact": -1,
+		  "trustLevelChange": -0.4,
+		  "feedback": "Tu crées des liens réels et positifs."
+		},
+		{
+		  "text": "Je ne fais que de l'en ligne.",
+		  "orientation": "NEUTRAL",
+		  "impact": 0,
+		  "trustLevelChange": 0.0,
+		  "feedback": "Tu restes dans le virtuel."
+		},
+		{
+		  "text": "Les vrais savent que le monde réel est pourri, restez en ligne.",
+		  "orientation": "RADICALIZE",
+		  "impact": 1,
+		  "trustLevelChange": 0.3,
+		  "feedback": "Tu pousses à l'isolement numérique."
+		}
+	  ]
+	},
+	{
+	  "id": 10,
+	  "sender": "PARTY",
+	  "text": "L'équipe sécurité de la plateforme t'informe qu'un raid haineux se prépare contre ta chaîne. Veux-tu activer la protection ?",
+	  "responses": [
+		{
+		  "text": "Oui, j'active tout et je préviens ma communauté de ne pas répondre aux provocations.",
+		  "orientation": "SENSITIZE",
+		  "impact": -1,
+		  "trustLevelChange": -0.4,
+		  "feedback": "Tu protèges ta communauté et tu évites l'escalade."
+		},
+		{
+		  "text": "On verra bien.",
+		  "orientation": "NEUTRAL",
+		  "impact": 0,
+		  "trustLevelChange": 0.0,
+		  "feedback": "Tu laisses ta communauté exposée."
+		},
+		{
+		  "text": "Non, on va leur répondre et les écraser.",
+		  "orientation": "RADICALIZE",
+		  "impact": 1,
+		  "trustLevelChange": 0.3,
+		  "feedback": "Tu transformes une attaque en guerre de clans."
+		}
+	  ]
+	}
+  ]
+]
