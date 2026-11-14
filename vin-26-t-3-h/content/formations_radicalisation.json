@@ -1,675 +1,472 @@
 [
-  "orientation": "RADICALIZE",
-  "trainings": [
 	{
-	  "id": 1,
-	  "title": "Apprentissage des codes et lexiques identitaires",
-	  "cost": 50,
-	  "duration": 2,
-	  "source": {
-		"description": "Webinaire du CRPRS : les communautés radicales (djihadosphère, ultra-droite) utilisent un vocabulaire, des images et des métaphores pour s'exclure des autres.",
-		"url": null,
-		"note": "Source fournie par Alyxiane (lien à ajouter)"
-	  },
-	  "skill": {
-		"name": "Mots-codes en live",
-		"description": "Utilise des mots-codes et des private jokes en plein live, ce qui crée un sentiment de supériorité chez les viewers qui comprennent.",
-		"effect": "STREAM_IMPACT"
-	  },
-	  "quiz": {
-		"title": "Quiz : Apprentissage des codes et lexiques identitaires",
-		"questions": [
-		  {
-			"text": "À quoi servent les mots-codes dans une communauté radicale ?",
-			"choices": [
-			  "À respecter les règles des plateformes",
-			  "À se reconnaître entre membres et exclure les autres",
-              "À rendre les messages plus polis"
-			],
-			"correct": 1
-		  },
-		  {
-			"text": "Pourquoi ces codes passent-ils souvent la modération ?",
-			"choices": [
-			  "Les modérateurs les valident",
-			  "Ils ont l'air anodins pour ceux qui ne les connaissent pas",
-              "Ils sont autorisés par la loi"
-			],
-			"correct": 1
-		  },
-		  {
-			"text": "Quel sentiment crée le fait de « comprendre la blague » ?",
-			"choices": [
-			  "De l'ennui",
-			  "De la méfiance envers le groupe",
-              "Un sentiment d'appartenance et de supériorité"
-			],
-			"correct": 2
-		  },
-		  {
-			"text": "Les images et métaphores servent souvent à…",
-			"choices": [
-			  "Citer des sources",
-			  "Rendre des idées extrêmes plus acceptables",
-              "Informer de façon neutre"
-			],
-			"correct": 1
-		  },
-		  {
-			"text": "Quel est l'effet d'un lexique propre au groupe ?",
-			"choices": [
-			  "Le groupe s'ouvre aux autres",
-			  "Le groupe se ferme et rejette ceux qui ne parlent pas comme lui",
-              "Aucun effet"
-			],
-			"correct": 1
-		  }
-		]
-	  },
-	  "orientation": "RADICALIZE"
+		"id": 1,
+		"title": "Apprentissage des codes et lexiques identitaires",
+		"cost": 50,
+		"duration": 2,
+		"source": {
+			"description": "Webinaire du CRPRS : les communautés radicales (djihadosphère, ultra-droite) utilisent un vocabulaire, des images et des métaphores pour s'exclure des autres.",
+			"url": null,
+			"note": "Source fournie par Alyxiane (lien à ajouter)"
+		},
+		"skill": {
+			"name": "Mots-codes en live",
+			"description": "Utilise des mots-codes et des private jokes en plein live, ce qui crée un sentiment de supériorité chez les viewers qui comprennent.",
+			"effect": "STREAM_IMPACT"
+		},
+		"quiz": {
+			"title": "Quiz : Apprentissage des codes et lexiques identitaires",
+			"questions": [
+				{
+					"text": "À quoi servent les mots-codes dans une communauté radicale ?",
+					"choices": ["À respecter les règles des plateformes", "À se reconnaître entre membres et exclure les autres", "À rendre les messages plus polis"],
+					"correct": 1
+				},
+				{
+					"text": "Pourquoi ces codes passent-ils souvent la modération ?",
+					"choices": ["Les modérateurs les valident", "Ils ont l'air anodins pour ceux qui ne les connaissent pas", "Ils sont autorisés par la loi"],
+					"correct": 1
+				},
+				{
+					"text": "Quel sentiment crée le fait de « comprendre la blague » ?",
+					"choices": ["De l'ennui", "De la méfiance envers le groupe", "Un sentiment d'appartenance et de supériorité"],
+					"correct": 2
+				},
+				{
+					"text": "Les images et métaphores servent souvent à…",
+					"choices": ["Citer des sources", "Rendre des idées extrêmes plus acceptables", "Informer de façon neutre"],
+					"correct": 1
+				},
+				{
+					"text": "Quel est l'effet d'un lexique propre au groupe ?",
+					"choices": ["Le groupe s'ouvre aux autres", "Le groupe se ferme et rejette ceux qui ne parlent pas comme lui", "Aucun effet"],
+					"correct": 1
+				}
+			]
+		},
+		"orientation": "RADICALIZE"
 	},
 	{
-	  "id": 2,
-	  "title": "Techniques de désignation du bouc émissaire",
-	  "cost": 55,
-	  "duration": 2,
-	  "source": {
-		"description": "Webinaire du CRPRS : l'exposition d'un motif de plainte et la désignation d'ennemis sont récurrentes dans toutes les mouvances.",
-		"url": null,
-		"note": "Source fournie par Alyxiane (lien à ajouter)"
-	  },
-	  "skill": {
-		"name": "Bouc émissaire",
-		"description": "Transforme la frustration de ses viewers en hostilité envers un groupe précis.",
-		"effect": "STREAM_IMPACT"
-	  },
-	  "quiz": {
-		"title": "Quiz : Techniques de désignation du bouc émissaire",
-		"questions": [
-		  {
-			"text": "Quel est le point de départ du discours du bouc émissaire ?",
-			"choices": [
-			  "Une étude scientifique",
-			  "Un débat contradictoire",
-              "Un motif de plainte ou une frustration"
-			],
-			"correct": 2
-		  },
-		  {
-			"text": "Que fait ce discours de la frustration ?",
-			"choices": [
-			  "Il la dirige vers un groupe désigné comme coupable",
-			  "Il l'ignore",
-              "Il la résout"
-			],
-			"correct": 0
-		  },
-		  {
-			"text": "Pourquoi ce mécanisme marche-t-il ?",
-			"choices": [
-			  "Il est toujours vrai",
-			  "Il demande beaucoup de réflexion",
-              "Il donne une explication simple à des problèmes complexes"
-			],
-			"correct": 2
-		  },
-		  {
-			"text": "Selon la source, ce mécanisme se retrouve…",
-			"choices": [
-			  "Uniquement en politique",
-			  "Dans une seule idéologie",
-              "Dans toutes les mouvances radicales"
-			],
-			"correct": 2
-		  },
-		  {
-			"text": "Quelle conséquence pour le groupe désigné ?",
-			"choices": [
-			  "Il est mieux compris",
-			  "Aucune",
-              "Il devient une cible d'hostilité"
-			],
-			"correct": 2
-		  }
-		]
-	  },
-	  "orientation": "RADICALIZE"
+		"id": 2,
+		"title": "Techniques de désignation du bouc émissaire",
+		"cost": 55,
+		"duration": 2,
+		"source": {
+			"description": "Webinaire du CRPRS : l'exposition d'un motif de plainte et la désignation d'ennemis sont récurrentes dans toutes les mouvances.",
+			"url": null,
+			"note": "Source fournie par Alyxiane (lien à ajouter)"
+		},
+		"skill": {
+			"name": "Bouc émissaire",
+			"description": "Transforme la frustration de ses viewers en hostilité envers un groupe précis.",
+			"effect": "STREAM_IMPACT"
+		},
+		"quiz": {
+			"title": "Quiz : Techniques de désignation du bouc émissaire",
+			"questions": [
+				{
+					"text": "Quel est le point de départ du discours du bouc émissaire ?",
+					"choices": ["Une étude scientifique", "Un débat contradictoire", "Un motif de plainte ou une frustration"],
+					"correct": 2
+				},
+				{
+					"text": "Que fait ce discours de la frustration ?",
+					"choices": ["Il la dirige vers un groupe désigné comme coupable", "Il l'ignore", "Il la résout"],
+					"correct": 0
+				},
+				{
+					"text": "Pourquoi ce mécanisme marche-t-il ?",
+					"choices": ["Il est toujours vrai", "Il demande beaucoup de réflexion", "Il donne une explication simple à des problèmes complexes"],
+					"correct": 2
+				},
+				{
+					"text": "Selon la source, ce mécanisme se retrouve…",
+					"choices": ["Uniquement en politique", "Dans une seule idéologie", "Dans toutes les mouvances radicales"],
+					"correct": 2
+				},
+				{
+					"text": "Quelle conséquence pour le groupe désigné ?",
+					"choices": ["Il est mieux compris", "Aucune", "Il devient une cible d'hostilité"],
+					"correct": 2
+				}
+			]
+		},
+		"orientation": "RADICALIZE"
 	},
 	{
-	  "id": 3,
-	  "title": "Optimisation algorithmique",
-	  "cost": 60,
-	  "duration": 3,
-	  "source": {
-		"description": "Podcast « Le jeune facho » : les algorithmes enferment l'utilisateur dans une boucle de contenus de plus en plus extrêmes.",
-		"url": null,
-		"note": "Source fournie par Alyxiane (lien à ajouter)"
-	  },
-	  "skill": {
-		"name": "Titres et miniatures choc",
-		"description": "Choisit des titres et miniatures choc pour que l'algorithme pousse ses lives : chaque stream touche plus de viewers.",
-		"effect": "STREAM_AUDIENCE"
-	  },
-	  "quiz": {
-		"title": "Quiz : Optimisation algorithmique",
-		"questions": [
-		  {
-			"text": "Sur quoi l'algorithme se base-t-il surtout pour recommander un contenu ?",
-			"choices": [
-			  "La fiabilité de l'information",
-			  "L'ancienneté de la vidéo",
-              "L'engagement (vues, réactions, temps passé)"
-			],
-			"correct": 2
-		  },
-		  {
-			"text": "Qu'est-ce qu'une bulle de filtre ?",
-			"choices": [
-			  "Ne voir que des contenus qui confirment ce qu'on pense déjà",
-			  "Un filtre photo",
-              "Un bloqueur de publicité"
-			],
-			"correct": 0
-		  },
-		  {
-			"text": "Pourquoi les contenus extrêmes sont-ils favorisés ?",
-			"choices": [
-			  "Ils sont plus vrais",
-			  "Ils sont choisis à la main",
-              "Ils provoquent des émotions fortes qui font réagir"
-			],
-			"correct": 2
-		  },
-		  {
-			"text": "Que se passe-t-il quand on enchaîne les vidéos d'un même type ?",
-			"choices": [
-			  "L'algorithme propose l'inverse",
-			  "Rien ne change",
-              "On s'en voit proposer de plus en plus, parfois plus extrêmes"
-			],
-			"correct": 2
-		  },
-		  {
-			"text": "Qui est le plus exposé à cette boucle ?",
-			"choices": [
-			  "Les personnes isolées qui passent beaucoup de temps en ligne",
-			  "Uniquement les adultes",
-              "Personne"
-			],
-			"correct": 0
-		  }
-		]
-	  },
-	  "orientation": "RADICALIZE"
+		"id": 3,
+		"title": "Optimisation algorithmique",
+		"cost": 60,
+		"duration": 3,
+		"source": {
+			"description": "Podcast « Le jeune facho » : les algorithmes enferment l'utilisateur dans une boucle de contenus de plus en plus extrêmes.",
+			"url": null,
+			"note": "Source fournie par Alyxiane (lien à ajouter)"
+		},
+		"skill": {
+			"name": "Titres et miniatures choc",
+			"description": "Choisit des titres et miniatures choc pour que l'algorithme pousse ses lives : chaque stream touche plus de viewers.",
+			"effect": "STREAM_AUDIENCE"
+		},
+		"quiz": {
+			"title": "Quiz : Optimisation algorithmique",
+			"questions": [
+				{
+					"text": "Sur quoi l'algorithme se base-t-il surtout pour recommander un contenu ?",
+					"choices": ["La fiabilité de l'information", "L'ancienneté de la vidéo", "L'engagement (vues, réactions, temps passé)"],
+					"correct": 2
+				},
+				{
+					"text": "Qu'est-ce qu'une bulle de filtre ?",
+					"choices": ["Ne voir que des contenus qui confirment ce qu'on pense déjà", "Un filtre photo", "Un bloqueur de publicité"],
+					"correct": 0
+				},
+				{
+					"text": "Pourquoi les contenus extrêmes sont-ils favorisés ?",
+					"choices": ["Ils sont plus vrais", "Ils sont choisis à la main", "Ils provoquent des émotions fortes qui font réagir"],
+					"correct": 2
+				},
+				{
+					"text": "Que se passe-t-il quand on enchaîne les vidéos d'un même type ?",
+					"choices": ["L'algorithme propose l'inverse", "Rien ne change", "On s'en voit proposer de plus en plus, parfois plus extrêmes"],
+					"correct": 2
+				},
+				{
+					"text": "Qui est le plus exposé à cette boucle ?",
+					"choices": ["Les personnes isolées qui passent beaucoup de temps en ligne", "Uniquement les adultes", "Personne"],
+					"correct": 0
+				}
+			]
+		},
+		"orientation": "RADICALIZE"
 	},
 	{
-	  "id": 4,
-	  "title": "Mécaniques d'emprise et posture du gourou",
-	  "cost": 70,
-	  "duration": 3,
-	  "source": {
-		"description": "Podcast « Ma fille sous influence » : l'isolement de la victime par rapport à ses proches.",
-		"url": null,
-		"note": "Source fournie par Alyxiane (lien à ajouter)"
-	  },
-	  "skill": {
-		"name": "Posture du gourou",
-		"description": "Convainc ses viewers que leurs parents et amis ne les comprennent pas, et que seule la communauté du chat est leur vraie famille.",
-		"effect": "DM_IMPACT"
-	  },
-	  "quiz": {
-		"title": "Quiz : Mécaniques d'emprise et posture du gourou",
-		"questions": [
-		  {
-			"text": "Quelle est l'étape clé de l'emprise décrite dans le podcast ?",
-			"choices": [
-			  "L'aider à se faire des amis",
-			  "La laisser libre",
-              "Isoler la victime de ses proches"
-			],
-			"correct": 2
-		  },
-		  {
-			"text": "« Toi seul comprends la vérité » : c'est…",
-			"choices": [
-			  "Une flatterie qui sépare la personne des autres",
-			  "Un compliment sincère",
-              "Une information neutre"
-			],
-			"correct": 0
-		  },
-		  {
-			"text": "Pourquoi isoler la victime ?",
-			"choices": [
-			  "Pour la protéger",
-			  "Pour qu'elle dépende entièrement du groupe",
-              "Par hasard"
-			],
-			"correct": 1
-		  },
-		  {
-			"text": "Quel signe peut montrer une emprise ?",
-			"choices": [
-			  "Un nouveau jeu préféré",
-			  "Une nouvelle coiffure",
-              "Une rupture brutale avec la famille et les activités"
-			],
-			"correct": 2
-		  },
-		  {
-			"text": "Que ressentent souvent les proches ?",
-			"choices": [
-			  "Rien",
-			  "De l'impuissance face à quelqu'un qui ne les écoute plus",
-              "De la joie"
-			],
-			"correct": 1
-		  }
-		]
-	  },
-	  "orientation": "RADICALIZE"
+		"id": 4,
+		"title": "Mécaniques d'emprise et posture du gourou",
+		"cost": 70,
+		"duration": 3,
+		"source": {
+			"description": "Podcast « Ma fille sous influence » : l'isolement de la victime par rapport à ses proches.",
+			"url": null,
+			"note": "Source fournie par Alyxiane (lien à ajouter)"
+		},
+		"skill": {
+			"name": "Posture du gourou",
+			"description": "Convainc ses viewers que leurs parents et amis ne les comprennent pas, et que seule la communauté du chat est leur vraie famille.",
+			"effect": "DM_IMPACT"
+		},
+		"quiz": {
+			"title": "Quiz : Mécaniques d'emprise et posture du gourou",
+			"questions": [
+				{
+					"text": "Quelle est l'étape clé de l'emprise décrite dans le podcast ?",
+					"choices": ["L'aider à se faire des amis", "La laisser libre", "Isoler la victime de ses proches"],
+					"correct": 2
+				},
+				{
+					"text": "« Toi seul comprends la vérité » : c'est…",
+					"choices": ["Une flatterie qui sépare la personne des autres", "Un compliment sincère", "Une information neutre"],
+					"correct": 0
+				},
+				{
+					"text": "Pourquoi isoler la victime ?",
+					"choices": ["Pour la protéger", "Pour qu'elle dépende entièrement du groupe", "Par hasard"],
+					"correct": 1
+				},
+				{
+					"text": "Quel signe peut montrer une emprise ?",
+					"choices": ["Un nouveau jeu préféré", "Une nouvelle coiffure", "Une rupture brutale avec la famille et les activités"],
+					"correct": 2
+				},
+				{
+					"text": "Que ressentent souvent les proches ?",
+					"choices": ["Rien", "De l'impuissance face à quelqu'un qui ne les écoute plus", "De la joie"],
+					"correct": 1
+				}
+			]
+		},
+		"orientation": "RADICALIZE"
 	},
 	{
-	  "id": 5,
-	  "title": "Discours masculinistes en ligne",
-	  "cost": 70,
-	  "duration": 3,
-	  "source": {
-		"description": "Épisode « Terrorisme masculiniste : l'alerte du renseignement intérieur français », podcast Révélations (France Inter, 5 juin 2026), référencé par l'EU Knowledge Hub on Prevention of Radicalisation (Commission européenne).",
-		"url": "https://home-affairs.ec.europa.eu/networks/eu-knowledge-hub-prevention-radicalisation/welcome-package/learning-resources/male-centered-terrorism-warning-french-domestic-intelligence_en",
-		"note": null
-	  },
-	  "skill": {
-		"name": "Rhétorique masculiniste",
-		"description": "Diffuse des idées masculinistes sous forme de « conseils » qui nourrissent la misogynie d'une partie de son audience.",
-		"effect": "STREAM_IMPACT"
-	  },
-	  "quiz": {
-		"title": "Quiz : Discours masculinistes en ligne",
-		"questions": [
-		  {
-			"text": "Selon la source, chez qui les idées masculinistes radicales se diffusent-elles plus vite ?",
-			"choices": [
-			  "Chez les retraités",
-			  "Chez de très jeunes garçons",
-              "Uniquement chez des adultes isolés"
-			],
-			"correct": 1
-		  },
-		  {
-			"text": "Par quels réseaux ces idées se diffusent-elles surtout ?",
-			"choices": [
-			  "La radio",
-			  "TikTok et Instagram",
-              "Les journaux papier"
-			],
-			"correct": 1
-		  },
-		  {
-			"text": "À quoi ces idées peuvent-elles mener ?",
-			"choices": [
-			  "Plus de respect entre filles et garçons",
-			  "Misogynie, harcèlement et parfois intentions violentes",
-              "Rien de particulier"
-			],
-			"correct": 1
-		  },
-		  {
-			"text": "Comment le renseignement intérieur français considère-t-il ce phénomène ?",
-			"choices": [
-			  "Comme un sujet sérieux de sécurité",
-			  "Il ne s'y intéresse pas",
-              "Comme une mode sans danger"
-			],
-			"correct": 0
-		  },
-		  {
-			"text": "Que réclament les autorités selon la source ?",
-			"choices": [
-			  "Une stratégie nationale de prévention",
-			  "Rien du tout",
-              "L'interdiction d'internet"
-			],
-			"correct": 0
-		  }
-		]
-	  },
-	  "orientation": "RADICALIZE"
+		"id": 5,
+		"title": "Discours masculinistes en ligne",
+		"cost": 70,
+		"duration": 3,
+		"source": {
+			"description": "Épisode « Terrorisme masculiniste : l'alerte du renseignement intérieur français », podcast Révélations (France Inter, 5 juin 2026), référencé par l'EU Knowledge Hub on Prevention of Radicalisation (Commission européenne).",
+			"url": "https://home-affairs.ec.europa.eu/networks/eu-knowledge-hub-prevention-radicalisation/welcome-package/learning-resources/male-centered-terrorism-warning-french-domestic-intelligence_en",
+			"note": null
+		},
+		"skill": {
+			"name": "Rhétorique masculiniste",
+			"description": "Diffuse des idées masculinistes sous forme de « conseils » qui nourrissent la misogynie d'une partie de son audience.",
+			"effect": "STREAM_IMPACT"
+		},
+		"quiz": {
+			"title": "Quiz : Discours masculinistes en ligne",
+			"questions": [
+				{
+					"text": "Selon la source, chez qui les idées masculinistes radicales se diffusent-elles plus vite ?",
+					"choices": ["Chez les retraités", "Chez de très jeunes garçons", "Uniquement chez des adultes isolés"],
+					"correct": 1
+				},
+				{
+					"text": "Par quels réseaux ces idées se diffusent-elles surtout ?",
+					"choices": ["La radio", "TikTok et Instagram", "Les journaux papier"],
+					"correct": 1
+				},
+				{
+					"text": "À quoi ces idées peuvent-elles mener ?",
+					"choices": ["Plus de respect entre filles et garçons", "Misogynie, harcèlement et parfois intentions violentes", "Rien de particulier"],
+					"correct": 1
+				},
+				{
+					"text": "Comment le renseignement intérieur français considère-t-il ce phénomène ?",
+					"choices": ["Comme un sujet sérieux de sécurité", "Il ne s'y intéresse pas", "Comme une mode sans danger"],
+					"correct": 0
+				},
+				{
+					"text": "Que réclament les autorités selon la source ?",
+					"choices": ["Une stratégie nationale de prévention", "Rien du tout", "L'interdiction d'internet"],
+					"correct": 0
+				}
+			]
+		},
+		"orientation": "RADICALIZE"
 	},
 	{
-	  "id": 6,
-	  "title": "Gamification de la radicalisation",
-	  "cost": 50,
-	  "duration": 2,
-	  "source": {
-		"description": "Radicalisation Awareness Network (RAN), « Extremists' Use of Video Gaming – Strategies and Narratives », conclusions du groupe Communication et Narratifs, Commission européenne, 2020.",
-		"url": "https://home-affairs.ec.europa.eu/system/files/2020-11/ran_cn_conclusion_paper_videogames_15-17092020_en.pdf",
-		"note": null
-	  },
-	  "skill": {
-		"name": "Classements et récompenses",
-		"description": "Récompense les viewers les plus engagés avec des niveaux et des classements, ce qui rend l'adhésion addictive.",
-		"effect": "DONATIONS"
-	  },
-	  "quiz": {
-		"title": "Quiz : Gamification de la radicalisation",
-		"questions": [
-		  {
-			"text": "Qu'est-ce que la gamification de la radicalisation selon le RAN ?",
-			"choices": [
-			  "Utiliser des mécaniques de jeu (niveaux, scores) pour engager les gens",
-			  "Interdire les jeux vidéo",
-              "Créer des jeux éducatifs"
-			],
-			"correct": 0
-		  },
-		  {
-			"text": "Quel exemple de gamification « par le haut » le RAN cite-t-il ?",
-			"choices": [
-			  "Des « jauges de radicalisation » et des niveaux qui débloquent des groupes secrets",
-			  "Des quiz scolaires",
-              "Des tournois officiels d'e-sport"
-			],
-			"correct": 0
-		  },
-		  {
-			"text": "Comment certains extrémistes ont-ils utilisé des jeux existants ?",
-			"choices": [
-			  "En achetant les studios",
-			  "En les traduisant",
-              "En créant des versions modifiées (mods) de jeux connus"
-			],
-			"correct": 2
-		  },
-		  {
-			"text": "À quoi sert le chat intégré aux jeux pour un recruteur ?",
-			"choices": [
-			  "Organiser des tournois",
-			  "Créer un lien avec un joueur vulnérable avant de l'emmener sur un canal fermé",
-              "Vendre des objets"
-			],
-			"correct": 1
-		  },
-		  {
-			"text": "Selon le RAN, les jeux d'extrémistes publiés sur Steam sont généralement…",
-			"choices": [
-			  "Recommandés par la plateforme",
-			  "Très populaires",
-              "Retirés rapidement"
-			],
-			"correct": 2
-		  }
-		]
-	  },
-	  "orientation": "RADICALIZE"
+		"id": 6,
+		"title": "Gamification de la radicalisation",
+		"cost": 50,
+		"duration": 2,
+		"source": {
+			"description": "Radicalisation Awareness Network (RAN), « Extremists' Use of Video Gaming – Strategies and Narratives », conclusions du groupe Communication et Narratifs, Commission européenne, 2020.",
+			"url": "https://home-affairs.ec.europa.eu/system/files/2020-11/ran_cn_conclusion_paper_videogames_15-17092020_en.pdf",
+			"note": null
+		},
+		"skill": {
+			"name": "Classements et récompenses",
+			"description": "Récompense les viewers les plus engagés avec des niveaux et des classements, ce qui rend l'adhésion addictive.",
+			"effect": "DONATIONS"
+		},
+		"quiz": {
+			"title": "Quiz : Gamification de la radicalisation",
+			"questions": [
+				{
+					"text": "Qu'est-ce que la gamification de la radicalisation selon le RAN ?",
+					"choices": ["Utiliser des mécaniques de jeu (niveaux, scores) pour engager les gens", "Interdire les jeux vidéo", "Créer des jeux éducatifs"],
+					"correct": 0
+				},
+				{
+					"text": "Quel exemple de gamification « par le haut » le RAN cite-t-il ?",
+					"choices": ["Des « jauges de radicalisation » et des niveaux qui débloquent des groupes secrets", "Des quiz scolaires", "Des tournois officiels d'e-sport"],
+					"correct": 0
+				},
+				{
+					"text": "Comment certains extrémistes ont-ils utilisé des jeux existants ?",
+					"choices": ["En achetant les studios", "En les traduisant", "En créant des versions modifiées (mods) de jeux connus"],
+					"correct": 2
+				},
+				{
+					"text": "À quoi sert le chat intégré aux jeux pour un recruteur ?",
+					"choices": ["Organiser des tournois", "Créer un lien avec un joueur vulnérable avant de l'emmener sur un canal fermé", "Vendre des objets"],
+					"correct": 1
+				},
+				{
+					"text": "Selon le RAN, les jeux d'extrémistes publiés sur Steam sont généralement…",
+					"choices": ["Recommandés par la plateforme", "Très populaires", "Retirés rapidement"],
+					"correct": 2
+				}
+			]
+		},
+		"orientation": "RADICALIZE"
 	},
 	{
-	  "id": 7,
-	  "title": "Recrutement sur les plateformes de gaming",
-	  "cost": 60,
-	  "duration": 2,
-	  "source": {
-		"description": "Linda Schlegel, « Extremists' Use of Gaming (Adjacent) Platforms: Insights regarding primary and secondary prevention measures », Radicalisation Awareness Network (RAN), Commission européenne, 2021.",
-		"url": "https://home-affairs.ec.europa.eu/system/files/2021-08/ran_extremists_use_gaming_platforms_082021_en.pdf",
-		"note": null
-	  },
-	  "skill": {
-		"name": "Serveur privé",
-		"description": "Attire les viewers dans un serveur privé où il peut leur parler plus vite et plus souvent, à l'abri des regards.",
-		"effect": "DM_DURATION"
-	  },
-	  "quiz": {
-		"title": "Quiz : Recrutement sur les plateformes de gaming",
-		"questions": [
-		  {
-			"text": "Pourquoi les extrémistes sont-ils présents sur plusieurs plateformes à la fois ?",
-			"choices": [
-			  "Pour avoir des solutions de repli en cas de bannissement",
-			  "Pour payer moins cher",
-              "Par obligation légale"
-			],
-			"correct": 0
-		  },
-		  {
-			"text": "Comment un recruteur approche-t-il souvent sa cible ?",
-			"choices": [
-			  "Il joue avec elle et oriente la discussion vers ses frustrations ou sa solitude",
-			  "Il lui envoie un contrat",
-              "Il l'insulte en public"
-			],
-			"correct": 0
-		  },
-		  {
-			"text": "Selon le RAN, y a-t-il un lien de cause à effet prouvé entre jouer aux jeux vidéo et se radicaliser ?",
-			"choices": [
-			  "Oui, pour tous les joueurs",
-			  "Non, aucune preuve d'un lien causal",
-              "Oui, c'est prouvé"
-			],
-			"correct": 1
-		  },
-		  {
-			"text": "Que s'est-il passé après la diffusion en direct de l'attentat de Halle en 2019 ?",
-			"choices": [
-			  "La plateforme l'a mis en avant",
-			  "Personne ne l'a vu",
-              "Le live a été retiré mais des copies ont circulé sur d'autres plateformes"
-			],
-			"correct": 2
-		  },
-		  {
-			"text": "Quelle approche de prévention le RAN déconseille-t-il ?",
-			"choices": [
-			  "Former des influenceurs positifs",
-			  "Travailler avec les plateformes",
-              "Traiter tous les joueurs comme une menace"
-			],
-			"correct": 2
-		  }
-		]
-	  },
-	  "orientation": "RADICALIZE"
+		"id": 7,
+		"title": "Recrutement sur les plateformes de gaming",
+		"cost": 60,
+		"duration": 2,
+		"source": {
+			"description": "Linda Schlegel, « Extremists' Use of Gaming (Adjacent) Platforms: Insights regarding primary and secondary prevention measures », Radicalisation Awareness Network (RAN), Commission européenne, 2021.",
+			"url": "https://home-affairs.ec.europa.eu/system/files/2021-08/ran_extremists_use_gaming_platforms_082021_en.pdf",
+			"note": null
+		},
+		"skill": {
+			"name": "Serveur privé",
+			"description": "Attire les viewers dans un serveur privé où il peut leur parler plus vite et plus souvent, à l'abri des regards.",
+			"effect": "DM_DURATION"
+		},
+		"quiz": {
+			"title": "Quiz : Recrutement sur les plateformes de gaming",
+			"questions": [
+				{
+					"text": "Pourquoi les extrémistes sont-ils présents sur plusieurs plateformes à la fois ?",
+					"choices": ["Pour avoir des solutions de repli en cas de bannissement", "Pour payer moins cher", "Par obligation légale"],
+					"correct": 0
+				},
+				{
+					"text": "Comment un recruteur approche-t-il souvent sa cible ?",
+					"choices": ["Il joue avec elle et oriente la discussion vers ses frustrations ou sa solitude", "Il lui envoie un contrat", "Il l'insulte en public"],
+					"correct": 0
+				},
+				{
+					"text": "Selon le RAN, y a-t-il un lien de cause à effet prouvé entre jouer aux jeux vidéo et se radicaliser ?",
+					"choices": ["Oui, pour tous les joueurs", "Non, aucune preuve d'un lien causal", "Oui, c'est prouvé"],
+					"correct": 1
+				},
+				{
+					"text": "Que s'est-il passé après la diffusion en direct de l'attentat de Halle en 2019 ?",
+					"choices": ["La plateforme l'a mis en avant", "Personne ne l'a vu", "Le live a été retiré mais des copies ont circulé sur d'autres plateformes"],
+					"correct": 2
+				},
+				{
+					"text": "Quelle approche de prévention le RAN déconseille-t-il ?",
+					"choices": ["Former des influenceurs positifs", "Travailler avec les plateformes", "Traiter tous les joueurs comme une menace"],
+					"correct": 2
+				}
+			]
+		},
+		"orientation": "RADICALIZE"
 	},
 	{
-	  "id": 8,
-	  "title": "Exploiter les théories du complot",
-	  "cost": 55,
-	  "duration": 2,
-	  "source": {
-		"description": "Ifop pour la Fondation Jean-Jaurès et Conspiracy Watch, « Enquête complotisme 2019 », présentée par Jérôme Fourquet, 11 février 2019.",
-		"url": "https://www.jean-jaures.org/nos-productions/enquete-complotisme-2019-focus-sur-le-mouvement-des-gilets-jaunes",
-		"note": null
-	  },
-	  "skill": {
-		"name": "« On vous ment »",
-		"description": "Présente chaque actualité comme un mensonge caché, ce qui pousse son audience à ne plus croire que lui.",
-		"effect": "STREAM_IMPACT"
-	  },
-	  "quiz": {
-		"title": "Quiz : Exploiter les théories du complot",
-		"questions": [
-		  {
-			"text": "Selon l'enquête Ifop 2019, quelle part des Français adhère fortement à une vision complotiste (au moins 5 théories sur 10) ?",
-			"choices": [
-			  "75 %",
-			  "2 %",
-              "21 %"
-			],
-			"correct": 2
-		  },
-		  {
-			"text": "Quelle source d'information est liée à la diffusion des théories du complot dans l'enquête ?",
-			"choices": [
-			  "La presse quotidienne régionale",
-			  "Les réseaux sociaux et les sites de vidéos",
-              "Les manuels scolaires"
-			],
-			"correct": 1
-		  },
-		  {
-			"text": "Quel sentiment accompagne souvent l'adhésion au complotisme ?",
-			"choices": [
-			  "La confiance dans les institutions",
-			  "La défiance envers les médias traditionnels",
-              "L'indifférence"
-			],
-			"correct": 1
-		  },
-		  {
-			"text": "Qui a réalisé cette enquête ?",
-			"choices": [
-			  "L'Ifop pour la Fondation Jean-Jaurès et Conspiracy Watch",
-			  "Une chaîne YouTube",
-              "Un influenceur"
-			],
-			"correct": 0
-		  },
-		  {
-			"text": "Pourquoi un récit complotiste est-il difficile à contredire ?",
-			"choices": [
-			  "Toute contradiction est présentée comme une preuve du complot",
-			  "Il reconnaît ses erreurs",
-              "Il cite toujours ses sources"
-			],
-			"correct": 0
-		  }
-		]
-	  },
-	  "orientation": "RADICALIZE"
+		"id": 8,
+		"title": "Exploiter les théories du complot",
+		"cost": 55,
+		"duration": 2,
+		"source": {
+			"description": "Ifop pour la Fondation Jean-Jaurès et Conspiracy Watch, « Enquête complotisme 2019 », présentée par Jérôme Fourquet, 11 février 2019.",
+			"url": "https://www.jean-jaures.org/nos-productions/enquete-complotisme-2019-focus-sur-le-mouvement-des-gilets-jaunes",
+			"note": null
+		},
+		"skill": {
+			"name": "« On vous ment »",
+			"description": "Présente chaque actualité comme un mensonge caché, ce qui pousse son audience à ne plus croire que lui.",
+			"effect": "STREAM_IMPACT"
+		},
+		"quiz": {
+			"title": "Quiz : Exploiter les théories du complot",
+			"questions": [
+				{
+					"text": "Selon l'enquête Ifop 2019, quelle part des Français adhère fortement à une vision complotiste (au moins 5 théories sur 10) ?",
+					"choices": ["75 %", "2 %", "21 %"],
+					"correct": 2
+				},
+				{
+					"text": "Quelle source d'information est liée à la diffusion des théories du complot dans l'enquête ?",
+					"choices": ["La presse quotidienne régionale", "Les réseaux sociaux et les sites de vidéos", "Les manuels scolaires"],
+					"correct": 1
+				},
+				{
+					"text": "Quel sentiment accompagne souvent l'adhésion au complotisme ?",
+					"choices": ["La confiance dans les institutions", "La défiance envers les médias traditionnels", "L'indifférence"],
+					"correct": 1
+				},
+				{
+					"text": "Qui a réalisé cette enquête ?",
+					"choices": ["L'Ifop pour la Fondation Jean-Jaurès et Conspiracy Watch", "Une chaîne YouTube", "Un influenceur"],
+					"correct": 0
+				},
+				{
+					"text": "Pourquoi un récit complotiste est-il difficile à contredire ?",
+					"choices": ["Toute contradiction est présentée comme une preuve du complot", "Il reconnaît ses erreurs", "Il cite toujours ses sources"],
+					"correct": 0
+				}
+			]
+		},
+		"orientation": "RADICALIZE"
 	},
 	{
-	  "id": 9,
-	  "title": "La stratégie des petits pas",
-	  "cost": 65,
-	  "duration": 3,
-	  "source": {
-		"description": "Séraphin Alava et Jérôme Ferret, « Contre la radicalisation : identifier et déconstruire le processus de radicalisation », fiches pédagogiques, Ligue de l'enseignement (Paris), ressource relayée par éduscol.",
-		"url": "https://eduscol.education.gouv.fr/media/80868/download?attachment",
-		"note": null
-	  },
-	  "skill": {
-		"name": "Petits pas",
-		"description": "Part des préoccupations réelles d'un viewer puis l'amène, message après message, vers des idées de rupture.",
-		"effect": "DM_IMPACT"
-	  },
-	  "quiz": {
-		"title": "Quiz : La stratégie des petits pas",
-		"questions": [
-		  {
-			"text": "Selon les fiches, par quoi commence généralement la radicalisation en ligne ?",
-			"choices": [
-			  "Par des conversations sur des préoccupations réelles",
-			  "Par des sites terroristes",
-              "Par un jeu vidéo"
-			],
-			"correct": 0
-		  },
-		  {
-			"text": "Qu'est-ce que la stratégie des « petits pas » ?",
-			"choices": [
-			  "Amener la personne progressivement vers des idées de rupture",
-			  "Faire du sport",
-              "Poser une seule grande question"
-			],
-			"correct": 0
-		  },
-		  {
-			"text": "Quel sentiment le recruteur cherche-t-il à donner au jeune ?",
-			"choices": [
-			  "Celui d'être surveillé",
-			  "Celui d'être inutile",
-              "Celui d'être choisi"
-			],
-			"correct": 2
-		  },
-		  {
-			"text": "Quelle tranche d'âge est citée comme première cible du recrutement en ligne ?",
-			"choices": [
-			  "Les 12-24 ans",
-			  "Les moins de 5 ans",
-              "Les plus de 60 ans"
-			],
-			"correct": 0
-		  },
-		  {
-			"text": "Les étapes de la radicalisation décrites dans les fiches sont-elles toujours dans le même ordre ?",
-			"choices": [
-			  "Oui, toujours",
-			  "Non, elles ne sont ni progressives ni hiérarchiques",
-              "Il n'y a qu'une étape"
-			],
-			"correct": 1
-		  }
-		]
-	  },
-	  "orientation": "RADICALIZE"
+		"id": 9,
+		"title": "La stratégie des petits pas",
+		"cost": 65,
+		"duration": 3,
+		"source": {
+			"description": "Séraphin Alava et Jérôme Ferret, « Contre la radicalisation : identifier et déconstruire le processus de radicalisation », fiches pédagogiques, Ligue de l'enseignement (Paris), ressource relayée par éduscol.",
+			"url": "https://eduscol.education.gouv.fr/media/80868/download?attachment",
+			"note": null
+		},
+		"skill": {
+			"name": "Petits pas",
+			"description": "Part des préoccupations réelles d'un viewer puis l'amène, message après message, vers des idées de rupture.",
+			"effect": "DM_IMPACT"
+		},
+		"quiz": {
+			"title": "Quiz : La stratégie des petits pas",
+			"questions": [
+				{
+					"text": "Selon les fiches, par quoi commence généralement la radicalisation en ligne ?",
+					"choices": ["Par des conversations sur des préoccupations réelles", "Par des sites terroristes", "Par un jeu vidéo"],
+					"correct": 0
+				},
+				{
+					"text": "Qu'est-ce que la stratégie des « petits pas » ?",
+					"choices": ["Amener la personne progressivement vers des idées de rupture", "Faire du sport", "Poser une seule grande question"],
+					"correct": 0
+				},
+				{
+					"text": "Quel sentiment le recruteur cherche-t-il à donner au jeune ?",
+					"choices": ["Celui d'être surveillé", "Celui d'être inutile", "Celui d'être choisi"],
+					"correct": 2
+				},
+				{
+					"text": "Quelle tranche d'âge est citée comme première cible du recrutement en ligne ?",
+					"choices": ["Les 12-24 ans", "Les moins de 5 ans", "Les plus de 60 ans"],
+					"correct": 0
+				},
+				{
+					"text": "Les étapes de la radicalisation décrites dans les fiches sont-elles toujours dans le même ordre ?",
+					"choices": ["Oui, toujours", "Non, elles ne sont ni progressives ni hiérarchiques", "Il n'y a qu'une étape"],
+					"correct": 1
+				}
+			]
+		},
+		"orientation": "RADICALIZE"
 	},
 	{
-	  "id": 10,
-	  "title": "Propagande et chambres d'écho",
-	  "cost": 60,
-	  "duration": 3,
-	  "source": {
-		"description": "Séraphin Alava, Divina Frau-Meigs et Ghayda Hassan, « Les jeunes et l'extrémisme violent sur les médias sociaux : cartographie de la recherche », UNESCO, ressource relayée par éduscol.",
-		"url": "https://eduscol.education.gouv.fr/media/80871/download?attachment",
-		"note": null
-	  },
-	  "skill": {
-		"name": "Chambre d'écho",
-		"description": "Fait de sa communauté un cercle fermé où toute information contraire est discréditée : la radicalisation progresse même quand il ne streame pas.",
-		"effect": "PASSIVE_DRIFT"
-	  },
-	  "quiz": {
-		"title": "Quiz : Propagande et chambres d'écho",
-		"questions": [
-		  {
-			"text": "Selon l'UNESCO, les réseaux sociaux provoquent-ils directement la violence ?",
-			"choices": [
-			  "Oui, seulement les jeux",
-			  "Oui, toujours",
-              "Non, ils servent d'intermédiaires dans un processus plus large"
-			],
-			"correct": 2
-		  },
-		  {
-			"text": "Quel biais les extrémistes exploitent-ils pour créer des chambres d'écho ?",
-			"choices": [
-			  "Le biais de confirmation",
-			  "Le biais de politesse",
-              "Aucun"
-			],
-			"correct": 0
-		  },
-		  {
-			"text": "Comment le recrutement personnalisé isole-t-il les jeunes ?",
-			"choices": [
-			  "Par une communication intime en tête-à-tête, disponible en permanence",
-			  "Par la télévision",
-              "Par des affiches"
-			],
-			"correct": 0
-		  },
-		  {
-			"text": "Pourquoi les extrémistes publicisent-ils des actes violents ?",
-			"choices": [
-			  "Pour donner une impression de force",
-			  "Pour s'excuser",
-              "Pour informer objectivement"
-			],
-			"correct": 0
-		  },
-		  {
-			"text": "Combien de publications l'étude de l'UNESCO a-t-elle examinées ?",
-			"choices": [
-			  "Plus de 100 000",
-			  "Une dizaine",
-              "Plus de 550"
-			],
-			"correct": 2
-		  }
-		]
-	  },
-	  "orientation": "RADICALIZE"
+		"id": 10,
+		"title": "Propagande et chambres d'écho",
+		"cost": 60,
+		"duration": 3,
+		"source": {
+			"description": "Séraphin Alava, Divina Frau-Meigs et Ghayda Hassan, « Les jeunes et l'extrémisme violent sur les médias sociaux : cartographie de la recherche », UNESCO, ressource relayée par éduscol.",
+			"url": "https://eduscol.education.gouv.fr/media/80871/download?attachment",
+			"note": null
+		},
+		"skill": {
+			"name": "Chambre d'écho",
+			"description": "Fait de sa communauté un cercle fermé où toute information contraire est discréditée : la radicalisation progresse même quand il ne streame pas.",
+			"effect": "PASSIVE_DRIFT"
+		},
+		"quiz": {
+			"title": "Quiz : Propagande et chambres d'écho",
+			"questions": [
+				{
+					"text": "Selon l'UNESCO, les réseaux sociaux provoquent-ils directement la violence ?",
+					"choices": ["Oui, seulement les jeux", "Oui, toujours", "Non, ils servent d'intermédiaires dans un processus plus large"],
+					"correct": 2
+				},
+				{
+					"text": "Quel biais les extrémistes exploitent-ils pour créer des chambres d'écho ?",
+					"choices": ["Le biais de confirmation", "Le biais de politesse", "Aucun"],
+					"correct": 0
+				},
+				{
+					"text": "Comment le recrutement personnalisé isole-t-il les jeunes ?",
+					"choices": ["Par une communication intime en tête-à-tête, disponible en permanence", "Par la télévision", "Par des affiches"],
+					"correct": 0
+				},
+				{
+					"text": "Pourquoi les extrémistes publicisent-ils des actes violents ?",
+					"choices": ["Pour donner une impression de force", "Pour s'excuser", "Pour informer objectivement"],
+					"correct": 0
+				},
+				{
+					"text": "Combien de publications l'étude de l'UNESCO a-t-elle examinées ?",
+					"choices": ["Plus de 100 000", "Une dizaine", "Plus de 550"],
+					"correct": 2
+				}
+			]
+		},
+		"orientation": "RADICALIZE"
 	}
-  ]
 ]
