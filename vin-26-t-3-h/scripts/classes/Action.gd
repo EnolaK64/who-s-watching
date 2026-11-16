@@ -13,4 +13,4 @@ func getMoneyUsed() -> float;
 func getMoneyEarned() -> float;
 
 @abstract
-func exectute(player : Player, community : ) # NOTE : il manque la classe community de Mohamed
+func execute(player : Player, community : ) # NOTE : il manque la classe community de Mohamed
