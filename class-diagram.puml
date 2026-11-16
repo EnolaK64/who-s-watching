@@ -163,7 +163,7 @@ package Model {
         - m_text : String
         - m_responses : Response[3]
         - m_chosenResponse : Integer
-        + «create»(type: SenderType)
+        + «create»(sender: SenderType, text : String, responses : Response[3])
         + chooseResponse(index : Integer)
         + execute(player : Player, community : Community)
     }
