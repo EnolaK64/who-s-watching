@@ -1,11 +1,29 @@
-extends Node
+class_name FullLog
+extends RefCounted
+## Le journal complet de la partie : un LogData par jour.
+## Pour afficher le bilan sur l'écran de fin.
 
+var _log_datas: Array[LogData] = []
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+##Une journée terminée.
+func add_day(data: LogData) -> void:
+	_log_datas.append(data)
 
+func get_days() -> Array[LogData]:
+	return _log_datas
+##Nb de jours.
+func get_day_count() -> int:
+	return _log_datas.size()
+##Le total sensibilisés
+func get_total_sensitized() -> int:
+	var total := 0
+	for data in _log_datas:
+		total += data.get_sensitized()
+	return total
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+## Radicalisés
+func get_total_radicalized() -> int:
+	var total := 0
+	for data in _log_datas:
+		total += data.get_radicalized()
+	return total
