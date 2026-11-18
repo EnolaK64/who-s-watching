@@ -5,7 +5,7 @@ extends Control
 func _ready() -> void:
 	var loader = FileLoader.new()
 	#print(loader.getRandomMessage())
-	var message = loader.getRandomTraining()
+	var message = loader.getRandomMessage()
 	add_child(FactoryScene.getMessageInlineScene(message))
 	pass # Replace with function body.
 

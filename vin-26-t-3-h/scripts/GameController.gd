@@ -78,7 +78,7 @@ func openStream() -> void:
 	subjects.shuffle()
 	subjects = subjects.slice(0, SUBJECTS_PER_STREAM)
 
-	m_streamView = FactoryScene.getStreamView(subjects, m_chatData)
+	#m_streamView = FactoryScene.getStreamView(subjects, m_chatData)
 	m_streamView.subjectChosen.connect(_onActionChosen)
 	m_streamView.streamFinished.connect(_onStreamFinished)
 	add_child(m_streamView)  
