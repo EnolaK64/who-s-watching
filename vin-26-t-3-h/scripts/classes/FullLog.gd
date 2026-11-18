@@ -3,27 +3,27 @@ extends RefCounted
 ## Le journal complet de la partie : un LogData par jour.
 ## Pour afficher le bilan sur l'écran de fin.
 
-var _log_datas: Array[LogData] = []
+var m_logDatas: Array[LogData] = []
 
 ##Une journée terminée.
-func add_day(data: LogData) -> void:
-	_log_datas.append(data)
+func addDay(data: LogData) -> void:
+	m_logDatas.append(data)
 
-func get_days() -> Array[LogData]:
-	return _log_datas
+func getDays() -> Array[LogData]:
+	return m_logDatas
 ##Nb de jours.
-func get_day_count() -> int:
-	return _log_datas.size()
+func getDayCount() -> int:
+	return m_logDatas.size()
 ##Le total sensibilisés
-func get_total_sensitized() -> int:
+func getTotalSensitized() -> int:
 	var total := 0
-	for data in _log_datas:
-		total += data.get_sensitized()
+	for data in m_logDatas:
+		total += data.getSensitized()
 	return total
 
 ## Radicalisés
-func get_total_radicalized() -> int:
+func getTotalRadicalized() -> int:
 	var total := 0
-	for data in _log_datas:
-		total += data.get_radicalized()
+	for data in m_logDatas:
+		total += data.getRadicalized()
 	return total
