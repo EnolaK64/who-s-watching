@@ -50,7 +50,7 @@ func _loadStreamChat():
 		var json = JSON.new()
 		var error := json.parse(jsonString)
 		if error == OK:
-			m_streamChats.append_array(json.data)
+			m_streamChats = json.data
 		streamChat.close()
 			
 func _loadStreamSubjects():
