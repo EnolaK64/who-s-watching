@@ -5,8 +5,8 @@ const MESSAGE_RADICALIZATION_JSON_PATH = "res://content/messages_parties_radical
 const MESSAGE_SENSITIZATION_JSON_PATH = "res://content/messages_parties_sensibilisation.json"
 const TRAININGS_SENSITIZATION_JSON_PATH = "res://content/formations_sensibilisation.json"
 const TRAININGS_RADICALIZATION_JSON_PATH = "res://content/formations_radicalisation.json"
-const STREAM_SUBJECTS_JSON_PATH = "res://content/formations_radicalisation.json"
-const STREAM_CHAT_JSON_PATH = "res://content/formations_radicalisation.json"
+const STREAM_SUBJECTS_JSON_PATH = "res://content/stream_subjects.json"
+const STREAM_CHAT_JSON_PATH = "res://content/stream_chat.json"
 
 var m_messages: Array[Dictionary]
 var m_trainings: Array[Dictionary]
