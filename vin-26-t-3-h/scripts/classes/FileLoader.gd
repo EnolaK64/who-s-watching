@@ -148,7 +148,7 @@ func getRandomSensitizedChat() -> ChatMessage:
 	return ChatMessage.new(pseudo, content)
 
 	
-func getRandoRadicalizedChat() -> ChatMessage:
+func getRandomRadicalizedChat() -> ChatMessage:
 	var pseudo = m_streamChats.pseudos.pick_random()
 	var content = m_streamChats.chat.RADICALIZE.pick_random()
 	return ChatMessage.new(pseudo, content)
@@ -157,4 +157,22 @@ func getRandoRadicalizedChat() -> ChatMessage:
 func getRandomNeutralChat() -> ChatMessage:
 	var pseudo = m_streamChats.pseudos.pick_random()
 	var content = m_streamChats.chat.NEUTRAL.pick_random()
+	return ChatMessage.new(pseudo, content)
+
+
+func getRandomChat(orientation : Enums.Orientation) -> ChatMessage:
+	match orientation:
+		Enums.Orientation.RADICALIZE:
+			return getRandomRadicalizedChat()
+		Enums.Orientation.SENSITIZE:
+			return getRandomSensitizedChat()
+		_:
+			return getRandomNeutralChat()
+
+
+func getRandomDonation(orientation : Enums.Orientation, amount : float) -> ChatMessage:
+	var pseudo = m_streamChats.pseudos.pick_random()
+	var key : String = Enums.Orientation.keys()[orientation]
+	var template : String = m_streamChats.donations.get(key, ["{pseudo} a donné {amount} €"]).pick_random()
+	var content : String = template.replace("{pseudo}", pseudo).replace("{amount}", "%.2f" % amount)
 	return ChatMessage.new(pseudo, content)

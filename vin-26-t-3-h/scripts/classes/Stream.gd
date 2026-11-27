@@ -18,14 +18,7 @@ func _init(subject : String, description : String, orientation : String, baseImp
 	m_baseImpact = baseImpact
 	m_duration = duration
 	m_donationRate = donationRate
-
-	match orientation:
-		"RADICALIZE":
-			m_orientation = Enums.Orientation.RADICALIZE
-		"SENSITIZE":
-			m_orientation = Enums.Orientation.SENSITIZE
-		_:
-			m_orientation = Enums.Orientation.NEUTRAL
+	m_orientation = Enums.Orientation.get(orientation, Enums.Orientation.NEUTRAL)
 
 
 func getTimeUsed() -> float:
