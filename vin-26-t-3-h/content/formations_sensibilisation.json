@@ -19,7 +19,10 @@
 			"questions": [
 				{
 					"text": "Qu'est-ce que le Digital Services Act (DSA) ?",
-					"choices": ["Une loi sur les impôts", "Un règlement européen qui oblige les plateformes à mieux lutter contre les contenus illicites", "Un jeu vidéo"],
+					"choices": [
+						"Une loi sur les impôts", 
+						"Un règlement européen qui oblige les plateformes à mieux lutter contre les contenus illicites", 
+						"Un jeu vidéo"],
 					"correct": 1
 				},
 				{
