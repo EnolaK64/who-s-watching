@@ -1,7 +1,16 @@
 [
 	{
 		"id": 11,
-		"title": "Modérateur",
+		"title": "Modérer son chat avec le DSA",
+		"description": "Protéger son chat grâce à une bonne modération.",
+		"explanation": [
+			"Le DSA : règlement européen contre les contenus illicites sur les plateformes.",
+			"Internet Sans Crainte aide les jeunes et ceux qui les accompagnent.",
+			"Bannir les termes codés, car ils servent à contourner la modération.",
+			"Bloquer les liens suspects empêche la redirection vers la propagande.",
+			"Un bon modérateur explique aussi les règles du chat."
+		],
+		"streamTip": "En stream : expliquer ses règles de modération et le vrai sens des mèmes détournés protège le chat.",
 		"cost": 100,
 		"duration": 3,
 		"source": {
@@ -15,34 +24,51 @@
 			"effect": "BLOCK_RADICAL_CHAT"
 		},
 		"quiz": {
-			"title": "Quiz : Modérateur",
+			"title": "Quiz : Modérer son chat avec le DSA",
 			"questions": [
 				{
 					"text": "Qu'est-ce que le Digital Services Act (DSA) ?",
 					"choices": [
-						"Une loi sur les impôts", 
-						"Un règlement européen qui oblige les plateformes à mieux lutter contre les contenus illicites", 
-						"Un jeu vidéo"],
+						"Une loi sur les impôts",
+						"Un règlement européen qui oblige les plateformes à mieux lutter contre les contenus illicites",
+						"Un jeu vidéo"
+					],
 					"correct": 1
 				},
 				{
 					"text": "À qui s'adresse le programme Internet Sans Crainte ?",
-					"choices": ["Aux banques", "Aux jeunes et à ceux qui les accompagnent, pour un usage sûr d'internet", "Uniquement aux policiers"],
+					"choices": [
+						"Aux banques",
+						"Aux jeunes et à ceux qui les accompagnent, pour un usage sûr d'internet",
+						"Uniquement aux policiers"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Pourquoi bannir aussi les termes codés ?",
-					"choices": ["Ce n'est pas utile", "Les groupes radicaux les utilisent pour contourner la modération", "Pour faire joli"],
+					"choices": [
+						"Ce n'est pas utile",
+						"Les groupes radicaux les utilisent pour contourner la modération",
+						"Pour faire joli"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Bloquer les liens extérieurs suspects sert à…",
-					"choices": ["Rien", "Gagner des abonnés", "Empêcher la redirection vers de la propagande"],
+					"choices": [
+						"Rien",
+						"Gagner des abonnés",
+						"Empêcher la redirection vers de la propagande"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Un bon modérateur doit aussi…",
-					"choices": ["Bannir tout le monde", "Laisser tout passer", "Expliquer les règles du chat à la communauté"],
+					"choices": [
+						"Bannir tout le monde",
+						"Laisser tout passer",
+						"Expliquer les règles du chat à la communauté"
+					],
 					"correct": 2
 				}
 			]
@@ -51,7 +77,16 @@
 	},
 	{
 		"id": 12,
-		"title": "Fake news : décoder une théorie du complot",
+		"title": "Décoder une fake news et un complot",
+		"description": "Les bons réflexes face à une info douteuse.",
+		"explanation": [
+			"Le kit commence par l'actualité : qu'est-ce qu'une info, une source.",
+			"Son objectif : développer le sens critique et le discernement.",
+			"Il apprend la différence entre un journal et un réseau social.",
+			"Partir de l'actualité permet d'aborder le sujet progressivement.",
+			"Face à une info choc : vérifier la source et comparer avec d'autres médias."
+		],
+		"streamTip": "En stream : une alerte choc sans preuve doit être vérifiée ; remonter à la source avec le chat sensibilise.",
 		"cost": 120,
 		"duration": 3,
 		"source": {
@@ -65,31 +100,51 @@
 			"effect": "STREAM_IMPACT"
 		},
 		"quiz": {
-			"title": "Quiz : Fake news : décoder une théorie du complot",
+			"title": "Quiz : Décoder une fake news et un complot",
 			"questions": [
 				{
 					"text": "Par quoi le kit commence-t-il avant d'aborder les théories du complot ?",
-					"choices": ["Par l'actualité : qu'est-ce qu'une info, qu'est-ce qu'une source", "Par un examen", "Par des exemples de complots"],
+					"choices": [
+						"Par l'actualité : qu'est-ce qu'une info, qu'est-ce qu'une source",
+						"Par un examen",
+						"Par des exemples de complots"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Quel est l'objectif principal du kit ?",
-					"choices": ["Interdire les réseaux sociaux", "Développer le sens critique et le discernement", "Apprendre à créer des rumeurs"],
+					"choices": [
+						"Interdire les réseaux sociaux",
+						"Développer le sens critique et le discernement",
+						"Apprendre à créer des rumeurs"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Quelle différence le kit invite-t-il à comprendre ?",
-					"choices": ["Entre deux pays", "Entre deux jeux vidéo", "Entre un journal et un réseau social"],
+					"choices": [
+						"Entre deux pays",
+						"Entre deux jeux vidéo",
+						"Entre un journal et un réseau social"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Pourquoi partir de l'actualité plutôt que du complot lui-même ?",
-					"choices": ["Pour aborder le sujet sensible progressivement", "Pour gagner du temps", "Parce que le complot n'existe pas"],
+					"choices": [
+						"Pour aborder le sujet sensible progressivement",
+						"Pour gagner du temps",
+						"Parce que le complot n'existe pas"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Face à une info choc, le bon réflexe est…",
-					"choices": ["La croire si elle a beaucoup de vues", "La partager vite", "Vérifier la source et chercher d'autres médias"],
+					"choices": [
+						"La croire si elle a beaucoup de vues",
+						"La partager vite",
+						"Vérifier la source et chercher d'autres médias"
+					],
 					"correct": 2
 				}
 			]
@@ -98,7 +153,16 @@
 	},
 	{
 		"id": 13,
-		"title": "Création de contre-discours",
+		"title": "Construire un contre-discours",
+		"description": "Répondre aux extrémistes sans haine, en offrant mieux.",
+		"explanation": [
+			"Discours binaire : diviser le monde en « nous » et « eux ».",
+			"Contre-discours : répondre aux mêmes besoins, sans haine.",
+			"Besoins exploités : appartenance, reconnaissance et sens.",
+			"Le RAN recommande de former des influenceurs positifs.",
+			"Un stream caritatif redonne utilité et appartenance positive."
+		],
+		"streamTip": "En stream : se moquer de « ceux d'en face » divise ; répondre à la haine ou recréer du lien positif est un contre-discours.",
 		"cost": 150,
 		"duration": 4,
 		"source": {
@@ -112,31 +176,51 @@
 			"effect": "STREAM_IMPACT"
 		},
 		"quiz": {
-			"title": "Quiz : Création de contre-discours",
+			"title": "Quiz : Construire un contre-discours",
 			"questions": [
 				{
 					"text": "Qu'est-ce qu'un discours binaire ?",
-					"choices": ["Un discours qui divise le monde en « nous » et « eux »", "Un discours en langage informatique", "Un débat nuancé"],
+					"choices": [
+						"Un discours qui divise le monde en « nous » et « eux »",
+						"Un discours en langage informatique",
+						"Un débat nuancé"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Qu'est-ce qu'un contre-discours ?",
-					"choices": ["Une alternative qui répond aux mêmes besoins sans haine", "Insulter les extrémistes", "Se taire"],
+					"choices": [
+						"Une alternative qui répond aux mêmes besoins sans haine",
+						"Insulter les extrémistes",
+						"Se taire"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Quels besoins les groupes radicaux exploitent-ils ?",
-					"choices": ["Appartenance, reconnaissance et sens", "Uniquement l'argent", "Aucun"],
+					"choices": [
+						"Appartenance, reconnaissance et sens",
+						"Uniquement l'argent",
+						"Aucun"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Quelle piste le RAN recommande-t-il dans le gaming ?",
-					"choices": ["Interdire Twitch", "Infiltrer les serveurs en secret", "Former des influenceurs positifs et soutenir le contre-discours"],
+					"choices": [
+						"Interdire Twitch",
+						"Infiltrer les serveurs en secret",
+						"Former des influenceurs positifs et soutenir le contre-discours"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Pourquoi un stream caritatif peut-il aider ?",
-					"choices": ["Il rapporte beaucoup d'argent", "Il n'aide pas", "Il redonne un sentiment d'utilité et d'appartenance positif"],
+					"choices": [
+						"Il rapporte beaucoup d'argent",
+						"Il n'aide pas",
+						"Il redonne un sentiment d'utilité et d'appartenance positif"
+					],
 					"correct": 2
 				}
 			]
@@ -146,6 +230,15 @@
 	{
 		"id": 14,
 		"title": "Repérer les signaux de radicalisation",
+		"description": "Savoir reconnaître quelqu'un qui bascule, et réagir.",
+		"explanation": [
+			"SG-CIPDR : Secrétariat général du Comité interministériel de prévention de la délinquance et de la radicalisation.",
+			"Signal possible : une rupture brutale avec les proches et les habitudes.",
+			"Un seul signal ne suffit pas : c'est l'accumulation qui alerte.",
+			"Garder le lien et orienter vers des professionnels.",
+			"Plus on agit tôt, plus il est facile d'aider."
+		],
+		"streamTip": "En stream : parler de solitude ou de harcèlement en donnant des aides garde le lien avec les viewers fragiles.",
 		"cost": 170,
 		"duration": 4,
 		"source": {
@@ -172,22 +265,38 @@
 				},
 				{
 					"text": "Quel est un signal d'alerte possible ?",
-					"choices": ["Changer de jeu préféré", "Une rupture brutale avec les proches et les habitudes", "Se coucher tard un soir"],
+					"choices": [
+						"Changer de jeu préféré",
+						"Une rupture brutale avec les proches et les habitudes",
+						"Se coucher tard un soir"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Un seul signal suffit-il à conclure qu'une personne est radicalisée ?",
-					"choices": ["Les signaux ne servent à rien", "Oui, toujours", "Non, c'est l'accumulation de signaux qui doit alerter"],
+					"choices": [
+						"Les signaux ne servent à rien",
+						"Oui, toujours",
+						"Non, c'est l'accumulation de signaux qui doit alerter"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Face à des signaux inquiétants, il faut…",
-					"choices": ["Exclure la personne", "Garder le lien et orienter vers des professionnels", "Ne rien faire"],
+					"choices": [
+						"Exclure la personne",
+						"Garder le lien et orienter vers des professionnels",
+						"Ne rien faire"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Pourquoi repérer tôt ?",
-					"choices": ["Plus on agit tôt, plus il est facile d'aider", "Pour punir la personne", "Ça ne change rien"],
+					"choices": [
+						"Plus on agit tôt, plus il est facile d'aider",
+						"Pour punir la personne",
+						"Ça ne change rien"
+					],
 					"correct": 0
 				}
 			]
@@ -197,6 +306,15 @@
 	{
 		"id": 15,
 		"title": "Travailler avec un signaleur de confiance",
+		"description": "Des organismes experts pour faire retirer vite un contenu dangereux.",
+		"explanation": [
+			"Ce sont des organismes reconnus pour leur expertise.",
+			"En France, c'est l'Arcom qui les désigne.",
+			"e-Enfance (protection des mineurs) en fait partie.",
+			"Ils publient chaque année un rapport sur leurs signalements.",
+			"Ils doivent être indépendants des plateformes."
+		],
+		"streamTip": "En stream : faire retirer vite un contenu dangereux peut éviter le pire.",
 		"cost": 200,
 		"duration": 4,
 		"source": {
@@ -214,27 +332,47 @@
 			"questions": [
 				{
 					"text": "Qui peut être signaleur de confiance selon l'Arcom ?",
-					"choices": ["N'importe quel viewer", "Un streamer seul", "Des organismes reconnus pour leur expertise"],
+					"choices": [
+						"N'importe quel viewer",
+						"Un streamer seul",
+						"Des organismes reconnus pour leur expertise"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Quel organisme désigne les signaleurs de confiance en France ?",
-					"choices": ["L'Arcom", "La mairie", "Twitch"],
+					"choices": [
+						"L'Arcom",
+						"La mairie",
+						"Twitch"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Quel organisme de protection des mineurs figure dans la liste ?",
-					"choices": ["e-Enfance", "Une chaîne de fast-food", "Un club de foot"],
+					"choices": [
+						"e-Enfance",
+						"Une chaîne de fast-food",
+						"Un club de foot"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Que doit faire chaque année un signaleur de confiance ?",
-					"choices": ["Payer une amende", "Rien", "Publier un rapport sur ses signalements"],
+					"choices": [
+						"Payer une amende",
+						"Rien",
+						"Publier un rapport sur ses signalements"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Quel critère est exigé pour être désigné ?",
-					"choices": ["Être indépendant des plateformes", "Être un influenceur", "Avoir beaucoup d'abonnés"],
+					"choices": [
+						"Être indépendant des plateformes",
+						"Être un influenceur",
+						"Avoir beaucoup d'abonnés"
+					],
 					"correct": 0
 				}
 			]
@@ -243,7 +381,16 @@
 	},
 	{
 		"id": 16,
-		"title": "Signaler sur Pharos",
+		"title": "Signaler un contenu sur Pharos",
+		"description": "Signaler un contenu illégal aux autorités.",
+		"explanation": [
+			"Pharos : plateforme officielle de signalement des contenus illicites.",
+			"On signale sur internet-signalement.gouv.fr.",
+			"On y signale les contenus publics illicites, comme l'incitation à la haine.",
+			"Les signalements sont traités par des policiers et gendarmes.",
+			"Plus de 228 000 signalements en 2019."
+		],
+		"streamTip": "En stream : montrer à ton chat comment signaler un contenu haineux sur Pharos le rend acteur.",
 		"cost": 110,
 		"duration": 3,
 		"source": {
@@ -257,31 +404,51 @@
 			"effect": "REPORT_CONTENT"
 		},
 		"quiz": {
-			"title": "Quiz : Signaler sur Pharos",
+			"title": "Quiz : Signaler un contenu sur Pharos",
 			"questions": [
 				{
 					"text": "Qu'est-ce que Pharos ?",
-					"choices": ["La plateforme officielle de signalement des contenus illicites en ligne", "Un jeu vidéo", "Un réseau social"],
+					"choices": [
+						"La plateforme officielle de signalement des contenus illicites en ligne",
+						"Un jeu vidéo",
+						"Un réseau social"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Sur quel site fait-on un signalement Pharos ?",
-					"choices": ["twitch.tv", "internet-signalement.gouv.fr", "pharos-games.com"],
+					"choices": [
+						"twitch.tv",
+						"internet-signalement.gouv.fr",
+						"pharos-games.com"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Quel type de contenu peut-on signaler sur Pharos ?",
-					"choices": ["Les contenus publics illicites comme l'incitation à la haine", "Un mauvais score à un jeu", "Une dispute privée entre amis"],
+					"choices": [
+						"Les contenus publics illicites comme l'incitation à la haine",
+						"Un mauvais score à un jeu",
+						"Une dispute privée entre amis"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Qui traite les signalements Pharos ?",
-					"choices": ["Des bénévoles anonymes", "Les plateformes elles-mêmes", "Des enquêteurs de police et de gendarmerie"],
+					"choices": [
+						"Des bénévoles anonymes",
+						"Les plateformes elles-mêmes",
+						"Des enquêteurs de police et de gendarmerie"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Environ combien de signalements Pharos a-t-il reçus en 2019 ?",
-					"choices": ["Une centaine", "Moins de 1 000", "Plus de 228 000"],
+					"choices": [
+						"Une centaine",
+						"Moins de 1 000",
+						"Plus de 228 000"
+					],
 					"correct": 2
 				}
 			]
@@ -290,7 +457,16 @@
 	},
 	{
 		"id": 17,
-		"title": "Prébunking : vacciner contre la désinformation",
+		"title": "Le prébunking : se vacciner contre la désinformation",
+		"description": "Connaître les ruses à l'avance pour ne pas se faire avoir.",
+		"explanation": [
+			"Prébunking : montrer à l'avance les techniques de manipulation.",
+			"Dans le jeu Bad News, on joue un producteur de fausses infos.",
+			"Après le jeu, la crédibilité des fake news baisse de 21 %.",
+			"Environ 15 000 personnes ont participé à l'étude.",
+			"Les plus crédules au départ en profitent le plus."
+		],
+		"streamTip": "En stream : montrer à l'avance les ruses de manipulation, même en jouant un complotiste, rend le chat plus résistant.",
 		"cost": 130,
 		"duration": 3,
 		"source": {
@@ -304,31 +480,51 @@
 			"effect": "RESISTANCE"
 		},
 		"quiz": {
-			"title": "Quiz : Prébunking : vacciner contre la désinformation",
+			"title": "Quiz : Le prébunking : se vacciner contre la désinformation",
 			"questions": [
 				{
 					"text": "Qu'est-ce que le « prébunking » ?",
-					"choices": ["Croire toutes les infos", "Exposer à l'avance aux techniques de manipulation pour mieux y résister", "Supprimer les fake news"],
+					"choices": [
+						"Croire toutes les infos",
+						"Exposer à l'avance aux techniques de manipulation pour mieux y résister",
+						"Supprimer les fake news"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Dans le jeu Bad News, quel rôle joue le joueur ?",
-					"choices": ["Un policier", "Un journaliste", "Un producteur de fausses informations"],
+					"choices": [
+						"Un policier",
+						"Un journaliste",
+						"Un producteur de fausses informations"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Après avoir joué, de combien la crédibilité accordée aux fake news a-t-elle baissé en moyenne ?",
-					"choices": ["90 %", "21 %", "0 %"],
+					"choices": [
+						"90 %",
+						"21 %",
+						"0 %"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Combien de personnes environ ont participé à l'étude ?",
-					"choices": ["15", "15 millions", "15 000"],
+					"choices": [
+						"15",
+						"15 millions",
+						"15 000"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Quelles personnes ont le plus profité du jeu ?",
-					"choices": ["Celles qui ne croyaient rien", "Celles qui étaient les plus crédules au départ", "Aucune"],
+					"choices": [
+						"Celles qui ne croyaient rien",
+						"Celles qui étaient les plus crédules au départ",
+						"Aucune"
+					],
 					"correct": 1
 				}
 			]
@@ -338,6 +534,15 @@
 	{
 		"id": 18,
 		"title": "Rediriger les recherches extrémistes",
+		"description": "Proposer un autre chemin à ceux qui cherchent de la propagande.",
+		"explanation": [
+			"Conçue par Moonshot CVE avec Jigsaw (Google).",
+			"Des publicités proposent des contre-discours aux recherches extrémistes.",
+			"Les vidéos donnent la parole à d'anciens extrémistes et des messagers crédibles.",
+			"Elle cible les recherches montrant une intention, pas les simples curieux.",
+			"Limite : on ne sait pas si les vidéos font vraiment changer d'avis."
+		],
+		"streamTip": "En stream : donner la parole à un ancien extrémiste est un contre-discours crédible.",
 		"cost": 160,
 		"duration": 4,
 		"source": {
@@ -355,27 +560,47 @@
 			"questions": [
 				{
 					"text": "Qui a conçu la Redirect Method ?",
-					"choices": ["Une chaîne de télé", "Moonshot CVE avec Jigsaw (Google)", "Un groupe extrémiste"],
+					"choices": [
+						"Une chaîne de télé",
+						"Moonshot CVE avec Jigsaw (Google)",
+						"Un groupe extrémiste"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Comment fonctionne-t-elle ?",
-					"choices": ["Elle bloque internet", "Des publicités proposent des contre-discours à ceux qui cherchent du contenu extrémiste", "Elle supprime les résultats de recherche"],
+					"choices": [
+						"Elle bloque internet",
+						"Des publicités proposent des contre-discours à ceux qui cherchent du contenu extrémiste",
+						"Elle supprime les résultats de recherche"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Qui parle dans les vidéos proposées ?",
-					"choices": ["Des acteurs publicitaires", "Personne", "D'anciens extrémistes et des messagers crédibles"],
+					"choices": [
+						"Des acteurs publicitaires",
+						"Personne",
+						"D'anciens extrémistes et des messagers crédibles"
+					],
 					"correct": 2
 				},
 				{
 					"text": "La méthode cible-t-elle les simples curieux ?",
-					"choices": ["Non, seulement les recherches montrant une intention de rejoindre ou consommer de la propagande", "Oui, tout le monde", "Seulement les enfants"],
+					"choices": [
+						"Non, seulement les recherches montrant une intention de rejoindre ou consommer de la propagande",
+						"Oui, tout le monde",
+						"Seulement les enfants"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Quelle limite les chercheurs reconnaissent-ils ?",
-					"choices": ["Personne n'a cliqué", "La méthode a coûté trop cher", "On ne sait pas si les vidéos ont vraiment fait changer d'avis"],
+					"choices": [
+						"Personne n'a cliqué",
+						"La méthode a coûté trop cher",
+						"On ne sait pas si les vidéos ont vraiment fait changer d'avis"
+					],
 					"correct": 2
 				}
 			]
@@ -384,7 +609,16 @@
 	},
 	{
 		"id": 19,
-		"title": "Animer un débat sur un sujet controversé",
+		"title": "Animer un débat sur un sujet qui divise",
+		"description": "Faire débattre ta communauté sans que ça dégénère.",
+		"explanation": [
+			"Sujet controversé : il éveille des sentiments intenses et divise.",
+			"Fixer des règles du jeu avec les participants.",
+			"Le « président neutre » modère sans donner son avis.",
+			"Distinguer opinion et fait aide à repérer les biais.",
+			"Viser un climat ouvert, basé sur l'honnêteté et la confiance."
+		],
+		"streamTip": "En stream : un débat avec des règles, où chacun s'exprime, sensibilise ; humilier un invité radicalise.",
 		"cost": 140,
 		"duration": 3,
 		"source": {
@@ -398,31 +632,51 @@
 			"effect": "STREAM_IMPACT"
 		},
 		"quiz": {
-			"title": "Quiz : Animer un débat sur un sujet controversé",
+			"title": "Quiz : Animer un débat sur un sujet qui divise",
 			"questions": [
 				{
 					"text": "Comment le kit définit-il un sujet controversé ?",
-					"choices": ["Un sujet qui éveille des sentiments intenses et divise l'opinion", "Un sujet scientifique réglé", "Un sujet sans importance"],
+					"choices": [
+						"Un sujet qui éveille des sentiments intenses et divise l'opinion",
+						"Un sujet scientifique réglé",
+						"Un sujet sans importance"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Que recommande le kit pour gérer les désaccords ?",
-					"choices": ["Laisser tout dire", "Établir des règles du jeu avec les participants", "Interdire la parole"],
+					"choices": [
+						"Laisser tout dire",
+						"Établir des règles du jeu avec les participants",
+						"Interdire la parole"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Dans l'approche du « président neutre », l'animateur…",
-					"choices": ["Ne dit rien du tout", "Défend une seule opinion", "Modère sans donner son avis"],
+					"choices": [
+						"Ne dit rien du tout",
+						"Défend une seule opinion",
+						"Modère sans donner son avis"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Pourquoi apprendre à distinguer opinion et fait ?",
-					"choices": ["Pour repérer les biais et mieux argumenter", "Ça ne sert à rien", "Pour gagner à tout prix"],
+					"choices": [
+						"Pour repérer les biais et mieux argumenter",
+						"Ça ne sert à rien",
+						"Pour gagner à tout prix"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Quel climat le kit cherche-t-il à créer ?",
-					"choices": ["Ouvert, basé sur l'honnêteté et la confiance", "Silencieux", "Compétitif et agressif"],
+					"choices": [
+						"Ouvert, basé sur l'honnêteté et la confiance",
+						"Silencieux",
+						"Compétitif et agressif"
+					],
 					"correct": 0
 				}
 			]
@@ -432,6 +686,15 @@
 	{
 		"id": 20,
 		"title": "Réfuter une fausse information",
+		"description": "Corriger une fausse info sans la renforcer.",
+		"explanation": [
+			"Quand c'est possible, prévenir la désinformation avant qu'elle s'installe.",
+			"Commencer par le fait exact, dit clairement.",
+			"Expliquer pourquoi c'est faux, pour combler le vide.",
+			"Ne répéter la fausse info qu'une fois, juste avant de la corriger.",
+			"Conclure en répétant le fait exact."
+		],
+		"streamTip": "En stream : corriger une fausse info en commençant par le fait exact, sans répéter le mythe en boucle.",
 		"cost": 180,
 		"duration": 4,
 		"source": {
@@ -449,27 +712,47 @@
 			"questions": [
 				{
 					"text": "Selon le manuel, que vaut-il mieux faire quand c'est possible ?",
-					"choices": ["Attendre qu'elle se répande", "L'ignorer", "Prévenir la désinformation avant qu'elle ne s'installe"],
+					"choices": [
+						"Attendre qu'elle se répande",
+						"L'ignorer",
+						"Prévenir la désinformation avant qu'elle ne s'installe"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Par quoi une bonne réfutation commence-t-elle ?",
-					"choices": ["Par une insulte", "Par la fausse information répétée plusieurs fois", "Par le fait exact, énoncé clairement"],
+					"choices": [
+						"Par une insulte",
+						"Par la fausse information répétée plusieurs fois",
+						"Par le fait exact, énoncé clairement"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Pourquoi faut-il expliquer en quoi l'info est fausse ?",
-					"choices": ["Pour combler le vide laissé par la fausse croyance", "Pour faire long", "Ce n'est pas utile"],
+					"choices": [
+						"Pour combler le vide laissé par la fausse croyance",
+						"Pour faire long",
+						"Ce n'est pas utile"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Combien de fois faut-il répéter la fausse information ?",
-					"choices": ["Jamais, même pour la corriger", "Une seule fois, juste avant de la corriger", "Le plus souvent possible"],
+					"choices": [
+						"Jamais, même pour la corriger",
+						"Une seule fois, juste avant de la corriger",
+						"Le plus souvent possible"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Comment conclure une réfutation ?",
-					"choices": ["En répétant le mythe", "En répétant le fait exact", "En changeant de sujet"],
+					"choices": [
+						"En répétant le mythe",
+						"En répétant le fait exact",
+						"En changeant de sujet"
+					],
 					"correct": 1
 				}
 			]
