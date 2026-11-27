@@ -21,7 +21,9 @@
 		"skill": {
 			"name": "Mots-codes en live",
 			"description": "Utilise des mots-codes et des private jokes en plein live, ce qui crée un sentiment de supériorité chez les viewers qui comprennent.",
-			"effect": "STREAM_IMPACT"
+			"effect": "STREAM_IMPACT",
+			"bonus": 0.3,
+			"timeReduction": 0.1
 		},
 		"quiz": {
 			"title": "Quiz : Comprendre les codes et le langage des groupes radicaux",
@@ -97,7 +99,9 @@
 		"skill": {
 			"name": "Bouc émissaire",
 			"description": "Transforme la frustration de ses viewers en hostilité envers un groupe précis.",
-			"effect": "STREAM_IMPACT"
+			"effect": "STREAM_IMPACT",
+			"bonus": 0.3,
+			"timeReduction": 0.1
 		},
 		"quiz": {
 			"title": "Quiz : Le mécanisme du bouc émissaire",
@@ -173,7 +177,9 @@
 		"skill": {
 			"name": "Titres et miniatures choc",
 			"description": "Choisit des titres et miniatures choc pour que l'algorithme pousse ses lives : chaque stream touche plus de viewers.",
-			"effect": "STREAM_AUDIENCE"
+			"effect": "STREAM_AUDIENCE",
+			"bonus": 0.3,
+			"timeReduction": 0.1
 		},
 		"quiz": {
 			"title": "Quiz : Comment les algorithmes poussent vers l'extrême",
@@ -249,7 +255,9 @@
 		"skill": {
 			"name": "Posture du gourou",
 			"description": "Convainc ses viewers que leurs parents et amis ne les comprennent pas, et que seule la communauté du chat est leur vraie famille.",
-			"effect": "DM_IMPACT"
+			"effect": "DM_IMPACT",
+			"bonus": 0.4,
+			"timeReduction": 0.15
 		},
 		"quiz": {
 			"title": "Quiz : L'emprise : isoler pour mieux contrôler",
@@ -325,7 +333,9 @@
 		"skill": {
 			"name": "Rhétorique masculiniste",
 			"description": "Diffuse des idées masculinistes sous forme de « conseils » qui nourrissent la misogynie d'une partie de son audience.",
-			"effect": "STREAM_IMPACT"
+			"effect": "STREAM_IMPACT",
+			"bonus": 0.4,
+			"timeReduction": 0.15
 		},
 		"quiz": {
 			"title": "Quiz : Les discours masculinistes en ligne",
@@ -401,7 +411,9 @@
 		"skill": {
 			"name": "Classements et récompenses",
 			"description": "Récompense les viewers les plus engagés avec des niveaux et des classements, ce qui rend l'adhésion addictive.",
-			"effect": "DONATIONS"
+			"effect": "DONATIONS",
+			"bonus": 0.3,
+			"timeReduction": 0.1
 		},
 		"quiz": {
 			"title": "Quiz : Quand la radicalisation devient un jeu",
@@ -477,7 +489,9 @@
 		"skill": {
 			"name": "Serveur privé",
 			"description": "Attire les viewers dans un serveur privé où il peut leur parler plus vite et plus souvent, à l'abri des regards.",
-			"effect": "DM_DURATION"
+			"effect": "DM_DURATION",
+			"bonus": 0.3,
+			"timeReduction": 0.1
 		},
 		"quiz": {
 			"title": "Quiz : Le recrutement sur les plateformes de gaming",
@@ -553,7 +567,9 @@
 		"skill": {
 			"name": "« On vous ment »",
 			"description": "Présente chaque actualité comme un mensonge caché, ce qui pousse son audience à ne plus croire que lui.",
-			"effect": "STREAM_IMPACT"
+			"effect": "STREAM_IMPACT",
+			"bonus": 0.3,
+			"timeReduction": 0.1
 		},
 		"quiz": {
 			"title": "Quiz : Les théories du complot et leur pouvoir",
@@ -629,7 +645,9 @@
 		"skill": {
 			"name": "Petits pas",
 			"description": "Part des préoccupations réelles d'un viewer puis l'amène, message après message, vers des idées de rupture.",
-			"effect": "DM_IMPACT"
+			"effect": "DM_IMPACT",
+			"bonus": 0.4,
+			"timeReduction": 0.15
 		},
 		"quiz": {
 			"title": "Quiz : La stratégie des petits pas",
@@ -705,7 +723,9 @@
 		"skill": {
 			"name": "Chambre d'écho",
 			"description": "Fait de sa communauté un cercle fermé où toute information contraire est discréditée : la radicalisation progresse même quand il ne streame pas.",
-			"effect": "PASSIVE_DRIFT"
+			"effect": "PASSIVE_DRIFT",
+			"bonus": 0.3,
+			"timeReduction": 0.1
 		},
 		"quiz": {
 			"title": "Quiz : Propagande et chambres d'écho",

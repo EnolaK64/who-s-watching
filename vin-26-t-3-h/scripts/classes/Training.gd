@@ -24,10 +24,11 @@ func _init(id: int, title: String, source: String, url: Variant, orientation: St
 	m_cost = cost
 	m_duration = duration
 	m_skill = skill
+	m_skill.setOrientation(m_orientation)
 	m_quiz = quiz
 
-func getTimeUsed() -> int:
-	return m_duration
+func getTimeUsed() -> float:
+	return float(m_duration)
 ##Le prix de la formation.
 func getMoneyUsed() -> float:
 	return m_cost
@@ -36,17 +37,15 @@ func getMoneyEarned() -> float:
 	return 0.0
 
 ## Le joueur paie le prix et passe le temps de la formation.
-## La compétence est donnée plus tard après le quiz avec method create_skill.
-## Les types Player et Community seront ajoutés quand ces classes seront fusionnées.
-func execute(player, _community) -> void:
+## La compétence est donnée plus tard après le quiz avec createSkill.
+func execute(player : Player, _community : Community) -> void:
 	player.useMoney(m_cost)
-	player.useTime(m_duration)
 
 
 ## Fait progresser la compétence selon le [param score] du quiz (entre 0.0 et 1.0)
 ## et la renvoie, pour que le joueur puisse l'ajouter à ses compétences.
 func createSkill(score: float) -> Skill:
-	m_skill.increaseRate(score)
+	m_skill.setScore(score)
 	return m_skill
 
 func getId() -> int:

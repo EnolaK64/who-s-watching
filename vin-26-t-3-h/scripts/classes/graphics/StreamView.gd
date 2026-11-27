@@ -125,6 +125,11 @@ func showResult(result) -> void:
 		viewersLabel.text = "%d viewers ont été sensibilisés" % -moved
 	else:
 		viewersLabel.text = "Ta communauté n'a pas bougé"
+	var followers : int = result.getFollowersChange()
+	if followers > 0:
+		viewersLabel.text += "\n+%d abonnés" % followers
+	elif followers < 0:
+		viewersLabel.text += "\n%d abonnés" % followers
 	resultPanel.visible = true
 
 

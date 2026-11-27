@@ -1,14 +1,17 @@
 class_name Message
 extends Action
 
+const BASE_TIME : float = 1.0
+
 var m_sender: Enums.SenderType
 var m_text: String
 var m_responses: Array[Response]
 var m_chosenResponse: int = -1
 var m_party: Party = null
+var m_timeMultiplier: float = 1.0
 
 
-func _init(sender: String, text: String, responses: Array[Response], party: Partyss = null) -> void:
+func _init(sender: String, text: String, responses: Array[Response], party: Party = null) -> void:
 	m_sender = Enums.SenderType.get(sender)
 	m_text = text
 	m_responses = responses
@@ -20,6 +23,10 @@ func chooseResponse(index: int) -> Response:
 		m_chosenResponse = index
 		return m_responses[index]
 	return null
+
+
+func setTimeMultiplier(multiplier: float) -> void:
+	m_timeMultiplier = multiplier
 
 
 func getText() -> String:
@@ -34,9 +41,8 @@ func getResponses() -> Array[Response]:
 	return m_responses
 
 
-func getTimeUsed() -> int:
-	#  message ne consomme pas  de temps (a voir sah je sais plus trop)
-	return 0
+func getTimeUsed() -> float:
+	return snappedf(BASE_TIME * m_timeMultiplier, 0.05)
 
 
 func getMoneyUsed() -> float:
@@ -44,24 +50,21 @@ func getMoneyUsed() -> float:
 
 
 func getMoneyEarned() -> float:
-	return 0.0
+	if m_chosenResponse < 0 or m_chosenResponse >= m_responses.size():
+		return 0.0
+	return m_responses[m_chosenResponse].getMoneyEarned()
 
 
 func execute(player: Player, community: Community) -> void:
 	if m_chosenResponse < 0 or m_chosenResponse >= m_responses.size():
 		return
-	
+
 	var chosen: Response = m_responses[m_chosenResponse]
-	
-	# 1. Impact sur la communauté selon l'orientation de la réponse
-	match chosen.m_orientation:
-		Enums.Orientation.SENSITIZE:
-			community.moveViewers(chosen.m_impact)
-		Enums.Orientation.RADICALIZE:
-			community.moveViewers(-chosen.m_impact)
-		Enums.Orientation.NEUTRAL:
-			pass
-	
-	# 2. Impact sur le niveau de confiance du parti expéditeur (si c'est un message d'un parti)
+
+	community.moveViewers(chosen.getImpact())
+
+	if chosen.getMoneyEarned() > 0.0:
+		player.earnMoney(chosen.getMoneyEarned())
+
 	if m_sender == Enums.SenderType.PARTY and m_party != null:
-		m_party.changeTrust(chosen.m_trustLevelChange)
+		m_party.changeTrust(chosen.getTrustLevelChange())

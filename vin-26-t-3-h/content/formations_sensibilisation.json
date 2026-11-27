@@ -21,7 +21,9 @@
 		"skill": {
 			"name": "AutoModération",
 			"description": "Paramètre parfaitement son AutoModération : bannissement des termes codés extrémistes et blocage des liens de propagande.",
-			"effect": "BLOCK_RADICAL_CHAT"
+			"effect": "BLOCK_RADICAL_CHAT",
+			"bonus": 0.4,
+			"timeReduction": 0.15
 		},
 		"quiz": {
 			"title": "Quiz : Modérer son chat avec le DSA",
@@ -97,7 +99,9 @@
 		"skill": {
 			"name": "Démontage du complot",
 			"description": "Démonte calmement, preuves à l'appui, la mécanique d'un complot devant son audience.",
-			"effect": "STREAM_IMPACT"
+			"effect": "STREAM_IMPACT",
+			"bonus": 0.4,
+			"timeReduction": 0.15
 		},
 		"quiz": {
 			"title": "Quiz : Décoder une fake news et un complot",
@@ -173,7 +177,9 @@
 		"skill": {
 			"name": "Streams collaboratifs",
 			"description": "Lance des streams collaboratifs ou caritatifs qui redonnent un sentiment d'appartenance et d'utilité positif aux viewers qui dérivaient.",
-			"effect": "STREAM_IMPACT"
+			"effect": "STREAM_IMPACT",
+			"bonus": 0.5,
+			"timeReduction": 0.2
 		},
 		"quiz": {
 			"title": "Quiz : Construire un contre-discours",
@@ -249,7 +255,9 @@
 		"skill": {
 			"name": "Repérage des signaux",
 			"description": "Voit quels viewers sont en train de s'isoler ou de tomber sous l'influence d'autres membres de la communauté.",
-			"effect": "REVEAL_AT_RISK"
+			"effect": "REVEAL_AT_RISK",
+			"bonus": 0.5,
+			"timeReduction": 0.2
 		},
 		"quiz": {
 			"title": "Quiz : Repérer les signaux de radicalisation",
@@ -325,7 +333,9 @@
 		"skill": {
 			"name": "Signalement prioritaire",
 			"description": "S'associe à un signaleur de confiance (comme e-Enfance ou Point de contact) pour faire retirer en priorité un contenu dangereux et protéger un viewer avant qu'il ne passe à l'acte.",
-			"effect": "PREVENT_GAME_OVER"
+			"effect": "PREVENT_GAME_OVER",
+			"bonus": 0.5,
+			"timeReduction": 0.2
 		},
 		"quiz": {
 			"title": "Quiz : Travailler avec un signaleur de confiance",
@@ -401,7 +411,9 @@
 		"skill": {
 			"name": "Réflexe Pharos",
 			"description": "Signale les contenus publics haineux ou terroristes sur Pharos, ce qui fait baisser la radicalisation de la communauté.",
-			"effect": "REPORT_CONTENT"
+			"effect": "REPORT_CONTENT",
+			"bonus": 0.4,
+			"timeReduction": 0.15
 		},
 		"quiz": {
 			"title": "Quiz : Signaler un contenu sur Pharos",
@@ -477,7 +489,9 @@
 		"skill": {
 			"name": "Prébunking en live",
 			"description": "Montre à l'avance les techniques de manipulation pour que les viewers les reconnaissent : ils deviennent plus résistants.",
-			"effect": "RESISTANCE"
+			"effect": "RESISTANCE",
+			"bonus": 0.5,
+			"timeReduction": 0.2
 		},
 		"quiz": {
 			"title": "Quiz : Le prébunking : se vacciner contre la désinformation",
@@ -553,7 +567,9 @@
 		"skill": {
 			"name": "Redirection",
 			"description": "Quand un viewer cherche du contenu extrémiste, lui propose à la place des vidéos d'anciens extrémistes et de messagers crédibles.",
-			"effect": "DM_IMPACT"
+			"effect": "DM_IMPACT",
+			"bonus": 0.5,
+			"timeReduction": 0.2
 		},
 		"quiz": {
 			"title": "Quiz : Rediriger les recherches extrémistes",
@@ -629,7 +645,9 @@
 		"skill": {
 			"name": "Animation de débat",
 			"description": "Organise des débats en live avec des règles claires, où chacun peut exprimer un désaccord sans violence.",
-			"effect": "STREAM_IMPACT"
+			"effect": "STREAM_IMPACT",
+			"bonus": 0.5,
+			"timeReduction": 0.2
 		},
 		"quiz": {
 			"title": "Quiz : Animer un débat sur un sujet qui divise",
@@ -705,7 +723,9 @@
 		"skill": {
 			"name": "Écoute bienveillante",
 			"description": "Répond aux messages privés en corrigeant les fausses croyances avec bienveillance : chaque réponse protège davantage le viewer.",
-			"effect": "DM_PROTECT"
+			"effect": "DM_PROTECT",
+			"bonus": 0.5,
+			"timeReduction": 0.2
 		},
 		"quiz": {
 			"title": "Quiz : Réfuter une fausse information",
