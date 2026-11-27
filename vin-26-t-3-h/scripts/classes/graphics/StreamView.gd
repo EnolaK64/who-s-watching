@@ -45,7 +45,7 @@ const CARD_FONT_SIZE : int = 34
 const CHAT_FONT_SIZE : int = 22
 
 var m_subjects : Array = []
-var m_chatData : Dictionary = {}
+var m_loader : FileLoader = null
 var m_stream = null
 var m_result = null
 var m_lineCount : int = 0
@@ -55,9 +55,9 @@ var m_cameraFeed : CameraFeed = null
 var m_cameraDatatype : int = -1
 
 
-func setup(subjects : Array, chatData : Dictionary) -> void:
+func setup(subjects : Array, loader : FileLoader) -> void:
 	m_subjects = subjects
-	m_chatData = chatData
+	m_loader = loader
 
 
 func _ready() -> void:
@@ -132,12 +132,11 @@ func startLive(stream, result, viewers : int = 0) -> void:
 
 
 func _onChatTick() -> void:
-	var pseudo : String = m_chatData.get("pseudos", ["viewer"]).pick_random()
-
 	if m_donationLinesLeft > 0 and randi() % 5 == 0:
-		showChatLine("", _makeDonationLine(pseudo), DONATION_COLOR)
+		showChatLine("", _makeDonationLine(), DONATION_COLOR)
 	else:
-		showChatLine(pseudo, _pickChatMessage(), TEXT_COLOR)
+		var message : ChatMessage = _pickChatMessage()
+		showChatLine(message.getPseudo(), message.getContent(), TEXT_COLOR)
 
 	m_lineCount += 1
 	if m_lineCount >= CHAT_LINES_PER_STREAM:
@@ -244,17 +243,13 @@ func _onEndPressed() -> void:
 	streamFinished.emit()
 
 
-func _category() -> String:
-	return Enums.Orientation.keys()[m_stream.getOrientation()]
+func _pickChatMessage() -> ChatMessage:
+	if randi() % 3 == 0:
+		return m_loader.getRandomGeneralChat()
+	return m_loader.getRandomChat(m_stream.getOrientation())
 
 
-func _pickChatMessage() -> String:
-	var chat : Dictionary = m_chatData.get("chat", {})
-	var category : String = "GENERAL" if randi() % 3 == 0 else _category()
-	return chat.get(category, ["..."]).pick_random()
-
-
-func _makeDonationLine(pseudo : String) -> String:
+func _makeDonationLine() -> String:
 	var amount : float
 	if m_donationLinesLeft == 1:
 		amount = m_donationsLeft
@@ -262,5 +257,4 @@ func _makeDonationLine(pseudo : String) -> String:
 		amount = snappedf(m_donationsLeft / m_donationLinesLeft, 0.01)
 	m_donationsLeft -= amount
 	m_donationLinesLeft -= 1
-	var template : String = m_chatData.get("donations", {}).get(_category(), ["{pseudo} a donné {amount} €"]).pick_random()
-	return template.replace("{pseudo}", pseudo).replace("{amount}", "%.2f" % amount)
+	return m_loader.getRandomDonation(m_stream.getOrientation(), amount).getContent()
