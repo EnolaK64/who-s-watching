@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fa88ltklfq8s"
-path="res://.godot/imported/diary.png-20200f61a986db612ea9a1c5ef46a82d.ctex"
+uid="uid://blwsjplbd2gk0"
+path="res://.godot/imported/image15.png-3b3cce40317cb941c748358b019de456.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://content/background_images/mainMenu/diary.png"
-dest_files=["res://.godot/imported/diary.png-20200f61a986db612ea9a1c5ef46a82d.ctex"]
+source_file="res://content/scene_assets/MainMenu/image15.png"
+dest_files=["res://.godot/imported/image15.png-3b3cce40317cb941c748358b019de456.ctex"]
 
 [params]
 
