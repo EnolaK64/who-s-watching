@@ -1,7 +1,16 @@
 [
 	{
 		"id": 1,
-		"title": "Apprentissage des codes et lexiques identitaires",
+		"title": "Comprendre les codes et le langage des groupes radicaux",
+		"description": "Les groupes radicaux ont leur propre langage pour se reconnaître.",
+		"explanation": [
+			"Les mots-codes servent à se reconnaître entre membres et à exclure les autres.",
+			"Ils ont l'air anodins, donc ils passent la modération.",
+			"« Comprendre la blague » donne un sentiment d'appartenance et de supériorité.",
+			"Images et métaphores rendent des idées extrêmes plus acceptables.",
+			"Ce lexique ferme le groupe, qui rejette ceux qui ne parlent pas comme lui."
+		],
+		"streamTip": "En stream : un live plein de références que seuls les habitués comprennent ferme la commu sur elle-même.",
 		"cost": 50,
 		"duration": 2,
 		"source": {
@@ -15,31 +24,51 @@
 			"effect": "STREAM_IMPACT"
 		},
 		"quiz": {
-			"title": "Quiz : Apprentissage des codes et lexiques identitaires",
+			"title": "Quiz : Comprendre les codes et le langage des groupes radicaux",
 			"questions": [
 				{
 					"text": "À quoi servent les mots-codes dans une communauté radicale ?",
-					"choices": ["À respecter les règles des plateformes", "À se reconnaître entre membres et exclure les autres", "À rendre les messages plus polis"],
+					"choices": [
+						"À respecter les règles des plateformes",
+						"À se reconnaître entre membres et exclure les autres",
+						"À rendre les messages plus polis"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Pourquoi ces codes passent-ils souvent la modération ?",
-					"choices": ["Les modérateurs les valident", "Ils ont l'air anodins pour ceux qui ne les connaissent pas", "Ils sont autorisés par la loi"],
+					"choices": [
+						"Les modérateurs les valident",
+						"Ils ont l'air anodins pour ceux qui ne les connaissent pas",
+						"Ils sont autorisés par la loi"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Quel sentiment crée le fait de « comprendre la blague » ?",
-					"choices": ["De l'ennui", "De la méfiance envers le groupe", "Un sentiment d'appartenance et de supériorité"],
+					"choices": [
+						"De l'ennui",
+						"De la méfiance envers le groupe",
+						"Un sentiment d'appartenance et de supériorité"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Les images et métaphores servent souvent à…",
-					"choices": ["Citer des sources", "Rendre des idées extrêmes plus acceptables", "Informer de façon neutre"],
+					"choices": [
+						"Citer des sources",
+						"Rendre des idées extrêmes plus acceptables",
+						"Informer de façon neutre"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Quel est l'effet d'un lexique propre au groupe ?",
-					"choices": ["Le groupe s'ouvre aux autres", "Le groupe se ferme et rejette ceux qui ne parlent pas comme lui", "Aucun effet"],
+					"choices": [
+						"Le groupe s'ouvre aux autres",
+						"Le groupe se ferme et rejette ceux qui ne parlent pas comme lui",
+						"Aucun effet"
+					],
 					"correct": 1
 				}
 			]
@@ -48,7 +77,16 @@
 	},
 	{
 		"id": 2,
-		"title": "Techniques de désignation du bouc émissaire",
+		"title": "Le mécanisme du bouc émissaire",
+		"description": "Accuser un groupe de tous les problèmes : un piège classique.",
+		"explanation": [
+			"Le discours part d'un motif de plainte ou d'une frustration.",
+			"Il dirige cette frustration vers un groupe désigné comme coupable.",
+			"Ça marche car c'est une explication simple à des problèmes complexes.",
+			"On le retrouve dans toutes les mouvances radicales.",
+			"Le groupe désigné devient une cible d'hostilité."
+		],
+		"streamTip": "En stream : transformer une colère ou une galère en reproche contre « certains », c'est désigner un bouc émissaire.",
 		"cost": 55,
 		"duration": 2,
 		"source": {
@@ -62,31 +100,51 @@
 			"effect": "STREAM_IMPACT"
 		},
 		"quiz": {
-			"title": "Quiz : Techniques de désignation du bouc émissaire",
+			"title": "Quiz : Le mécanisme du bouc émissaire",
 			"questions": [
 				{
 					"text": "Quel est le point de départ du discours du bouc émissaire ?",
-					"choices": ["Une étude scientifique", "Un débat contradictoire", "Un motif de plainte ou une frustration"],
+					"choices": [
+						"Une étude scientifique",
+						"Un débat contradictoire",
+						"Un motif de plainte ou une frustration"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Que fait ce discours de la frustration ?",
-					"choices": ["Il la dirige vers un groupe désigné comme coupable", "Il l'ignore", "Il la résout"],
+					"choices": [
+						"Il la dirige vers un groupe désigné comme coupable",
+						"Il l'ignore",
+						"Il la résout"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Pourquoi ce mécanisme marche-t-il ?",
-					"choices": ["Il est toujours vrai", "Il demande beaucoup de réflexion", "Il donne une explication simple à des problèmes complexes"],
+					"choices": [
+						"Il est toujours vrai",
+						"Il demande beaucoup de réflexion",
+						"Il donne une explication simple à des problèmes complexes"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Selon la source, ce mécanisme se retrouve…",
-					"choices": ["Uniquement en politique", "Dans une seule idéologie", "Dans toutes les mouvances radicales"],
+					"choices": [
+						"Uniquement en politique",
+						"Dans une seule idéologie",
+						"Dans toutes les mouvances radicales"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Quelle conséquence pour le groupe désigné ?",
-					"choices": ["Il est mieux compris", "Aucune", "Il devient une cible d'hostilité"],
+					"choices": [
+						"Il est mieux compris",
+						"Aucune",
+						"Il devient une cible d'hostilité"
+					],
 					"correct": 2
 				}
 			]
@@ -95,7 +153,16 @@
 	},
 	{
 		"id": 3,
-		"title": "Optimisation algorithmique",
+		"title": "Comment les algorithmes poussent vers l'extrême",
+		"description": "Les algorithmes peuvent t'enfermer dans des contenus de plus en plus extrêmes.",
+		"explanation": [
+			"L'algorithme recommande selon l'engagement : vues, réactions, temps passé.",
+			"Bulle de filtre : ne voir que ce qui confirme ce qu'on pense déjà.",
+			"Les contenus extrêmes provoquent des émotions fortes, donc ils sont favorisés.",
+			"Plus on regarde un type de vidéo, plus on en reçoit, parfois plus extrêmes.",
+			"Les plus exposés : les personnes isolées qui passent beaucoup de temps en ligne."
+		],
+		"streamTip": "En stream : chercher la colère pour faire cliquer nourrit la bulle ; expliquer l'algorithme aide à en sortir.",
 		"cost": 60,
 		"duration": 3,
 		"source": {
@@ -109,31 +176,51 @@
 			"effect": "STREAM_AUDIENCE"
 		},
 		"quiz": {
-			"title": "Quiz : Optimisation algorithmique",
+			"title": "Quiz : Comment les algorithmes poussent vers l'extrême",
 			"questions": [
 				{
 					"text": "Sur quoi l'algorithme se base-t-il surtout pour recommander un contenu ?",
-					"choices": ["La fiabilité de l'information", "L'ancienneté de la vidéo", "L'engagement (vues, réactions, temps passé)"],
+					"choices": [
+						"La fiabilité de l'information",
+						"L'ancienneté de la vidéo",
+						"L'engagement (vues, réactions, temps passé)"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Qu'est-ce qu'une bulle de filtre ?",
-					"choices": ["Ne voir que des contenus qui confirment ce qu'on pense déjà", "Un filtre photo", "Un bloqueur de publicité"],
+					"choices": [
+						"Ne voir que des contenus qui confirment ce qu'on pense déjà",
+						"Un filtre photo",
+						"Un bloqueur de publicité"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Pourquoi les contenus extrêmes sont-ils favorisés ?",
-					"choices": ["Ils sont plus vrais", "Ils sont choisis à la main", "Ils provoquent des émotions fortes qui font réagir"],
+					"choices": [
+						"Ils sont plus vrais",
+						"Ils sont choisis à la main",
+						"Ils provoquent des émotions fortes qui font réagir"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Que se passe-t-il quand on enchaîne les vidéos d'un même type ?",
-					"choices": ["L'algorithme propose l'inverse", "Rien ne change", "On s'en voit proposer de plus en plus, parfois plus extrêmes"],
+					"choices": [
+						"L'algorithme propose l'inverse",
+						"Rien ne change",
+						"On s'en voit proposer de plus en plus, parfois plus extrêmes"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Qui est le plus exposé à cette boucle ?",
-					"choices": ["Les personnes isolées qui passent beaucoup de temps en ligne", "Uniquement les adultes", "Personne"],
+					"choices": [
+						"Les personnes isolées qui passent beaucoup de temps en ligne",
+						"Uniquement les adultes",
+						"Personne"
+					],
 					"correct": 0
 				}
 			]
@@ -142,7 +229,16 @@
 	},
 	{
 		"id": 4,
-		"title": "Mécaniques d'emprise et posture du gourou",
+		"title": "L'emprise : isoler pour mieux contrôler",
+		"description": "Isoler quelqu'un de ses proches pour qu'il dépende du groupe.",
+		"explanation": [
+			"L'étape clé de l'emprise : isoler la victime de ses proches.",
+			"« Toi seul comprends la vérité » est une flatterie qui sépare des autres.",
+			"Le but : que la personne dépende entièrement du groupe.",
+			"Signe d'alerte : une rupture brutale avec la famille et les activités.",
+			"Les proches se sentent impuissants face à quelqu'un qui ne les écoute plus."
+		],
+		"streamTip": "En stream : dire que tout le monde est contre la commu sert à l'isoler du reste du monde.",
 		"cost": 70,
 		"duration": 3,
 		"source": {
@@ -156,31 +252,51 @@
 			"effect": "DM_IMPACT"
 		},
 		"quiz": {
-			"title": "Quiz : Mécaniques d'emprise et posture du gourou",
+			"title": "Quiz : L'emprise : isoler pour mieux contrôler",
 			"questions": [
 				{
 					"text": "Quelle est l'étape clé de l'emprise décrite dans le podcast ?",
-					"choices": ["L'aider à se faire des amis", "La laisser libre", "Isoler la victime de ses proches"],
+					"choices": [
+						"L'aider à se faire des amis",
+						"La laisser libre",
+						"Isoler la victime de ses proches"
+					],
 					"correct": 2
 				},
 				{
 					"text": "« Toi seul comprends la vérité » : c'est…",
-					"choices": ["Une flatterie qui sépare la personne des autres", "Un compliment sincère", "Une information neutre"],
+					"choices": [
+						"Une flatterie qui sépare la personne des autres",
+						"Un compliment sincère",
+						"Une information neutre"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Pourquoi isoler la victime ?",
-					"choices": ["Pour la protéger", "Pour qu'elle dépende entièrement du groupe", "Par hasard"],
+					"choices": [
+						"Pour la protéger",
+						"Pour qu'elle dépende entièrement du groupe",
+						"Par hasard"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Quel signe peut montrer une emprise ?",
-					"choices": ["Un nouveau jeu préféré", "Une nouvelle coiffure", "Une rupture brutale avec la famille et les activités"],
+					"choices": [
+						"Un nouveau jeu préféré",
+						"Une nouvelle coiffure",
+						"Une rupture brutale avec la famille et les activités"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Que ressentent souvent les proches ?",
-					"choices": ["Rien", "De l'impuissance face à quelqu'un qui ne les écoute plus", "De la joie"],
+					"choices": [
+						"Rien",
+						"De l'impuissance face à quelqu'un qui ne les écoute plus",
+						"De la joie"
+					],
 					"correct": 1
 				}
 			]
@@ -189,7 +305,16 @@
 	},
 	{
 		"id": 5,
-		"title": "Discours masculinistes en ligne",
+		"title": "Les discours masculinistes en ligne",
+		"description": "Des idées misogynes qui touchent des garçons de plus en plus jeunes.",
+		"explanation": [
+			"Elles se diffusent plus vite chez de très jeunes garçons.",
+			"Elles passent surtout par TikTok et Instagram.",
+			"Elles peuvent mener à la misogynie, au harcèlement, parfois à la violence.",
+			"Le renseignement intérieur y voit un sujet sérieux de sécurité.",
+			"Les autorités réclament une stratégie nationale de prévention."
+		],
+		"streamTip": "En stream : des « conseils » qui opposent les « vrais » aux « faibles » ou rabaissent les femmes sont masculinistes.",
 		"cost": 70,
 		"duration": 3,
 		"source": {
@@ -203,31 +328,51 @@
 			"effect": "STREAM_IMPACT"
 		},
 		"quiz": {
-			"title": "Quiz : Discours masculinistes en ligne",
+			"title": "Quiz : Les discours masculinistes en ligne",
 			"questions": [
 				{
 					"text": "Selon la source, chez qui les idées masculinistes radicales se diffusent-elles plus vite ?",
-					"choices": ["Chez les retraités", "Chez de très jeunes garçons", "Uniquement chez des adultes isolés"],
+					"choices": [
+						"Chez les retraités",
+						"Chez de très jeunes garçons",
+						"Uniquement chez des adultes isolés"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Par quels réseaux ces idées se diffusent-elles surtout ?",
-					"choices": ["La radio", "TikTok et Instagram", "Les journaux papier"],
+					"choices": [
+						"La radio",
+						"TikTok et Instagram",
+						"Les journaux papier"
+					],
 					"correct": 1
 				},
 				{
 					"text": "À quoi ces idées peuvent-elles mener ?",
-					"choices": ["Plus de respect entre filles et garçons", "Misogynie, harcèlement et parfois intentions violentes", "Rien de particulier"],
+					"choices": [
+						"Plus de respect entre filles et garçons",
+						"Misogynie, harcèlement et parfois intentions violentes",
+						"Rien de particulier"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Comment le renseignement intérieur français considère-t-il ce phénomène ?",
-					"choices": ["Comme un sujet sérieux de sécurité", "Il ne s'y intéresse pas", "Comme une mode sans danger"],
+					"choices": [
+						"Comme un sujet sérieux de sécurité",
+						"Il ne s'y intéresse pas",
+						"Comme une mode sans danger"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Que réclament les autorités selon la source ?",
-					"choices": ["Une stratégie nationale de prévention", "Rien du tout", "L'interdiction d'internet"],
+					"choices": [
+						"Une stratégie nationale de prévention",
+						"Rien du tout",
+						"L'interdiction d'internet"
+					],
 					"correct": 0
 				}
 			]
@@ -236,7 +381,16 @@
 	},
 	{
 		"id": 6,
-		"title": "Gamification de la radicalisation",
+		"title": "Quand la radicalisation devient un jeu",
+		"description": "Niveaux, scores, classements : quand l'extrémisme copie le jeu vidéo.",
+		"explanation": [
+			"Gamification : utiliser des mécaniques de jeu (niveaux, scores) pour engager.",
+			"Exemple : des « jauges de radicalisation » qui débloquent des groupes secrets.",
+			"Certains extrémistes créent des mods de jeux connus.",
+			"Le chat du jeu sert à créer un lien avant d'emmener sur un canal fermé.",
+			"Les jeux d'extrémistes sur Steam sont généralement retirés rapidement."
+		],
+		"streamTip": "En stream : inviter la commu dans un espace fermé « loin des regards » est une étape classique du recrutement.",
 		"cost": 50,
 		"duration": 2,
 		"source": {
@@ -250,31 +404,51 @@
 			"effect": "DONATIONS"
 		},
 		"quiz": {
-			"title": "Quiz : Gamification de la radicalisation",
+			"title": "Quiz : Quand la radicalisation devient un jeu",
 			"questions": [
 				{
 					"text": "Qu'est-ce que la gamification de la radicalisation selon le RAN ?",
-					"choices": ["Utiliser des mécaniques de jeu (niveaux, scores) pour engager les gens", "Interdire les jeux vidéo", "Créer des jeux éducatifs"],
+					"choices": [
+						"Utiliser des mécaniques de jeu (niveaux, scores) pour engager les gens",
+						"Interdire les jeux vidéo",
+						"Créer des jeux éducatifs"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Quel exemple de gamification « par le haut » le RAN cite-t-il ?",
-					"choices": ["Des « jauges de radicalisation » et des niveaux qui débloquent des groupes secrets", "Des quiz scolaires", "Des tournois officiels d'e-sport"],
+					"choices": [
+						"Des « jauges de radicalisation » et des niveaux qui débloquent des groupes secrets",
+						"Des quiz scolaires",
+						"Des tournois officiels d'e-sport"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Comment certains extrémistes ont-ils utilisé des jeux existants ?",
-					"choices": ["En achetant les studios", "En les traduisant", "En créant des versions modifiées (mods) de jeux connus"],
+					"choices": [
+						"En achetant les studios",
+						"En les traduisant",
+						"En créant des versions modifiées (mods) de jeux connus"
+					],
 					"correct": 2
 				},
 				{
 					"text": "À quoi sert le chat intégré aux jeux pour un recruteur ?",
-					"choices": ["Organiser des tournois", "Créer un lien avec un joueur vulnérable avant de l'emmener sur un canal fermé", "Vendre des objets"],
+					"choices": [
+						"Organiser des tournois",
+						"Créer un lien avec un joueur vulnérable avant de l'emmener sur un canal fermé",
+						"Vendre des objets"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Selon le RAN, les jeux d'extrémistes publiés sur Steam sont généralement…",
-					"choices": ["Recommandés par la plateforme", "Très populaires", "Retirés rapidement"],
+					"choices": [
+						"Recommandés par la plateforme",
+						"Très populaires",
+						"Retirés rapidement"
+					],
 					"correct": 2
 				}
 			]
@@ -283,7 +457,16 @@
 	},
 	{
 		"id": 7,
-		"title": "Recrutement sur les plateformes de gaming",
+		"title": "Le recrutement sur les plateformes de gaming",
+		"description": "Comment les recruteurs approchent les joueurs en ligne.",
+		"explanation": [
+			"Ils sont sur plusieurs plateformes pour avoir un repli en cas de ban.",
+			"Le recruteur joue avec sa cible puis parle de ses frustrations ou de sa solitude.",
+			"Aucune preuve d'un lien de cause à effet entre jeu vidéo et radicalisation.",
+			"Halle 2019 : le live a été retiré mais des copies ont circulé ailleurs.",
+			"À éviter : traiter tous les joueurs comme une menace."
+		],
+		"streamTip": "En stream : montrer comment un groupe t'a approché, et pourquoi tu as refusé, protège ta commu.",
 		"cost": 60,
 		"duration": 2,
 		"source": {
@@ -297,31 +480,51 @@
 			"effect": "DM_DURATION"
 		},
 		"quiz": {
-			"title": "Quiz : Recrutement sur les plateformes de gaming",
+			"title": "Quiz : Le recrutement sur les plateformes de gaming",
 			"questions": [
 				{
 					"text": "Pourquoi les extrémistes sont-ils présents sur plusieurs plateformes à la fois ?",
-					"choices": ["Pour avoir des solutions de repli en cas de bannissement", "Pour payer moins cher", "Par obligation légale"],
+					"choices": [
+						"Pour avoir des solutions de repli en cas de bannissement",
+						"Pour payer moins cher",
+						"Par obligation légale"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Comment un recruteur approche-t-il souvent sa cible ?",
-					"choices": ["Il joue avec elle et oriente la discussion vers ses frustrations ou sa solitude", "Il lui envoie un contrat", "Il l'insulte en public"],
+					"choices": [
+						"Il joue avec elle et oriente la discussion vers ses frustrations ou sa solitude",
+						"Il lui envoie un contrat",
+						"Il l'insulte en public"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Selon le RAN, y a-t-il un lien de cause à effet prouvé entre jouer aux jeux vidéo et se radicaliser ?",
-					"choices": ["Oui, pour tous les joueurs", "Non, aucune preuve d'un lien causal", "Oui, c'est prouvé"],
+					"choices": [
+						"Oui, pour tous les joueurs",
+						"Non, aucune preuve d'un lien causal",
+						"Oui, c'est prouvé"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Que s'est-il passé après la diffusion en direct de l'attentat de Halle en 2019 ?",
-					"choices": ["La plateforme l'a mis en avant", "Personne ne l'a vu", "Le live a été retiré mais des copies ont circulé sur d'autres plateformes"],
+					"choices": [
+						"La plateforme l'a mis en avant",
+						"Personne ne l'a vu",
+						"Le live a été retiré mais des copies ont circulé sur d'autres plateformes"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Quelle approche de prévention le RAN déconseille-t-il ?",
-					"choices": ["Former des influenceurs positifs", "Travailler avec les plateformes", "Traiter tous les joueurs comme une menace"],
+					"choices": [
+						"Former des influenceurs positifs",
+						"Travailler avec les plateformes",
+						"Traiter tous les joueurs comme une menace"
+					],
 					"correct": 2
 				}
 			]
@@ -330,7 +533,16 @@
 	},
 	{
 		"id": 8,
-		"title": "Exploiter les théories du complot",
+		"title": "Les théories du complot et leur pouvoir",
+		"description": "Pourquoi le complotisme séduit et résiste à la contradiction.",
+		"explanation": [
+			"21 % des Français adhèrent fortement au complotisme (Ifop 2019).",
+			"Il se diffuse via les réseaux sociaux et les sites de vidéos.",
+			"Il va souvent avec la défiance envers les médias traditionnels.",
+			"Enquête réalisée par l'Ifop pour la Fondation Jean-Jaurès et Conspiracy Watch.",
+			"Toute contradiction est présentée comme une preuve du complot."
+		],
+		"streamTip": "En stream : « on vous cache la vérité », « faites vos recherches », « je pose juste des questions » sont des codes du complotisme.",
 		"cost": 55,
 		"duration": 2,
 		"source": {
@@ -344,31 +556,51 @@
 			"effect": "STREAM_IMPACT"
 		},
 		"quiz": {
-			"title": "Quiz : Exploiter les théories du complot",
+			"title": "Quiz : Les théories du complot et leur pouvoir",
 			"questions": [
 				{
 					"text": "Selon l'enquête Ifop 2019, quelle part des Français adhère fortement à une vision complotiste (au moins 5 théories sur 10) ?",
-					"choices": ["75 %", "2 %", "21 %"],
+					"choices": [
+						"75 %",
+						"2 %",
+						"21 %"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Quelle source d'information est liée à la diffusion des théories du complot dans l'enquête ?",
-					"choices": ["La presse quotidienne régionale", "Les réseaux sociaux et les sites de vidéos", "Les manuels scolaires"],
+					"choices": [
+						"La presse quotidienne régionale",
+						"Les réseaux sociaux et les sites de vidéos",
+						"Les manuels scolaires"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Quel sentiment accompagne souvent l'adhésion au complotisme ?",
-					"choices": ["La confiance dans les institutions", "La défiance envers les médias traditionnels", "L'indifférence"],
+					"choices": [
+						"La confiance dans les institutions",
+						"La défiance envers les médias traditionnels",
+						"L'indifférence"
+					],
 					"correct": 1
 				},
 				{
 					"text": "Qui a réalisé cette enquête ?",
-					"choices": ["L'Ifop pour la Fondation Jean-Jaurès et Conspiracy Watch", "Une chaîne YouTube", "Un influenceur"],
+					"choices": [
+						"L'Ifop pour la Fondation Jean-Jaurès et Conspiracy Watch",
+						"Une chaîne YouTube",
+						"Un influenceur"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Pourquoi un récit complotiste est-il difficile à contredire ?",
-					"choices": ["Toute contradiction est présentée comme une preuve du complot", "Il reconnaît ses erreurs", "Il cite toujours ses sources"],
+					"choices": [
+						"Toute contradiction est présentée comme une preuve du complot",
+						"Il reconnaît ses erreurs",
+						"Il cite toujours ses sources"
+					],
 					"correct": 0
 				}
 			]
@@ -378,6 +610,15 @@
 	{
 		"id": 9,
 		"title": "La stratégie des petits pas",
+		"description": "La radicalisation avance doucement, message après message.",
+		"explanation": [
+			"Tout commence par des conversations sur des préoccupations réelles.",
+			"« Petits pas » : amener progressivement vers des idées de rupture.",
+			"Le recruteur donne au jeune le sentiment d'être choisi.",
+			"Première cible du recrutement en ligne : les 12-24 ans.",
+			"Les étapes ne suivent pas toujours le même ordre."
+		],
+		"streamTip": "En stream : pousser à agir hors du stream, dire que voter ne sert à rien ou qu'on est les seuls à oser parler mène vers la rupture.",
 		"cost": 65,
 		"duration": 3,
 		"source": {
@@ -395,27 +636,47 @@
 			"questions": [
 				{
 					"text": "Selon les fiches, par quoi commence généralement la radicalisation en ligne ?",
-					"choices": ["Par des conversations sur des préoccupations réelles", "Par des sites terroristes", "Par un jeu vidéo"],
+					"choices": [
+						"Par des conversations sur des préoccupations réelles",
+						"Par des sites terroristes",
+						"Par un jeu vidéo"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Qu'est-ce que la stratégie des « petits pas » ?",
-					"choices": ["Amener la personne progressivement vers des idées de rupture", "Faire du sport", "Poser une seule grande question"],
+					"choices": [
+						"Amener la personne progressivement vers des idées de rupture",
+						"Faire du sport",
+						"Poser une seule grande question"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Quel sentiment le recruteur cherche-t-il à donner au jeune ?",
-					"choices": ["Celui d'être surveillé", "Celui d'être inutile", "Celui d'être choisi"],
+					"choices": [
+						"Celui d'être surveillé",
+						"Celui d'être inutile",
+						"Celui d'être choisi"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Quelle tranche d'âge est citée comme première cible du recrutement en ligne ?",
-					"choices": ["Les 12-24 ans", "Les moins de 5 ans", "Les plus de 60 ans"],
+					"choices": [
+						"Les 12-24 ans",
+						"Les moins de 5 ans",
+						"Les plus de 60 ans"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Les étapes de la radicalisation décrites dans les fiches sont-elles toujours dans le même ordre ?",
-					"choices": ["Oui, toujours", "Non, elles ne sont ni progressives ni hiérarchiques", "Il n'y a qu'une étape"],
+					"choices": [
+						"Oui, toujours",
+						"Non, elles ne sont ni progressives ni hiérarchiques",
+						"Il n'y a qu'une étape"
+					],
 					"correct": 1
 				}
 			]
@@ -425,6 +686,15 @@
 	{
 		"id": 10,
 		"title": "Propagande et chambres d'écho",
+		"description": "Quand une communauté n'entend plus qu'un seul son de cloche.",
+		"explanation": [
+			"Les réseaux ne causent pas directement la violence : ils servent d'intermédiaires.",
+			"Les chambres d'écho exploitent le biais de confirmation.",
+			"Le recrutement isole par un tête-à-tête intime, disponible en permanence.",
+			"Montrer des actes violents sert à donner une impression de force.",
+			"L'étude de l'UNESCO a examiné plus de 550 publications."
+		],
+		"streamTip": "En stream : applaudir la haine donne une impression de force ; expliquer comment les réseaux enferment aide à s'en protéger.",
 		"cost": 60,
 		"duration": 3,
 		"source": {
@@ -442,27 +712,47 @@
 			"questions": [
 				{
 					"text": "Selon l'UNESCO, les réseaux sociaux provoquent-ils directement la violence ?",
-					"choices": ["Oui, seulement les jeux", "Oui, toujours", "Non, ils servent d'intermédiaires dans un processus plus large"],
+					"choices": [
+						"Oui, seulement les jeux",
+						"Oui, toujours",
+						"Non, ils servent d'intermédiaires dans un processus plus large"
+					],
 					"correct": 2
 				},
 				{
 					"text": "Quel biais les extrémistes exploitent-ils pour créer des chambres d'écho ?",
-					"choices": ["Le biais de confirmation", "Le biais de politesse", "Aucun"],
+					"choices": [
+						"Le biais de confirmation",
+						"Le biais de politesse",
+						"Aucun"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Comment le recrutement personnalisé isole-t-il les jeunes ?",
-					"choices": ["Par une communication intime en tête-à-tête, disponible en permanence", "Par la télévision", "Par des affiches"],
+					"choices": [
+						"Par une communication intime en tête-à-tête, disponible en permanence",
+						"Par la télévision",
+						"Par des affiches"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Pourquoi les extrémistes publicisent-ils des actes violents ?",
-					"choices": ["Pour donner une impression de force", "Pour s'excuser", "Pour informer objectivement"],
+					"choices": [
+						"Pour donner une impression de force",
+						"Pour s'excuser",
+						"Pour informer objectivement"
+					],
 					"correct": 0
 				},
 				{
 					"text": "Combien de publications l'étude de l'UNESCO a-t-elle examinées ?",
-					"choices": ["Plus de 100 000", "Une dizaine", "Plus de 550"],
+					"choices": [
+						"Plus de 100 000",
+						"Une dizaine",
+						"Plus de 550"
+					],
 					"correct": 2
 				}
 			]

@@ -5,3 +5,6 @@ static func getMessageInlineScene(messageData : Message) :
 	messageInlineScene.setup(messageData)
 	return messageInlineScene
 	
+static func getMainMenuScene() :
+	var mainMenuScene = preload("res://scenes/MainMenuScene.tscn").instantiate()
+	return mainMenuScene
