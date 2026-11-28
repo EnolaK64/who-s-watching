@@ -1,10 +1,9 @@
-@abstract 
+@abstract
 class_name Action
-# NOTE : cette classe est une classe abstraite sans attribut soit une interface
 
 
 @abstract
-func getTimeUsed() -> int; # utilisation du point virgule parce que c'est une methode abstraite
+func getTimeUsed() -> float;
 
 @abstract
 func getMoneyUsed() -> float;
@@ -13,4 +12,4 @@ func getMoneyUsed() -> float;
 func getMoneyEarned() -> float;
 
 @abstract
-func execute(player : Player, community : ) # NOTE : il manque la classe community de Mohamed
+func execute(player : Player, community : Community) -> void;

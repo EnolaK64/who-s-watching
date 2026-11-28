@@ -28,6 +28,6 @@ func getScore(answers: Array[int]) -> float:
 	var correct_count := 0
 	for i in range(m_questions.size()):
 		# Une question sans réponse est comptée fausse.
-		if i < answers.size() and m_questions[i].is_correct(answers[i]):
+		if i < answers.size() and m_questions[i].isCorrect(answers[i]):
 			correct_count += 1
 	return float(correct_count) / float(m_questions.size())

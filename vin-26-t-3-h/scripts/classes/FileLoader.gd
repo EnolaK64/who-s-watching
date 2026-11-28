@@ -95,6 +95,7 @@ func getRandomMessage():
 				res.orientation,
 				res.impact,
 				res.trustLevelChange,
+				float(res.get("moneyEarned", 0.0)),
 			)
 			responsesObj.push_front(responseObj)
 		return Message.new(randomMessage.sender, randomMessage.text, responsesObj)
@@ -115,44 +116,63 @@ func getTrainingDetails(title : String) -> Training:
 			var orientation = training.orientation
 			var cost = training.cost
 			var duration = training.duration
-			var skill = Skill.new(training.skill.name, training.skill.description, training.skill.effect)
+			var skill = Skill.new(training.skill.name, training.skill.description, training.skill.effect, float(training.skill.get("bonus", 0.0)), float(training.skill.get("timeReduction", 0.0)))
 			var questions : Array[Question]= []
-			for question in training.quiz:
+			for question in training.quiz.questions:
 				questions.append(Question.new(question.text, question.choices, question.correct))
 			 
 			var quiz = Quiz.new(training.quiz.title, questions)
 			return Training.new(id, title, source, sourceUrl, orientation,cost, duration, skill, quiz)
 	return null
 	
-func getRandomStream() -> Stream:
-	var randomSubject = m_streamSubjects.pick_random()
-	var subject = randomSubject.subject
-	var description = randomSubject.description
-	var orientation = randomSubject.orientation
-	var baseImpact = randomSubject.baseImpact
-	var duration = randomSubject.duration
-	var donationRate = randomSubject.donationRate
-	return Stream.new(subject, description, orientation, baseImpact, duration, donationRate)
+func getStreamRoundCount() -> int:
+	return m_streamSubjects.size()
+
+func getStreamRound(id : int) -> Array[Stream]:
+	var streams : Array[Stream] = []
+	for streamRound : Dictionary in m_streamSubjects:
+		if int(streamRound.id) == id:
+			for s in streamRound.subjects:
+				streams.append(Stream.new(s.subject, s.description, s.orientation, int(s.baseImpact), int(s.duration), float(s.donationRate)))
+	return streams
 	
 func getRandomGeneralChat() -> ChatMessage:
-	var pseudo = m_streamChats.pseudo.pick_random()
+	var pseudo = m_streamChats.pseudos.pick_random()
 	var content = m_streamChats.chat.GENERAL.pick_random()
 	return ChatMessage.new(pseudo, content)
 
 	
 func getRandomSensitizedChat() -> ChatMessage:
-	var pseudo = m_streamChats.pseudo.pick_random()
+	var pseudo = m_streamChats.pseudos.pick_random()
 	var content = m_streamChats.chat.SENSITIZE.pick_random()
 	return ChatMessage.new(pseudo, content)
 
 	
-func getRandoRadicalizedChat() -> ChatMessage:
-	var pseudo = m_streamChats.pseudo.pick_random()
+func getRandomRadicalizedChat() -> ChatMessage:
+	var pseudo = m_streamChats.pseudos.pick_random()
 	var content = m_streamChats.chat.RADICALIZE.pick_random()
 	return ChatMessage.new(pseudo, content)
 
 	
 func getRandomNeutralChat() -> ChatMessage:
-	var pseudo = m_streamChats.pseudo.pick_random()
+	var pseudo = m_streamChats.pseudos.pick_random()
 	var content = m_streamChats.chat.NEUTRAL.pick_random()
+	return ChatMessage.new(pseudo, content)
+
+
+func getRandomChat(orientation : Enums.Orientation) -> ChatMessage:
+	match orientation:
+		Enums.Orientation.RADICALIZE:
+			return getRandomRadicalizedChat()
+		Enums.Orientation.SENSITIZE:
+			return getRandomSensitizedChat()
+		_:
+			return getRandomNeutralChat()
+
+
+func getRandomDonation(orientation : Enums.Orientation, amount : float) -> ChatMessage:
+	var pseudo = m_streamChats.pseudos.pick_random()
+	var key : String = Enums.Orientation.keys()[orientation]
+	var template : String = m_streamChats.donations.get(key, ["{pseudo} a donné {amount} €"]).pick_random()
+	var content : String = template.replace("{pseudo}", pseudo).replace("{amount}", "%.2f" % amount)
 	return ChatMessage.new(pseudo, content)
