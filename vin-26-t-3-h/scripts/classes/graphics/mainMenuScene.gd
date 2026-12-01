@@ -17,3 +17,11 @@ func diaryClick() -> void:
 	#TODO :ouvrir journal ici
 	#FactoryScene.getDiaryScene
 	pass # Replace with function body.
+
+
+func btnPlay() -> void:
+	# Si première game alors
+		#ouvrir selection pseudo
+	#sinon
+		#TODO : ouvrir bureau ici
+	pass # Replace with function body.

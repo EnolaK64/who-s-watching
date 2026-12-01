@@ -8,7 +8,7 @@ var m_chosenResponse: int = -1
 var m_party: Party = null
 
 
-func _init(sender: String, text: String, responses: Array[Response], party: Partyss = null) -> void:
+func _init(sender: String, text: String, responses: Array[Response], party: Party = null) -> void:
 	m_sender = Enums.SenderType.get(sender)
 	m_text = text
 	m_responses = responses

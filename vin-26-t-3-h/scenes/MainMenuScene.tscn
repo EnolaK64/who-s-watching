@@ -1,16 +1,22 @@
-<<<<<<< Updated upstream
-[gd_scene format=3 uid="uid://bhres3dabsfds"]
-
-[ext_resource type="Script" uid="uid://dmjb30ewrq8vb" path="res://scripts/classes/graphics/mainMenuScene.gd" id="1_h7bbl"]
-[ext_resource type="Texture2D" uid="uid://fa88ltklfq8s" path="res://content/background_images/mainMenu/diary.png" id="4_pi2b6"]
-[ext_resource type="Texture2D" uid="uid://d0ltugncokys3" path="res://content/background_images/mainMenu/pauseButton.png" id="5_buumc"]
-=======
 [gd_scene format=3 uid="uid://dtd8quy4p1xmd"]
 
-[ext_resource type="Script" path="res://scripts/classes/graphics/mainMenuScene.gd" id="1_h7bbl"]
-[ext_resource type="Texture2D" path="res://content/background_images/mainMenu/diary.png" id="4_pi2b6"]
-[ext_resource type="Texture2D" path="res://content/background_images/mainMenu/pauseButton.png" id="5_buumc"]
->>>>>>> Stashed changes
+[ext_resource type="Script" uid="uid://dmjb30ewrq8vb" path="res://scripts/classes/graphics/mainMenuScene.gd" id="1_h7bbl"]
+[ext_resource type="Texture2D" uid="uid://c2m8di84cschx" path="res://content/scene_assets/MainMenu/desktopBackground.png" id="2_vdrth"]
+[ext_resource type="Texture2D" uid="uid://ddhfc6lt7cqoy" path="res://content/scene_assets/MainMenu/referenceImage.png" id="3_aicb3"]
+[ext_resource type="Texture2D" uid="uid://fa88ltklfq8s" path="res://content/scene_assets/MainMenu/diary.png" id="4_pi2b6"]
+[ext_resource type="Texture2D" uid="uid://bds11ry7jy6uv" path="res://content/scene_assets/MainMenu/pauseBtn.png" id="5_buumc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pwmvq"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.35686275, 0.05490196, 0.6431373, 1)
+border_color = Color(0, 0.7294118, 0, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
 
 [node name="MainMenuScene" type="Control" unique_id=2023258803]
 layout_mode = 3
@@ -25,6 +31,7 @@ script = ExtResource("1_h7bbl")
 layout_mode = 0
 offset_right = 1152.0
 offset_bottom = 648.0
+texture = ExtResource("2_vdrth")
 expand_mode = 1
 stretch_mode = 5
 
@@ -33,51 +40,61 @@ visible = false
 layout_mode = 0
 offset_right = 1152.0
 offset_bottom = 648.0
+texture = ExtResource("3_aicb3")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="btnDiary" type="Button" parent="background" unique_id=81244394]
+[node name="btnDiary" type="TextureButton" parent="background" unique_id=1090019440]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-
-[node name="icoDiary" type="TextureRect" parent="background/btnDiary" unique_id=341110206]
-layout_mode = 0
-offset_left = 17.0
-offset_top = 444.0
-offset_right = 337.0
-offset_bottom = 642.0
-texture = ExtResource("4_pi2b6")
-expand_mode = 1
+offset_left = 45.0
+offset_top = 447.0
+offset_right = 310.0
+offset_bottom = 639.0
+texture_normal = ExtResource("4_pi2b6")
+texture_pressed = ExtResource("4_pi2b6")
+texture_hover = ExtResource("4_pi2b6")
+texture_disabled = ExtResource("4_pi2b6")
+texture_focused = ExtResource("4_pi2b6")
+ignore_texture_size = true
 stretch_mode = 5
 
-[node name="btnPause" type="Button" parent="background" unique_id=39266378]
+[node name="btnPause" type="TextureButton" parent="background" unique_id=342582408]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
-theme_override_colors/font_focus_color = Color(0.9490196, 0.9490196, 0.9490196, 0)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
-theme_override_colors/font_hover_color = Color(0.9490196, 0.9490196, 0.9490196, 0)
-theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 0)
-theme_override_colors/font_disabled_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
-theme_override_colors/icon_normal_color = Color(1, 1, 1, 0)
-theme_override_colors/icon_focus_color = Color(1, 1, 1, 0)
-theme_override_colors/icon_pressed_color = Color(1, 1, 1, 0)
-theme_override_colors/icon_hover_color = Color(1, 1, 1, 0)
-theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 0)
-theme_override_colors/icon_disabled_color = Color(1, 1, 1, 0)
-
-[node name="icoPause" type="TextureRect" parent="background/btnPause" unique_id=1172673436]
-layout_mode = 0
-offset_left = 29.0
-offset_top = 21.0
-offset_right = 100.0
-offset_bottom = 107.0
-texture = ExtResource("5_buumc")
-expand_mode = 1
+offset_left = 31.0
+offset_top = 20.0
+offset_right = 101.0
+offset_bottom = 110.0
+texture_normal = ExtResource("5_buumc")
+texture_pressed = ExtResource("5_buumc")
+texture_hover = ExtResource("5_buumc")
+texture_disabled = ExtResource("5_buumc")
+texture_focused = ExtResource("5_buumc")
+ignore_texture_size = true
 stretch_mode = 5
+
+[node name="Control" type="Control" parent="background" unique_id=1233621383]
+anchors_preset = 0
+anchor_left = 0.3967014
+anchor_top = 0.0787037
+anchor_right = 0.7881944
+anchor_bottom = 0.5308642
+metadata/_edit_use_anchors_ = true
+
+[node name="btnPlay" type="Button" parent="background/Control" unique_id=477012255]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.31374723
+anchor_top = 0.3139932
+anchor_right = 0.6862528
+anchor_bottom = 0.68600684
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_pwmvq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pwmvq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pwmvq")
+text = "Jouer"
+metadata/_edit_use_anchors_ = true
 
 [node name="MarginArgent" type="MarginContainer" parent="." unique_id=1854444514]
 custom_minimum_size = Vector2(1.47, 0)
@@ -120,3 +137,4 @@ text = "Temps:"
 
 [connection signal="pressed" from="background/btnDiary" to="." method="diaryClick"]
 [connection signal="pressed" from="background/btnPause" to="." method="pauseClicked"]
+[connection signal="pressed" from="background/Control/btnPlay" to="." method="btnPlay"]
