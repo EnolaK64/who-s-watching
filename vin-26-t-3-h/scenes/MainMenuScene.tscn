@@ -46,10 +46,10 @@ stretch_mode = 5
 
 [node name="btnDiary" type="TextureButton" parent="background" unique_id=1090019440]
 layout_mode = 0
-offset_left = 45.0
-offset_top = 447.0
-offset_right = 310.0
-offset_bottom = 639.0
+anchor_left = 0.0390625
+anchor_top = 0.6898148
+anchor_right = 0.2690972
+anchor_bottom = 0.9861111
 texture_normal = ExtResource("4_pi2b6")
 texture_pressed = ExtResource("4_pi2b6")
 texture_hover = ExtResource("4_pi2b6")
@@ -57,6 +57,7 @@ texture_disabled = ExtResource("4_pi2b6")
 texture_focused = ExtResource("4_pi2b6")
 ignore_texture_size = true
 stretch_mode = 5
+metadata/_edit_use_anchors_ = true
 
 [node name="btnPause" type="TextureButton" parent="background" unique_id=342582408]
 layout_mode = 0
