@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://blwsjplbd2gk0"
-path="res://.godot/imported/image15.png-3b3cce40317cb941c748358b019de456.ctex"
+uid="uid://bds11ry7jy6uv"
+path="res://.godot/imported/pauseBtn.png-bc272dcab41620c7552e3f7e3b7d895d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://content/scene_assets/MainMenu/image15.png"
-dest_files=["res://.godot/imported/image15.png-3b3cce40317cb941c748358b019de456.ctex"]
+source_file="res://content/scene_assets/MainMenu/pauseBtn.png"
+dest_files=["res://.godot/imported/pauseBtn.png-bc272dcab41620c7552e3f7e3b7d895d.ctex"]
 
 [params]
 

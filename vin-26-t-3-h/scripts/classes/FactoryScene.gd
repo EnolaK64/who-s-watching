@@ -1,10 +1,8 @@
-class_name FactoryScene
+class_name SceneLoader
 
-static func getMessageInlineScene(messageData : Message) :
-	var messageInlineScene = preload("res://scenes/MessageInlineScene.tscn").instantiate()
-	messageInlineScene.setup(messageData)
-	return messageInlineScene
-	
-static func getMainMenuScene() :
-	var mainMenuScene = preload("res://scenes/MainMenuScene.tscn").instantiate()
+# Les menus
+var mainMenuScene = preload("res://scenes/MainMenuScene.tscn").instantiate()
+
+func getMainMenuScene() :
+	mainMenuScene.setup()
 	return mainMenuScene

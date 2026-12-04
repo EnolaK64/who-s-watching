@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 [gd_scene format=3 uid="uid://bpj28wvcbwsmh"]
+=======
+[gd_scene format=3 uid="uid://bbj2ox8kxm8wf"]
+>>>>>>> mainMenu
 
 [node name="BaseDesktop" type="Control" unique_id=2041577073]
 layout_mode = 3
