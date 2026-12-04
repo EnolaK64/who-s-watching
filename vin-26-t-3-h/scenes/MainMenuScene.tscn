@@ -1,10 +1,6 @@
 [gd_scene format=3 uid="uid://dtd8quy4p1xmd"]
 
 [ext_resource type="Script" uid="uid://dmjb30ewrq8vb" path="res://scripts/classes/graphics/mainMenuScene.gd" id="1_h7bbl"]
-<<<<<<< HEAD
-[ext_resource type="Texture2D" uid="uid://fa88ltklfq8s" path="res://content/scene_assets/MainMenu/diary.png" id="4_pi2b6"]
-[ext_resource type="Texture2D" uid="uid://d0ltugncokys3" path="res://content/scene_assets/MainMenu/pauseButton.png" id="5_buumc"]
-=======
 [ext_resource type="Texture2D" uid="uid://c2m8di84cschx" path="res://content/scene_assets/MainMenu/desktopBackground.png" id="2_vdrth"]
 [ext_resource type="Texture2D" uid="uid://ddhfc6lt7cqoy" path="res://content/scene_assets/MainMenu/referenceImage.png" id="3_aicb3"]
 [ext_resource type="Texture2D" uid="uid://fa88ltklfq8s" path="res://content/scene_assets/MainMenu/diary.png" id="4_pi2b6"]
@@ -21,7 +17,6 @@ corner_radius_top_left = 50
 corner_radius_top_right = 50
 corner_radius_bottom_right = 50
 corner_radius_bottom_left = 50
->>>>>>> mainMenu
 
 [node name="MainMenuScene" type="Control" unique_id=2023258803]
 layout_mode = 3
