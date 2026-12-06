@@ -6,7 +6,6 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 
-
 func pauseClicked() -> void:
 	#TODO :ouvrir menu pause ici
 	#FactoryScene.getPauseScene
