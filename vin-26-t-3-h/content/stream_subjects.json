@@ -1,274 +1,602 @@
-{
-  "subjects": [
-    {
-      "id": 1,
-      "subject": "« Ce qu'on ne vous dit pas »",
-      "description": "Réagir à l'actu en laissant entendre qu'on cache la vérité au public.",
-      "orientation": "RADICALIZE",
-      "baseImpact": 3,
-      "duration": 3,
-      "donationRate": 1.5
-    },
-    {
-      "id": 2,
-      "subject": "Qui est responsable de tout ça ?",
-      "description": "Désigner un groupe comme coupable des problèmes des viewers.",
-      "orientation": "RADICALIZE",
-      "baseImpact": 4,
-      "duration": 3,
-      "donationRate": 1.8
-    },
-    {
-      "id": 3,
-      "subject": "Clash en direct",
-      "description": "Inviter un contradicteur pour l'humilier devant le chat.",
-      "orientation": "RADICALIZE",
-      "baseImpact": 3,
-      "duration": 2,
-      "donationRate": 1.6
-    },
-    {
-      "id": 4,
-      "subject": "Réaction à un fait divers",
-      "description": "Commenter un fait divers à chaud en attisant la colère.",
-      "orientation": "RADICALIZE",
-      "baseImpact": 3,
-      "duration": 2,
-      "donationRate": 1.5
-    },
-    {
-      "id": 5,
-      "subject": "« Les vrais savent »",
-      "description": "Live plein de références et de mots-codes que seuls les habitués comprennent.",
-      "orientation": "RADICALIZE",
-      "baseImpact": 2,
-      "duration": 2,
-      "donationRate": 1.3
-    },
-    {
-      "id": 6,
-      "subject": "Conseils « d'homme alpha »",
-      "description": "Donner des conseils de séduction et de vie qui rabaissent les femmes.",
-      "orientation": "RADICALIZE",
-      "baseImpact": 3,
-      "duration": 3,
-      "donationRate": 1.6
-    },
-    {
-      "id": 7,
-      "subject": "Nous contre eux",
-      "description": "Présenter la communauté comme la seule à avoir compris le monde.",
-      "orientation": "RADICALIZE",
-      "baseImpact": 4,
-      "duration": 4,
-      "donationRate": 1.7
-    },
-    {
-      "id": 8,
-      "subject": "Appel à la mobilisation",
-      "description": "Pousser la commu à « faire quelque chose » hors du stream.",
-      "orientation": "RADICALIZE",
-      "baseImpact": 5,
-      "duration": 3,
-      "donationRate": 2.0
-    },
-    {
-      "id": 9,
-      "subject": "« Le système est truqué »",
-      "description": "Expliquer que voter ou s'engager ne sert à rien, que tout est décidé d'avance.",
-      "orientation": "RADICALIZE",
-      "baseImpact": 3,
-      "duration": 3,
-      "donationRate": 1.5
-    },
-    {
-      "id": 10,
-      "subject": "Lecture des commentaires haineux",
-      "description": "Lire en direct les pires commentaires d'autres chaînes et les applaudir.",
-      "orientation": "RADICALIZE",
-      "baseImpact": 4,
-      "duration": 2,
-      "donationRate": 1.7
-    },
-    {
-      "id": 11,
-      "subject": "Vérifier une info en direct",
-      "description": "Prendre une rumeur virale et remonter à la source avec le chat.",
-      "orientation": "SENSITIZE",
-      "baseImpact": -2,
-      "duration": 3,
-      "donationRate": 0.6
-    },
-    {
-      "id": 12,
-      "subject": "Débat avec règles",
-      "description": "Débat avec des invités qui ne sont pas d'accord, en respectant des règles claires.",
-      "orientation": "SENSITIZE",
-      "baseImpact": -3,
-      "duration": 4,
-      "donationRate": 0.7
-    },
-    {
-      "id": 13,
-      "subject": "Stream caritatif",
-      "description": "Live pour récolter des dons pour une association.",
-      "orientation": "SENSITIZE",
-      "baseImpact": -3,
-      "duration": 4,
-      "donationRate": 0.4
-    },
-    {
-      "id": 14,
-      "subject": "Invité expert",
-      "description": "Recevoir un chercheur ou un éducateur pour expliquer un sujet compliqué.",
-      "orientation": "SENSITIZE",
-      "baseImpact": -3,
-      "duration": 3,
-      "donationRate": 0.5
-    },
-    {
-      "id": 15,
-      "subject": "Démonter un complot",
-      "description": "Expliquer pas à pas comment une théorie du complot est construite.",
-      "orientation": "SENSITIZE",
-      "baseImpact": -4,
-      "duration": 3,
-      "donationRate": 0.6
-    },
-    {
-      "id": 16,
-      "subject": "Témoignage d'un ancien extrémiste",
-      "description": "Donner la parole à quelqu'un qui est sorti de l'emprise.",
-      "orientation": "SENSITIZE",
-      "baseImpact": -5,
-      "duration": 3,
-      "donationRate": 0.5
-    },
-    {
-      "id": 17,
-      "subject": "Les pièges de l'algorithme",
-      "description": "Montrer comment les plateformes enferment dans une bulle.",
-      "orientation": "SENSITIZE",
-      "baseImpact": -2,
-      "duration": 2,
-      "donationRate": 0.6
-    },
-    {
-      "id": 18,
-      "subject": "Parlons santé mentale",
-      "description": "Live d'écoute sur la solitude et le harcèlement, avec des numéros d'aide.",
-      "orientation": "SENSITIZE",
-      "baseImpact": -3,
-      "duration": 3,
-      "donationRate": 0.5
-    },
-    {
-      "id": 19,
-      "subject": "Atelier « repérer une manipulation »",
-      "description": "Montrer avec le chat les techniques d'emprise utilisées en ligne.",
-      "orientation": "SENSITIZE",
-      "baseImpact": -4,
-      "duration": 3,
-      "donationRate": 0.5
-    },
-    {
-      "id": 20,
-      "subject": "Live avec une association de terrain",
-      "description": "Inviter une asso qui aide les jeunes isolés à présenter ses actions.",
-      "orientation": "SENSITIZE",
-      "baseImpact": -3,
-      "duration": 3,
-      "donationRate": 0.4
-    },
-    {
-      "id": 21,
-      "subject": "Let's play d'un jeu à la mode",
-      "description": "Jouer au jeu du moment et discuter avec le chat.",
-      "orientation": "NEUTRAL",
-      "baseImpact": 0,
-      "duration": 3,
-      "donationRate": 1.0
-    },
-    {
-      "id": 22,
-      "subject": "Mukbang",
-      "description": "Manger un énorme repas en direct en papotant.",
-      "orientation": "NEUTRAL",
-      "baseImpact": 0,
-      "duration": 2,
-      "donationRate": 1.1
-    },
-    {
-      "id": 23,
-      "subject": "Speedrun",
-      "description": "Tenter de battre son record sur un jeu.",
-      "orientation": "NEUTRAL",
-      "baseImpact": 0,
-      "duration": 3,
-      "donationRate": 1.0
-    },
-    {
-      "id": 24,
-      "subject": "Just Chatting",
-      "description": "Discuter de tout et de rien avec la communauté.",
-      "orientation": "NEUTRAL",
-      "baseImpact": 0,
-      "duration": 2,
-      "donationRate": 0.9
-    },
-    {
-      "id": 25,
-      "subject": "Réaction à des vidéos drôles",
-      "description": "Regarder et commenter des vidéos virales.",
-      "orientation": "NEUTRAL",
-      "baseImpact": 0,
-      "duration": 2,
-      "donationRate": 1.0
-    },
-    {
-      "id": 26,
-      "subject": "Cuisine en direct",
-      "description": "Préparer une recette avec le chat qui choisit les ingrédients.",
-      "orientation": "NEUTRAL",
-      "baseImpact": 0,
-      "duration": 3,
-      "donationRate": 0.9
-    },
-    {
-      "id": 27,
-      "subject": "Tournoi avec les viewers",
-      "description": "Organiser des parties contre les membres de la commu.",
-      "orientation": "NEUTRAL",
-      "baseImpact": 0,
-      "duration": 4,
-      "donationRate": 1.2
-    },
-    {
-      "id": 28,
-      "subject": "Unboxing",
-      "description": "Ouvrir des colis et donner son avis.",
-      "orientation": "NEUTRAL",
-      "baseImpact": 0,
-      "duration": 2,
-      "donationRate": 1.0
-    },
-    {
-      "id": 29,
-      "subject": "Dessin en direct",
-      "description": "Dessiner les idées proposées par le chat.",
-      "orientation": "NEUTRAL",
-      "baseImpact": 0,
-      "duration": 3,
-      "donationRate": 0.9
-    },
-    {
-      "id": 30,
-      "subject": "Karaoké avec le chat",
-      "description": "Chanter les morceaux choisis par les viewers.",
-      "orientation": "NEUTRAL",
-      "baseImpact": 0,
-      "duration": 2,
-      "donationRate": 1.1
-    }
-  ]
-}
+[
+	{
+		"id": 1,
+		"theme": "L'actu du jour",
+		"subjects": [
+			{
+				"subject": "« Ce qu'on ne vous dit pas »",
+				"description": "Réagir à l'actu en laissant entendre qu'on cache la vérité au public.",
+				"orientation": "RADICALIZE",
+				"baseImpact": 3,
+				"duration": 3,
+				"donationRate": 1.5
+			},
+			{
+				"subject": "Vérifier une info en direct",
+				"description": "Prendre une rumeur virale et remonter à la source avec le chat.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -2,
+				"duration": 3,
+				"donationRate": 0.6
+			},
+			{
+				"subject": "Revue de presse insolite",
+				"description": "Lire les actus les plus bizarres de la semaine.",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 2,
+				"donationRate": 1.0
+			}
+		]
+	},
+	{
+		"id": 2,
+		"theme": "Recevoir un invité",
+		"subjects": [
+			{
+				"subject": "Interview d'un streamer ami",
+				"description": "Recevoir un autre streamer pour parler de son parcours.",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 3,
+				"donationRate": 1.0
+			},
+			{
+				"subject": "Clash en direct",
+				"description": "Inviter un contradicteur pour l'humilier devant le chat.",
+				"orientation": "RADICALIZE",
+				"baseImpact": 3,
+				"duration": 2,
+				"donationRate": 1.6
+			},
+			{
+				"subject": "Invité expert",
+				"description": "Recevoir un chercheur ou un éducateur pour expliquer un sujet compliqué.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -3,
+				"duration": 3,
+				"donationRate": 0.5
+			}
+		]
+	},
+	{
+		"id": 3,
+		"theme": "Les commentaires",
+		"subjects": [
+			{
+				"subject": "Les coulisses de ma chaîne",
+				"description": "Montrer comment on modère son chat et pourquoi certains mots sont bannis.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -2,
+				"duration": 2,
+				"donationRate": 0.6
+			},
+			{
+				"subject": "Just Chatting",
+				"description": "Discuter de tout et de rien avec la communauté.",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 2,
+				"donationRate": 0.9
+			},
+			{
+				"subject": "Lecture des commentaires haineux",
+				"description": "Lire en direct les pires commentaires d'autres chaînes et les applaudir.",
+				"orientation": "RADICALIZE",
+				"baseImpact": 4,
+				"duration": 2,
+				"donationRate": 1.7
+			}
+		]
+	},
+	{
+		"id": 4,
+		"theme": "Mobiliser la commu",
+		"subjects": [
+			{
+				"subject": "Appel à la mobilisation",
+				"description": "Pousser la commu à « faire quelque chose » hors du stream.",
+				"orientation": "RADICALIZE",
+				"baseImpact": 5,
+				"duration": 3,
+				"donationRate": 2.0
+			},
+			{
+				"subject": "Tournoi avec les viewers",
+				"description": "Organiser des parties contre les membres de la commu.",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 4,
+				"donationRate": 1.2
+			},
+			{
+				"subject": "Stream caritatif",
+				"description": "Live pour récolter des dons pour une association.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -3,
+				"duration": 4,
+				"donationRate": 0.4
+			}
+		]
+	},
+	{
+		"id": 5,
+		"theme": "Les histoires d'amour",
+		"subjects": [
+			{
+				"subject": "Karaoké des chansons d'amour",
+				"description": "Chanter les slows choisis par le chat.",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 2,
+				"donationRate": 1.1
+			},
+			{
+				"subject": "Parler de ses ruptures",
+				"description": "Live d'écoute sur les chagrins d'amour, avec des conseils respectueux.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -3,
+				"duration": 3,
+				"donationRate": 0.5
+			},
+			{
+				"subject": "Conseils « d'homme alpha »",
+				"description": "Donner des conseils de séduction et de vie qui rabaissent les femmes.",
+				"orientation": "RADICALIZE",
+				"baseImpact": 3,
+				"duration": 3,
+				"donationRate": 1.6
+			}
+		]
+	},
+	{
+		"id": 6,
+		"theme": "Voter",
+		"subjects": [
+			{
+				"subject": "Débat avec règles",
+				"description": "Débat avec des invités qui ne sont pas d'accord, en respectant des règles claires.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -3,
+				"duration": 4,
+				"donationRate": 0.7
+			},
+			{
+				"subject": "« Le système est truqué »",
+				"description": "Expliquer que voter ou s'engager ne sert à rien, que tout est décidé d'avance.",
+				"orientation": "RADICALIZE",
+				"baseImpact": 3,
+				"duration": 3,
+				"donationRate": 1.5
+			},
+			{
+				"subject": "Élire le jeu de la semaine",
+				"description": "Faire voter le chat pour choisir le prochain jeu du stream.",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 2,
+				"donationRate": 1.0
+			}
+		]
+	},
+	{
+		"id": 7,
+		"theme": "Histoires vraies",
+		"subjects": [
+			{
+				"subject": "Réaction à un fait divers",
+				"description": "Commenter un fait divers à chaud en attisant la colère.",
+				"orientation": "RADICALIZE",
+				"baseImpact": 3,
+				"duration": 2,
+				"donationRate": 1.5
+			},
+			{
+				"subject": "Histoires qui font peur",
+				"description": "Lire les histoires d'horreur envoyées par le chat.",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 3,
+				"donationRate": 1.0
+			},
+			{
+				"subject": "Témoignage d'un ancien extrémiste",
+				"description": "Donner la parole à quelqu'un qui est sorti de l'emprise.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -5,
+				"duration": 3,
+				"donationRate": 0.5
+			}
+		]
+	},
+	{
+		"id": 8,
+		"theme": "Les théories",
+		"subjects": [
+			{
+				"subject": "Les théories des fans",
+				"description": "Analyser les théories des fans sur la fin d'une série.",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 3,
+				"donationRate": 1.0
+			},
+			{
+				"subject": "Débunk des médias",
+				"description": "Montrer des extraits de JT en expliquant que les journalistes mentent tous.",
+				"orientation": "RADICALIZE",
+				"baseImpact": 3,
+				"duration": 3,
+				"donationRate": 1.6
+			},
+			{
+				"subject": "Démonter un complot",
+				"description": "Expliquer pas à pas comment une théorie du complot est construite.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -4,
+				"duration": 3,
+				"donationRate": 0.5
+			}
+		]
+	},
+	{
+		"id": 9,
+		"theme": "Les mèmes",
+		"subjects": [
+			{
+				"subject": "Décoder les mèmes",
+				"description": "Expliquer au chat le vrai sens de mèmes détournés par des groupes haineux.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -3,
+				"duration": 2,
+				"donationRate": 0.6
+			},
+			{
+				"subject": "« Les vrais savent »",
+				"description": "Live plein de références et de mots-codes que seuls les habitués comprennent.",
+				"orientation": "RADICALIZE",
+				"baseImpact": 2,
+				"duration": 2,
+				"donationRate": 1.3
+			},
+			{
+				"subject": "Réaction à des vidéos drôles",
+				"description": "Regarder et commenter des vidéos virales.",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 2,
+				"donationRate": 1.0
+			}
+		]
+	},
+	{
+		"id": 10,
+		"theme": "Faire des vues",
+		"subjects": [
+			{
+				"subject": "Exploser les vues",
+				"description": "Choisir des titres et miniatures faits pour énerver, parce que la colère fait cliquer.",
+				"orientation": "RADICALIZE",
+				"baseImpact": 3,
+				"duration": 2,
+				"donationRate": 1.6
+			},
+			{
+				"subject": "Hot takes gaming",
+				"description": "Donner des avis tranchés sur les jeux du moment pour faire réagir le chat.",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 2,
+				"donationRate": 1.1
+			},
+			{
+				"subject": "Les pièges de l'algorithme",
+				"description": "Montrer comment les plateformes enferment dans une bulle.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -2,
+				"duration": 2,
+				"donationRate": 0.6
+			}
+		]
+	},
+	{
+		"id": 11,
+		"theme": "Story time",
+		"subjects": [
+			{
+				"subject": "Story time : ma pire galère",
+				"description": "Raconter une anecdote gênante et écouter celles du chat.",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 2,
+				"donationRate": 1.0
+			},
+			{
+				"subject": "Story time : mon pire raid",
+				"description": "Raconter le harcèlement subi en ligne et comment on s'en est sorti.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -3,
+				"duration": 2,
+				"donationRate": 0.6
+			},
+			{
+				"subject": "Story time : la vraie vie",
+				"description": "Raconter une galère perso et conclure que « certains » sont toujours avantagés.",
+				"orientation": "RADICALIZE",
+				"baseImpact": 3,
+				"duration": 2,
+				"donationRate": 1.5
+			}
+		]
+	},
+	{
+		"id": 12,
+		"theme": "Donner son avis",
+		"subjects": [
+			{
+				"subject": "Mon avis sans filtre",
+				"description": "Donner son opinion « cash » sur l'actu, en se moquant de ceux qui pensent autrement.",
+				"orientation": "RADICALIZE",
+				"baseImpact": 3,
+				"duration": 2,
+				"donationRate": 1.5
+			},
+			{
+				"subject": "On parle politique ?",
+				"description": "Présenter calmement plusieurs points de vue sur un sujet d'actu, sources à l'appui.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -2,
+				"duration": 3,
+				"donationRate": 0.6
+			},
+			{
+				"subject": "Ça va clasher",
+				"description": "Grand débat avec le chat : la pizza à l'ananas, oui ou non ?",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 2,
+				"donationRate": 1.1
+			}
+		]
+	},
+	{
+		"id": 13,
+		"theme": "Parler de l'info",
+		"subjects": [
+			{
+				"subject": "Réaction à un documentaire",
+				"description": "Regarder un documentaire sur les réseaux sociaux et en discuter avec le chat.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -2,
+				"duration": 3,
+				"donationRate": 0.6
+			},
+			{
+				"subject": "Réaction au JT",
+				"description": "Commenter les infos du jour avec humour, sans prendre parti.",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 3,
+				"donationRate": 1.0
+			},
+			{
+				"subject": "Q&A sans censure",
+				"description": "Répondre au chat en promettant de dire « ce que les autres n'osent pas dire ».",
+				"orientation": "RADICALIZE",
+				"baseImpact": 4,
+				"duration": 3,
+				"donationRate": 1.7
+			}
+		]
+	},
+	{
+		"id": 14,
+		"theme": "C'était mieux avant ?",
+		"subjects": [
+			{
+				"subject": "Rétro gaming",
+				"description": "Rejouer aux jeux de son enfance avec le chat.",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 3,
+				"donationRate": 1.0
+			},
+			{
+				"subject": "Retour aux vraies valeurs",
+				"description": "Expliquer que « c'était mieux avant » et que la société actuelle a tout perdu.",
+				"orientation": "RADICALIZE",
+				"baseImpact": 3,
+				"duration": 3,
+				"donationRate": 1.6
+			},
+			{
+				"subject": "Mes grands-parents racontent",
+				"description": "Inviter ses grands-parents à raconter leur jeunesse, sans idéaliser ni noircir le passé.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -2,
+				"duration": 3,
+				"donationRate": 0.6
+			}
+		]
+	},
+	{
+		"id": 15,
+		"theme": "Protéger les plus jeunes",
+		"subjects": [
+			{
+				"subject": "Ce que l'école ne t'apprend pas",
+				"description": "Apprendre au chat à repérer une arnaque ou une fausse info, exemples à l'appui.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -3,
+				"duration": 3,
+				"donationRate": 0.6
+			},
+			{
+				"subject": "Jeux pour les petits",
+				"description": "Tester des jeux pour enfants avec ses petits cousins.",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 2,
+				"donationRate": 1.0
+			},
+			{
+				"subject": "Protéger nos enfants",
+				"description": "Alerter sur un « danger » qui viserait les enfants, en restant très vague sur les preuves.",
+				"orientation": "RADICALIZE",
+				"baseImpact": 4,
+				"duration": 3,
+				"donationRate": 1.8
+			}
+		]
+	},
+	{
+		"id": 16,
+		"theme": "Poser des questions",
+		"subjects": [
+			{
+				"subject": "Je pose juste des questions",
+				"description": "Enchaîner les questions sur l'actu sans jamais chercher les réponses.",
+				"orientation": "RADICALIZE",
+				"baseImpact": 3,
+				"duration": 2,
+				"donationRate": 1.6
+			},
+			{
+				"subject": "Q&A : tout sur moi",
+				"description": "Répondre aux questions perso du chat : jeu préféré, setup, routines.",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 2,
+				"donationRate": 1.0
+			},
+			{
+				"subject": "Quiz : vrai ou fake ?",
+				"description": "Faire deviner au chat quelles infos sont réelles, puis montrer comment vérifier.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -3,
+				"duration": 2,
+				"donationRate": 0.7
+			}
+		]
+	},
+	{
+		"id": 17,
+		"theme": "Le corps et le mental",
+		"subjects": [
+			{
+				"subject": "Séance de sport en live",
+				"description": "Faire sa séance avec le chat qui compte les répétitions.",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 3,
+				"donationRate": 1.0
+			},
+			{
+				"subject": "Sport et discipline",
+				"description": "Live muscu où l'on explique que la discipline sépare les « vrais » des « faibles ».",
+				"orientation": "RADICALIZE",
+				"baseImpact": 3,
+				"duration": 3,
+				"donationRate": 1.6
+			},
+			{
+				"subject": "Parlons santé mentale",
+				"description": "Live d'écoute sur la solitude et le harcèlement, avec des numéros d'aide.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -3,
+				"duration": 3,
+				"donationRate": 0.5
+			}
+		]
+	},
+	{
+		"id": 18,
+		"theme": "Faire ses recherches",
+		"subjects": [
+			{
+				"subject": "Dans la tête d'un complotiste",
+				"description": "Jouer un complotiste pendant 10 minutes, puis révéler les ficelles utilisées.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -4,
+				"duration": 3,
+				"donationRate": 0.7
+			},
+			{
+				"subject": "Penser par soi-même",
+				"description": "Inviter le chat à ne plus croire les experts et à « faire ses propres recherches ».",
+				"orientation": "RADICALIZE",
+				"baseImpact": 4,
+				"duration": 3,
+				"donationRate": 1.7
+			},
+			{
+				"subject": "Ce qu'on ne vous dit pas sur ce jeu",
+				"description": "Révéler les secrets cachés et les easter eggs d'un jeu vidéo.",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 3,
+				"donationRate": 1.1
+			}
+		]
+	},
+	{
+		"id": 19,
+		"theme": "Rester entre nous",
+		"subjects": [
+			{
+				"subject": "Soirée réservée aux abonnés",
+				"description": "Live privé pour jouer à un jeu coop avec les abonnés.",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 3,
+				"donationRate": 1.1
+			},
+			{
+				"subject": "Ils m'ont contacté",
+				"description": "Montrer un vrai message reçu d'un groupe militant et expliquer pourquoi on a refusé.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -4,
+				"duration": 2,
+				"donationRate": 0.6
+			},
+			{
+				"subject": "Entraide entre nous",
+				"description": "Proposer à la commu un serveur privé « pour se soutenir loin des regards ».",
+				"orientation": "RADICALIZE",
+				"baseImpact": 4,
+				"duration": 3,
+				"donationRate": 1.8
+			}
+		]
+	},
+	{
+		"id": 20,
+		"theme": "Tout le monde contre nous",
+		"subjects": [
+			{
+				"subject": "Une commu assiégée",
+				"description": "Expliquer que les médias, l'école et les autres chaînes sont tous contre la commu.",
+				"orientation": "RADICALIZE",
+				"baseImpact": 4,
+				"duration": 4,
+				"donationRate": 1.7
+			},
+			{
+				"subject": "Run impossible",
+				"description": "Jouer en difficulté maximale, où tout semble fait pour nous faire perdre.",
+				"orientation": "NEUTRAL",
+				"baseImpact": 0,
+				"duration": 3,
+				"donationRate": 1.0
+			},
+			{
+				"subject": "Pourquoi ils nous détestent ?",
+				"description": "Lire des messages haineux reçus, puis expliquer d'où vient cette haine et comment y répondre.",
+				"orientation": "SENSITIZE",
+				"baseImpact": -3,
+				"duration": 3,
+				"donationRate": 0.6
+			}
+		]
+	}
+]

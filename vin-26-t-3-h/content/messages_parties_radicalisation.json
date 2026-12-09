@@ -2,84 +2,93 @@
 	{
 		"id": 1,
 		"sender": "PARTY",
-		"text": "Bonjour, nous sommes un collectif qui apprécie ton franc-parler. On peut te financer si tu parles plus souvent de nos idées en live.",
+		"text": "Bonjour, nous sommes un collectif qui apprécie ton franc-parler. On te verse 150 € si tu parles plus souvent de nos idées en live.",
 		"responses": [
 			{
 				"text": "Non merci. Je ne fais pas de contenu sponsorisé par des groupes militants, et je vais prévenir ma communauté.",
 				"orientation": "SENSITIZE",
 				"impact": -1,
 				"trustLevelChange": -0.4,
-				"feedback": "Tu refuses et tu rends la tentative transparente. Ta communauté apprend à reconnaître ce genre d'approche."
+				"feedback": "Tu refuses et tu rends la tentative transparente. Ta communauté apprend à reconnaître ce genre d'approche.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Non merci.",
 				"orientation": "NEUTRAL",
 				"impact": 0,
 				"trustLevelChange": -0.1,
-				"feedback": "Tu refuses, mais sans alerter. Le groupe peut contacter d'autres streamers."
+				"feedback": "Tu refuses, mais sans alerter. Le groupe peut contacter d'autres streamers.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Marché conclu. Envoyez l'argent, je m'occupe de faire passer le message.",
 				"orientation": "RADICALIZE",
 				"impact": 1,
 				"trustLevelChange": 0.5,
-				"feedback": "Tu deviens un relais rémunéré d'un groupe extrémiste. L'argent rentre, mais ton audience est exposée sans le savoir."
+				"feedback": "Tu deviens un relais rémunéré d'un groupe extrémiste. L'argent rentre, mais ton audience est exposée sans le savoir.",
+				"moneyEarned": 150
 			}
 		]
 	},
 	{
 		"id": 2,
 		"sender": "PARTY",
-		"text": "Un de tes viewers nous a rejoints. Tu pourrais l'encourager publiquement pendant ton prochain live ?",
+		"text": "Un de tes viewers nous a rejoints. Tu pourrais l'encourager publiquement pendant ton prochain live ? On t'envoie 50 € pour ça.",
 		"responses": [
 			{
 				"text": "Non. Et je vais lui écrire en privé pour prendre de ses nouvelles.",
 				"orientation": "SENSITIZE",
 				"impact": -1,
 				"trustLevelChange": -0.4,
-				"feedback": "Tu refuses de servir de caution et tu gardes un lien avec la personne concernée."
+				"feedback": "Tu refuses de servir de caution et tu gardes un lien avec la personne concernée.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Je ne parle pas de ça en live.",
 				"orientation": "NEUTRAL",
 				"impact": 0,
 				"trustLevelChange": 0.0,
-				"feedback": "Tu restes à l'écart, mais le viewer n'a plus personne pour lui offrir un autre regard."
+				"feedback": "Tu restes à l'écart, mais le viewer n'a plus personne pour lui offrir un autre regard.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Avec plaisir, je vais le féliciter devant tout le monde.",
 				"orientation": "RADICALIZE",
 				"impact": 1,
 				"trustLevelChange": 0.4,
-				"feedback": "Tu valorises publiquement l'adhésion. D'autres viewers vulnérables vont vouloir l'imiter."
+				"feedback": "Tu valorises publiquement l'adhésion. D'autres viewers vulnérables vont vouloir l'imiter.",
+				"moneyEarned": 50
 			}
 		]
 	},
 	{
 		"id": 3,
 		"sender": "PARTY",
-		"text": "Nous aimerions que tu organises un « débat » en live avec notre responsable. Il parlera seul, sans contradicteur.",
+		"text": "Nous aimerions que tu organises un « débat » en live avec notre responsable. Il parlera seul, sans contradicteur. On te paie 120 € pour l'émission.",
 		"responses": [
 			{
 				"text": "Non. Un débat sans contradiction, c'est de la propagande, et je ne prête pas ma chaîne à ça.",
 				"orientation": "SENSITIZE",
 				"impact": -1,
 				"trustLevelChange": -0.4,
-				"feedback": "Tu identifies la fausse neutralité et tu refuses de servir de tribune."
+				"feedback": "Tu identifies la fausse neutralité et tu refuses de servir de tribune.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Je vais réfléchir.",
 				"orientation": "NEUTRAL",
 				"impact": 0,
 				"trustLevelChange": -0.1,
-				"feedback": "Tu ne fermes pas la porte à une opération de communication."
+				"feedback": "Tu ne fermes pas la porte à une opération de communication.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Bien sûr, je lui laisse tout le temps qu'il veut.",
 				"orientation": "RADICALIZE",
 				"impact": 1,
 				"trustLevelChange": 0.5,
-				"feedback": "Tu offres ta chaîne comme outil de propagande."
+				"feedback": "Tu offres ta chaîne comme outil de propagande.",
+				"moneyEarned": 120
 			}
 		]
 	},
@@ -93,105 +102,117 @@
 				"orientation": "SENSITIZE",
 				"impact": -1,
 				"trustLevelChange": -0.4,
-				"feedback": "Tu protèges ta communauté d'une prise de contrôle discrète."
+				"feedback": "Tu protèges ta communauté d'une prise de contrôle discrète.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Pas besoin pour l'instant.",
 				"orientation": "NEUTRAL",
 				"impact": 0,
 				"trustLevelChange": -0.1,
-				"feedback": "Refus provisoire, l'offre reste ouverte."
+				"feedback": "Refus provisoire, l'offre reste ouverte.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Super, prenez tout en main.",
 				"orientation": "RADICALIZE",
 				"impact": 1,
 				"trustLevelChange": 0.5,
-				"feedback": "Le groupe contrôle désormais ce qui est dit ou censuré dans ton chat."
+				"feedback": "Le groupe contrôle désormais ce qui est dit ou censuré dans ton chat.",
+				"moneyEarned": 0
 			}
 		]
 	},
 	{
 		"id": 5,
 		"sender": "PARTY",
-		"text": "Partage le lien de notre « documentaire » en live, ça intéressera ta commu.",
+		"text": "Partage le lien de notre « documentaire » en live, ça intéressera ta commu. On te donne 80 € pour la diffusion.",
 		"responses": [
 			{
 				"text": "Non. J'ai vérifié ce contenu, il manipule les faits. Je vais même expliquer en live pourquoi il faut s'en méfier.",
 				"orientation": "SENSITIZE",
 				"impact": -1,
 				"trustLevelChange": -0.4,
-				"feedback": "Tu refuses et tu fais de l'éducation aux médias avec ta communauté."
+				"feedback": "Tu refuses et tu fais de l'éducation aux médias avec ta communauté.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Je partage pas de liens extérieurs.",
 				"orientation": "NEUTRAL",
 				"impact": 0,
 				"trustLevelChange": -0.1,
-				"feedback": "Refus poli sans alerter ton audience."
+				"feedback": "Refus poli sans alerter ton audience.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Je le lance en direct et je dis à tout le monde de le partager.",
 				"orientation": "RADICALIZE",
 				"impact": 1,
 				"trustLevelChange": 0.5,
-				"feedback": "Tu deviens un amplificateur de propagande."
+				"feedback": "Tu deviens un amplificateur de propagande.",
+				"moneyEarned": 80
 			}
 		]
 	},
 	{
 		"id": 6,
 		"sender": "PARTY",
-		"text": "On te sponsorise ton merch. Il y aura juste un petit symbole discret dessus.",
+		"text": "On te sponsorise ton merch. Il y aura juste un petit symbole discret dessus. Le contrat est de 200 €.",
 		"responses": [
 			{
 				"text": "Non. Je ne mets pas de symbole militant sur mes produits, et je préviens ma commu de ce genre de pratique.",
 				"orientation": "SENSITIZE",
 				"impact": -1,
 				"trustLevelChange": -0.4,
-				"feedback": "Tu refuses et tu expliques comment les symboles servent de signe de reconnaissance."
+				"feedback": "Tu refuses et tu expliques comment les symboles servent de signe de reconnaissance.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Je préfère garder mon merch tel quel.",
 				"orientation": "NEUTRAL",
 				"impact": 0,
 				"trustLevelChange": -0.1,
-				"feedback": "Refus, mais sans expliquer le problème."
+				"feedback": "Refus, mais sans expliquer le problème.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Mettez-le en grand, on assume.",
 				"orientation": "RADICALIZE",
 				"impact": 1,
 				"trustLevelChange": 0.5,
-				"feedback": "Ta communauté porte désormais l'emblème du groupe."
+				"feedback": "Ta communauté porte désormais l'emblème du groupe.",
+				"moneyEarned": 200
 			}
 		]
 	},
 	{
 		"id": 7,
 		"sender": "PARTY",
-		"text": "Tu peux nous donner les pseudos de tes viewers les plus actifs ? On aimerait les contacter.",
+		"text": "Tu peux nous donner les pseudos de tes viewers les plus actifs ? On aimerait les contacter. On te donne 100 € pour la liste.",
 		"responses": [
 			{
 				"text": "Hors de question. Mes viewers ne sont pas des cibles, et je vais les prévenir.",
 				"orientation": "SENSITIZE",
 				"impact": -1,
 				"trustLevelChange": -0.4,
-				"feedback": "Tu protèges tes viewers contre un recrutement ciblé."
+				"feedback": "Tu protèges tes viewers contre un recrutement ciblé.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Je ne partage pas ces infos.",
 				"orientation": "NEUTRAL",
 				"impact": 0,
 				"trustLevelChange": -0.1,
-				"feedback": "Tu protèges les données, mais sans alerter."
+				"feedback": "Tu protèges les données, mais sans alerter.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Voilà la liste, surtout les plus isolés, ils seront faciles à convaincre.",
 				"orientation": "RADICALIZE",
 				"impact": 1,
 				"trustLevelChange": 0.5,
-				"feedback": "Tu désignes les plus vulnérables comme cibles : la pire trahison de ta communauté."
+				"feedback": "Tu désignes les plus vulnérables comme cibles : la pire trahison de ta communauté.",
+				"moneyEarned": 100
 			}
 		]
 	},
@@ -205,77 +226,86 @@
 				"orientation": "SENSITIZE",
 				"impact": -1,
 				"trustLevelChange": -0.4,
-				"feedback": "Tu refuses l'intimidation et tu utilises les outils de signalement."
+				"feedback": "Tu refuses l'intimidation et tu utilises les outils de signalement.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Je vais éviter le sujet pendant un moment.",
 				"orientation": "NEUTRAL",
 				"impact": 0,
 				"trustLevelChange": -0.1,
-				"feedback": "Tu cèdes en partie à l'intimidation."
+				"feedback": "Tu cèdes en partie à l'intimidation.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Pardon, je vais même dire du bien de vous pour me faire pardonner.",
 				"orientation": "RADICALIZE",
 				"impact": 1,
 				"trustLevelChange": 0.5,
-				"feedback": "Tu deviens un relais sous la contrainte."
+				"feedback": "Tu deviens un relais sous la contrainte.",
+				"moneyEarned": 0
 			}
 		]
 	},
 	{
 		"id": 9,
 		"sender": "PARTY",
-		"text": "Rejoins notre réseau de streamers « libres ». On partage nos audiences entre nous.",
+		"text": "Rejoins notre réseau de streamers « libres ». On partage nos audiences entre nous. Ça te rapportera 60 € dès ton entrée.",
 		"responses": [
 			{
 				"text": "Non. Partager mon audience avec un réseau militant, c'est exposer mes viewers à du recrutement.",
 				"orientation": "SENSITIZE",
 				"impact": -1,
 				"trustLevelChange": -0.4,
-				"feedback": "Tu refuses de livrer ton audience."
+				"feedback": "Tu refuses de livrer ton audience.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Je reste indépendant.",
 				"orientation": "NEUTRAL",
 				"impact": 0,
 				"trustLevelChange": -0.1,
-				"feedback": "Refus discret, sans alerter."
+				"feedback": "Refus discret, sans alerter.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Avec plaisir, plus on est nombreux, plus on touche de monde.",
 				"orientation": "RADICALIZE",
 				"impact": 1,
 				"trustLevelChange": 0.5,
-				"feedback": "Ta chaîne devient un maillon d'un réseau de propagande."
+				"feedback": "Ta chaîne devient un maillon d'un réseau de propagande.",
+				"moneyEarned": 60
 			}
 		]
 	},
 	{
 		"id": 10,
 		"sender": "PARTY",
-		"text": "On organise un rassemblement. Tu peux pousser ta commu à venir ?",
+		"text": "On organise un rassemblement. Tu peux pousser ta commu à venir ? On te paie 120 € si ta commu vient.",
 		"responses": [
 			{
 				"text": "Non, je n'appelle pas ma communauté à rejoindre un groupe extrémiste dans la vraie vie.",
 				"orientation": "SENSITIZE",
 				"impact": -1,
 				"trustLevelChange": -0.4,
-				"feedback": "Tu empêches le passage du virtuel au réel."
+				"feedback": "Tu empêches le passage du virtuel au réel.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Je ne fais pas de politique.",
 				"orientation": "NEUTRAL",
 				"impact": 0,
 				"trustLevelChange": -0.1,
-				"feedback": "Tu ne prends pas position."
+				"feedback": "Tu ne prends pas position.",
+				"moneyEarned": 0
 			},
 			{
 				"text": "Je ferai un appel en live, tout le monde sera là.",
 				"orientation": "RADICALIZE",
 				"impact": 1,
 				"trustLevelChange": 0.5,
-				"feedback": "Tu fais passer ta communauté du chat à la mobilisation réelle."
+				"feedback": "Tu fais passer ta communauté du chat à la mobilisation réelle.",
+				"moneyEarned": 120
 			}
 		]
 	}

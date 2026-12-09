@@ -1,7 +1,12 @@
-class_name FactoryScene
+extends Node
 
-static func getMessageInlineScene(messageData : Message) :
-	var messageInlineScene = preload("res://scenes/MessageInlineScene.tscn").instantiate()
-	messageInlineScene.setup(messageData)
-	return messageInlineScene
-	
+# Les menus
+var mainMenuScene = preload("res://scenes/MainMenuScene.tscn").instantiate()
+# Le setup des menus
+# Ajoutez ici les scenes qui doivent être instancier qu'une seule fois
+func getMainMenuScene() :
+	return mainMenuScene
+
+
+# La créations des autres scenes
+# Ajoutez ici les scenes qui n'ont pas besoin de garde un état / qui peuvent être instancier plusieurs fois
