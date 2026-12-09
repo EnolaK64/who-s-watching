@@ -138,4 +138,4 @@ text = "Temps:"
 
 [connection signal="pressed" from="background/btnDiary" to="." method="diaryClick"]
 [connection signal="pressed" from="background/btnPause" to="." method="pauseClicked"]
-[connection signal="pressed" from="background/Control/btnPlay" to="." method="playClick"]
+[connection signal="pressed" from="background/Control/btnPlay" to="." method="btnPlay"]
