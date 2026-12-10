@@ -7,6 +7,7 @@ extends Control
 @onready var gaugeClip : Panel = $Gauge/GaugeClip
 @onready var gaugeCursor : Panel = $Gauge/GaugeClip/Cursor
 @onready var appArea : Control = $Screen/AppArea
+@onready var wallpaper : TextureRect = $Screen/Wallpaper
 @onready var home : Control = $Screen/AppArea/Home
 @onready var taskbarApps : HBoxContainer = $Screen/Taskbar/Apps
 @onready var btnPause : TextureButton = $btnPause
@@ -80,6 +81,17 @@ func openApp(view : Control) -> void:
 	home.visible = false
 	view.tree_exited.connect(_onAppClosed.bind(view))
 	appArea.add_child(view)
+
+
+func closeApp() -> void:
+	if m_openedApp != null:
+		m_openedApp.queue_free()
+
+
+# null = fond violet par défaut
+func setWallpaper(texture : Texture2D) -> void:
+	wallpaper.texture = texture
+	wallpaper.visible = texture != null
 
 
 func hasOpenedApp() -> bool:

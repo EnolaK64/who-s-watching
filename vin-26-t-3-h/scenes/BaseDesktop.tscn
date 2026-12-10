@@ -317,6 +317,22 @@ anchor_right = 0.989
 anchor_bottom = 0.978
 theme_override_styles/panel = SubResource("StyleBox_screen")
 
+[node name="Wallpaper" type="TextureRect" parent="Screen"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
 [node name="AppArea" type="Control" parent="Screen" unique_id=993491471]
 clip_contents = true
 layout_mode = 1

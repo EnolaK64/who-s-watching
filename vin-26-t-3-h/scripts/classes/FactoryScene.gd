@@ -20,3 +20,7 @@ static func getBaseDesktop(player : Player, community : Community, day : int, ma
 	var baseDesktop = preload("res://scenes/BaseDesktop.tscn").instantiate()
 	baseDesktop.setup(player, community, day, maxDays)
 	return baseDesktop
+
+
+static func getAppearanceView() :
+	return preload("res://scenes/AppearanceView.tscn").instantiate()

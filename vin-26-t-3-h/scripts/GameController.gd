@@ -35,7 +35,7 @@ func _ready() -> void:
 	m_desktop.powerClicked.connect(_onPowerClicked)
 	m_desktop.messageClicked.connect(func() -> void: print("TODO : ouvrir les messages"))
 	m_desktop.trainingClicked.connect(func() -> void: print("TODO : ouvrir les formations"))
-	m_desktop.appearanceClicked.connect(func() -> void: print("TODO : ouvrir l'apparence"))
+	m_desktop.appearanceClicked.connect(openAppearance)
 	m_desktop.mailClicked.connect(func() -> void: print("TODO : ouvrir les mails"))
 	add_child(m_desktop)
 	startDay()
@@ -126,6 +126,22 @@ func _onStreamFinished() -> void:
 func _onHomeClicked() -> void:
 	if m_streamView != null:
 		_onStreamFinished()
+	else:
+		m_desktop.closeApp()
+
+
+# Appli Apparence : choix du fond d'écran du bureau
+func openAppearance() -> void:
+	if m_desktop.hasOpenedApp():
+		return
+	var appearanceView = SceneLoader.getAppearanceView()
+	appearanceView.wallpaperChosen.connect(_onWallpaperChosen)
+	m_desktop.openApp(appearanceView)
+
+
+func _onWallpaperChosen(texture : Texture2D) -> void:
+	m_desktop.setWallpaper(texture)
+	m_desktop.closeApp()
 
 
 # Bouton power : on "éteint" l'ordi, la partie est mise en pause et on revient au menu principal
