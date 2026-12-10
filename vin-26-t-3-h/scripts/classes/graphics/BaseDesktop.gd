@@ -1,0 +1,134 @@
+extends Control
+
+@onready var dayLabel : Label = $TopBar/DayBox/DayLabel
+@onready var timeLabel : Label = $TopBar/TimeBox/TimeLabel
+@onready var moneyLabel : Label = $TopBar/MoneyBox/MoneyLabel
+@onready var followersLabel : Label = $TopBar/FollowersBox/FollowersLabel
+@onready var gaugeClip : Panel = $Gauge/GaugeClip
+@onready var gaugeCursor : Panel = $Gauge/GaugeClip/Cursor
+@onready var appArea : Control = $Screen/AppArea
+@onready var home : Control = $Screen/AppArea/Home
+@onready var taskbarApps : HBoxContainer = $Screen/Taskbar/Apps
+@onready var btnPause : TextureButton = $btnPause
+@onready var btnPower : TextureButton = $Screen/Taskbar/btnPower
+
+signal pauseClicked
+signal powerClicked
+signal messageClicked
+signal streamClicked
+signal trainingClicked
+signal appearanceClicked
+signal mailClicked
+
+# Position du curseur : 0.5 = milieu, on garde une marge pour qu'il reste visible
+const CURSOR_MIN : float = 0.03
+const CURSOR_MAX : float = 0.97
+const CURSOR_HALF_HEIGHT : float = 5.0
+const CURSOR_ANIM_TIME : float = 0.4
+
+var m_player : Player = null
+var m_community : Community = null
+var m_day : int = 1
+var m_maxDays : int = 1
+var m_cursorTween : Tween = null
+var m_cursorRatio : float = 0.5
+var m_openedApp : Control = null
+
+
+func setup(player : Player, community : Community, day : int, maxDays : int) -> void:
+	m_player = player
+	m_community = community
+	m_day = day
+	m_maxDays = maxDays
+	m_player.statsChanged.connect(refresh)
+	m_community.statsChanged.connect(refresh)
+
+
+func _ready() -> void:
+	btnPause.pressed.connect(func() -> void: pauseClicked.emit())
+	btnPower.pressed.connect(func() -> void: powerClicked.emit())
+	# Les icônes du bureau et celles de la barre des tâches font la même chose
+	var appSignals : Dictionary = {
+		"Message": messageClicked,
+		"Stream": streamClicked,
+		"Training": trainingClicked,
+		"Appearance": appearanceClicked,
+		"Mail": mailClicked,
+	}
+	for appName : String in appSignals:
+		var appSignal : Signal = appSignals[appName]
+		var onClick : Callable = func() -> void: appSignal.emit()
+		home.get_node("%sApp/btn%s" % [appName, appName]).pressed.connect(onClick)
+		taskbarApps.get_node("btn%s" % appName).pressed.connect(onClick)
+	gaugeClip.resized.connect(_placeCursor)
+	_placeCursor()
+	refresh()
+
+
+func setDay(day : int) -> void:
+	m_day = day
+	refresh()
+
+
+# Ouvre une "appli" (stream, messages...) dans la zone violette du bureau
+# Les icônes du bureau sont cachées tant que l'appli est ouverte
+func openApp(view : Control) -> void:
+	m_openedApp = view
+	home.visible = false
+	view.tree_exited.connect(_onAppClosed.bind(view))
+	appArea.add_child(view)
+
+
+func hasOpenedApp() -> bool:
+	return m_openedApp != null
+
+
+func _onAppClosed(view : Control) -> void:
+	if view != m_openedApp:
+		return
+	m_openedApp = null
+	home.visible = true
+
+
+func refresh() -> void:
+	if not is_node_ready() or m_player == null or m_community == null:
+		return
+	dayLabel.text = "Jours : %d / %d" % [m_day, m_maxDays]
+	timeLabel.text = "Temps : %s h" % _formatNumber(m_player.getTime())
+	moneyLabel.text = "Argent : %.2f €" % m_player.getMoney()
+	followersLabel.text = "Abonnés : %d" % m_community.getFollowers()
+	_updateGauge()
+
+
+# -1 = tout le monde sensibilisé, 0 = équilibre, 1 = tout le monde radicalisé
+func getBalance() -> float:
+	var followers : int = m_community.getFollowers()
+	if followers <= 0:
+		return 0.0
+	var diff : int = m_community.getRadicalizedCount() - m_community.getSensitizedCount()
+	return clampf(float(diff) / float(followers), -1.0, 1.0)
+
+
+func _updateGauge() -> void:
+	# radicalisé -> le curseur monte, sensibilisé -> il descend
+	m_cursorRatio = clampf(0.5 - getBalance() * 0.5, CURSOR_MIN, CURSOR_MAX)
+	if m_cursorTween != null:
+		m_cursorTween.kill()
+	m_cursorTween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	m_cursorTween.tween_property(gaugeCursor, "position:y", _cursorY(), CURSOR_ANIM_TIME)
+
+
+func _placeCursor() -> void:
+	if m_cursorTween != null:
+		m_cursorTween.kill()
+	gaugeCursor.position.y = _cursorY()
+
+
+func _cursorY() -> float:
+	return gaugeClip.size.y * m_cursorRatio - CURSOR_HALF_HEIGHT
+
+
+func _formatNumber(value : float) -> String:
+	if is_equal_approx(value, roundf(value)):
+		return str(int(roundf(value)))
+	return "%.1f" % value

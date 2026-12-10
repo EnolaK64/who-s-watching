@@ -4,6 +4,8 @@ var m_sensitizedCount: int
 var m_radicalizedCount: int
 var m_viewerCount: int
 
+signal statsChanged()
+
 
 func _init(viewerCount: int = 0, sensitizedCount: int = 0, radicalizedCount: int = 0) -> void:
 	m_viewerCount = viewerCount
@@ -14,6 +16,7 @@ func _init(viewerCount: int = 0, sensitizedCount: int = 0, radicalizedCount: int
 func gainedFollowers(followersCount: int) -> void:
 	if followersCount >= 0:
 		m_viewerCount += followersCount
+		statsChanged.emit()
 		return
 
 	var toRemove: int = min(-followersCount, m_viewerCount)
@@ -31,6 +34,7 @@ func gainedFollowers(followersCount: int) -> void:
 		toRemove = _removeNeutral(toRemove)
 		toRemove = _removeRadicalized(toRemove)
 		toRemove = _removeSensitized(toRemove)
+	statsChanged.emit()
 
 
 func moveViewers(amount: int) -> void:
@@ -46,6 +50,7 @@ func moveViewers(amount: int) -> void:
 		var fromRadicalized: int = min(absAmount - fromNeutral, m_radicalizedCount)
 		m_sensitizedCount += fromNeutral + fromRadicalized
 		m_radicalizedCount -= fromRadicalized
+	statsChanged.emit()
 
 
 func getDirection() -> Enums.Orientation:

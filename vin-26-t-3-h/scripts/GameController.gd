@@ -21,26 +21,33 @@ var m_dayStartRadicalized : int = 0
 var m_loader : FileLoader
 var m_streamNumber : int = 0
 var m_streamView = null  
+var m_desktop = null
 
 func _ready() -> void:
 	m_player = Player.new(HOURS_PER_DAY, START_MONEY)
 	m_community = Community.new(START_VIEWERS)
 	m_log = FullLog.new()
 	m_loader = FileLoader.new()
+	m_desktop = SceneLoader.getBaseDesktop(m_player, m_community, m_day, MAX_DAYS)
+	m_desktop.streamClicked.connect(openStream)
+	m_desktop.messageClicked.connect(func() -> void: print("TODO : ouvrir les messages"))
+	m_desktop.trainingClicked.connect(func() -> void: print("TODO : ouvrir les formations"))
+	m_desktop.appearanceClicked.connect(func() -> void: print("TODO : ouvrir l'apparence"))
+	m_desktop.mailClicked.connect(func() -> void: print("TODO : ouvrir les mails"))
+	add_child(m_desktop)
 	startDay()
 
 
 
 func startDay() -> void:
 	m_player.setTime(HOURS_PER_DAY)
+	m_desktop.setDay(m_day)
 	m_dayStartMoney = m_player.getMoney()
 	m_dayStartFollowers = m_community.getFollowers()
 	m_dayStartSensitized = m_community.getSensitizedCount()
 	m_dayStartRadicalized = m_community.getRadicalizedCount()
 	print("Jour ", m_day, " : ", HOURS_PER_DAY, " h disponibles")
-	# TODO : afficher le menu du jour (écran de Kevin)
-	# en attendant, pour tester, on ouvre directement le stream :
-	openStream()
+	# Le joueur choisit son action en cliquant sur une icône du bureau
 
 
 func endDay() -> void:
@@ -86,6 +93,8 @@ func _onActionChosen(action) -> void:
 
 
 func openStream() -> void:
+	if m_desktop.hasOpenedApp():
+		return
 	var roundCount : int = m_loader.getStreamRoundCount()
 	if roundCount == 0:
 		printerr("Aucun sujet de stream")
@@ -99,14 +108,12 @@ func openStream() -> void:
 	m_streamView = SceneLoader.getStreamView(subjects, m_loader)
 	m_streamView.subjectChosen.connect(_onActionChosen)
 	m_streamView.streamFinished.connect(_onStreamFinished)
-	add_child(m_streamView)  
+	m_desktop.openApp(m_streamView)  
 
 
 func _onStreamFinished() -> void:
 	m_streamView.queue_free()
 	m_streamView = null
-	# TODO : mettre à jour l'affichage des stats
+	# on revient sur le bureau, le joueur choisit sa prochaine action
 	if m_player.getTime() <= 0:
 		endDay()
-	else:
-		openStream()

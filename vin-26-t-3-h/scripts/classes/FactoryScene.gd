@@ -14,3 +14,9 @@ static func getStreamView(subjects : Array, loader : FileLoader) :
 	var streamView = preload("res://scenes/StreamView.tscn").instantiate()
 	streamView.setup(subjects, loader)
 	return streamView
+
+
+static func getBaseDesktop(player : Player, community : Community, day : int, maxDays : int) :
+	var baseDesktop = preload("res://scenes/BaseDesktop.tscn").instantiate()
+	baseDesktop.setup(player, community, day, maxDays)
+	return baseDesktop
