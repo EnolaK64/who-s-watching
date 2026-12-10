@@ -24,12 +24,15 @@ var m_streamView = null
 var m_desktop = null
 
 func _ready() -> void:
+	add_to_group("game")
 	m_player = Player.new(HOURS_PER_DAY, START_MONEY)
 	m_community = Community.new(START_VIEWERS)
 	m_log = FullLog.new()
 	m_loader = FileLoader.new()
 	m_desktop = SceneLoader.getBaseDesktop(m_player, m_community, m_day, MAX_DAYS)
 	m_desktop.streamClicked.connect(openStream)
+	m_desktop.homeClicked.connect(_onHomeClicked)
+	m_desktop.powerClicked.connect(_onPowerClicked)
 	m_desktop.messageClicked.connect(func() -> void: print("TODO : ouvrir les messages"))
 	m_desktop.trainingClicked.connect(func() -> void: print("TODO : ouvrir les formations"))
 	m_desktop.appearanceClicked.connect(func() -> void: print("TODO : ouvrir l'apparence"))
@@ -117,3 +120,22 @@ func _onStreamFinished() -> void:
 	# on revient sur le bureau, le joueur choisit sa prochaine action
 	if m_player.getTime() <= 0:
 		endDay()
+
+
+# Icône ordi de la barre des tâches : on ferme l'appli ouverte et on revient au bureau
+func _onHomeClicked() -> void:
+	if m_streamView != null:
+		_onStreamFinished()
+
+
+# Bouton power : on "éteint" l'ordi, la partie est mise en pause et on revient au menu principal
+func _onPowerClicked() -> void:
+	m_desktop.visible = false
+	process_mode = Node.PROCESS_MODE_DISABLED
+	get_tree().root.add_child(SceneLoader.getMainMenuScene())
+
+
+# Appelée par le menu principal quand on reclique sur Jouer
+func resume() -> void:
+	process_mode = Node.PROCESS_MODE_INHERIT
+	m_desktop.visible = true

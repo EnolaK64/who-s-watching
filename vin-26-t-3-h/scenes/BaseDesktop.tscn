@@ -463,7 +463,7 @@ offset_bottom = -5.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBox_taskbar")
 
-[node name="ComputerIcon" type="TextureRect" parent="Screen/Taskbar" unique_id=1365783928]
+[node name="btnHome" type="TextureButton" parent="Screen/Taskbar" unique_id=1365783928]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -471,9 +471,10 @@ offset_left = 14.0
 offset_top = 8.0
 offset_right = 60.0
 offset_bottom = -8.0
-mouse_filter = 2
-texture = ExtResource("3_computer")
-expand_mode = 1
+tooltip_text = "Bureau"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_computer")
+ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Apps" type="HBoxContainer" parent="Screen/Taskbar" unique_id=182526575]

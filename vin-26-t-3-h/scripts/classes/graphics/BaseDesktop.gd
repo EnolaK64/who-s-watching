@@ -11,9 +11,11 @@ extends Control
 @onready var taskbarApps : HBoxContainer = $Screen/Taskbar/Apps
 @onready var btnPause : TextureButton = $btnPause
 @onready var btnPower : TextureButton = $Screen/Taskbar/btnPower
+@onready var btnHome : TextureButton = $Screen/Taskbar/btnHome
 
 signal pauseClicked
 signal powerClicked
+signal homeClicked
 signal messageClicked
 signal streamClicked
 signal trainingClicked
@@ -47,6 +49,7 @@ func setup(player : Player, community : Community, day : int, maxDays : int) -> 
 func _ready() -> void:
 	btnPause.pressed.connect(func() -> void: pauseClicked.emit())
 	btnPower.pressed.connect(func() -> void: powerClicked.emit())
+	btnHome.pressed.connect(func() -> void: homeClicked.emit())
 	# Les icônes du bureau et celles de la barre des tâches font la même chose
 	var appSignals : Dictionary = {
 		"Message": messageClicked,
