@@ -96,7 +96,7 @@ func openStream() -> void:
 		return
 	m_streamNumber += 1
 
-	m_streamView = FactoryScene.getStreamView(subjects, m_loader)
+	m_streamView = SceneLoader.getStreamView(subjects, m_loader)
 	m_streamView.subjectChosen.connect(_onActionChosen)
 	m_streamView.streamFinished.connect(_onStreamFinished)
 	add_child(m_streamView)  
