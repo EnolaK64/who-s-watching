@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3 uid="uid://iqy1ju4orpjm"]
 
 [ext_resource type="Script" uid="uid://dkrtbdfv0mhr7" path="res://scripts/classes/graphics/StreamView.gd" id="1_stream"]
 
@@ -13,42 +13,42 @@ corner_radius_bottom_left = 6
 bg_color = Color(0.11, 0.11, 0.11, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_chat"]
-bg_color = Color(0.11, 0.11, 0.11, 1)
 content_margin_left = 14.0
 content_margin_top = 10.0
 content_margin_right = 14.0
 content_margin_bottom = 10.0
+bg_color = Color(0.11, 0.11, 0.11, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_dim"]
+bg_color = Color(0.12, 0.08, 0.25, 0.55)
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_recap"]
+content_margin_left = 40.0
+content_margin_top = 24.0
+content_margin_right = 40.0
+content_margin_bottom = 24.0
 bg_color = Color(0.3, 0.22, 0.55, 0.97)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
-content_margin_left = 40.0
-content_margin_top = 24.0
-content_margin_right = 40.0
-content_margin_bottom = 24.0
 shadow_color = Color(0, 0, 0, 0.45)
 shadow_size = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_button"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
 bg_color = Color(0.23, 0.77, 0.78, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
-content_margin_left = 16.0
-content_margin_top = 8.0
-content_margin_right = 16.0
-content_margin_bottom = 8.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_dim"]
-bg_color = Color(0.12, 0.08, 0.25, 0.55)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBox_empty"]
 
-[node name="StreamView" type="Control"]
+[node name="StreamView" type="Control" unique_id=895322856]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -57,7 +57,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_stream")
 
-[node name="Background" type="Panel" parent="."]
+[node name="Background" type="Panel" parent="." unique_id=995432133]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -66,7 +66,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBox_bg")
 
-[node name="SubjectPanel" type="VBoxContainer" parent="."]
+[node name="SubjectPanel" type="VBoxContainer" parent="." unique_id=1171044639]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -79,19 +79,19 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 20
 
-[node name="Title" type="Label" parent="SubjectPanel"]
+[node name="Title" type="Label" parent="SubjectPanel" unique_id=1083919594]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 36
 text = "Choisis un sujet"
 
-[node name="SubjectList" type="HBoxContainer" parent="SubjectPanel"]
+[node name="SubjectList" type="HBoxContainer" parent="SubjectPanel" unique_id=2087375936]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 40
 alignment = 1
 
-[node name="LivePanel" type="VBoxContainer" parent="."]
+[node name="LivePanel" type="VBoxContainer" parent="." unique_id=1707257674]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -105,10 +105,10 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 12
 
-[node name="Header" type="HBoxContainer" parent="LivePanel"]
+[node name="Header" type="HBoxContainer" parent="LivePanel" unique_id=231697304]
 layout_mode = 2
 
-[node name="SubjectLabel" type="Label" parent="LivePanel/Header"]
+[node name="SubjectLabel" type="Label" parent="LivePanel/Header" unique_id=1365554818]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -116,31 +116,31 @@ theme_override_font_sizes/font_size = 32
 text = "sujet"
 text_overrun_behavior = 3
 
-[node name="ViewersLabel" type="Label" parent="LivePanel/Header"]
+[node name="ViewersLabel" type="Label" parent="LivePanel/Header" unique_id=719404230]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 32
 text = "spectateurs : 0"
 
-[node name="Screens" type="HBoxContainer" parent="LivePanel"]
+[node name="Screens" type="HBoxContainer" parent="LivePanel" unique_id=531030245]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 10
 
-[node name="Camera" type="PanelContainer" parent="LivePanel/Screens"]
+[node name="Camera" type="PanelContainer" parent="LivePanel/Screens" unique_id=1997729475]
 clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 1.8
 theme_override_styles/panel = SubResource("StyleBox_screen")
 
-[node name="CameraRect" type="TextureRect" parent="LivePanel/Screens/Camera"]
+[node name="CameraRect" type="TextureRect" parent="LivePanel/Screens/Camera" unique_id=1783975560]
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 6
 flip_h = true
 
-[node name="CameraLabel" type="Label" parent="LivePanel/Screens/Camera"]
+[node name="CameraLabel" type="Label" parent="LivePanel/Screens/Camera" unique_id=1932227289]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 28
@@ -148,22 +148,22 @@ text = "Caméra non disponible"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ChatPanel" type="PanelContainer" parent="LivePanel/Screens"]
+[node name="ChatPanel" type="PanelContainer" parent="LivePanel/Screens" unique_id=684047797]
 clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBox_chat")
 
-[node name="ChatScroll" type="ScrollContainer" parent="LivePanel/Screens/ChatPanel"]
+[node name="ChatScroll" type="ScrollContainer" parent="LivePanel/Screens/ChatPanel" unique_id=1562588660]
 layout_mode = 2
 horizontal_scroll_mode = 0
 
-[node name="ChatList" type="VBoxContainer" parent="LivePanel/Screens/ChatPanel/ChatScroll"]
+[node name="ChatList" type="VBoxContainer" parent="LivePanel/Screens/ChatPanel/ChatScroll" unique_id=1105569528]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6
 
-[node name="ResultOverlay" type="Panel" parent="."]
+[node name="ResultOverlay" type="Panel" parent="." unique_id=272495901]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -173,7 +173,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBox_dim")
 
-[node name="ResultPanel" type="PanelContainer" parent="ResultOverlay"]
+[node name="ResultPanel" type="PanelContainer" parent="ResultOverlay" unique_id=843246531]
 custom_minimum_size = Vector2(520, 0)
 layout_mode = 1
 anchors_preset = 8
@@ -189,57 +189,57 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBox_recap")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ResultOverlay/ResultPanel"]
+[node name="VBoxContainer" type="VBoxContainer" parent="ResultOverlay/ResultPanel" unique_id=89481622]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="RecapTitle" type="Label" parent="ResultOverlay/ResultPanel/VBoxContainer"]
+[node name="RecapTitle" type="Label" parent="ResultOverlay/ResultPanel/VBoxContainer" unique_id=1801908802]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.23, 0.77, 0.78, 1)
 theme_override_font_sizes/font_size = 56
 text = "RECAP"
 horizontal_alignment = 1
 
-[node name="GainedLabel" type="Label" parent="ResultOverlay/ResultPanel/VBoxContainer"]
+[node name="GainedLabel" type="Label" parent="ResultOverlay/ResultPanel/VBoxContainer" unique_id=1663394856]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.23, 0.77, 0.78, 1)
 theme_override_font_sizes/font_size = 28
 text = "Abonnés gagnés : 0"
 
-[node name="LostLabel" type="Label" parent="ResultOverlay/ResultPanel/VBoxContainer"]
+[node name="LostLabel" type="Label" parent="ResultOverlay/ResultPanel/VBoxContainer" unique_id=1795713493]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.23, 0.77, 0.78, 1)
 theme_override_font_sizes/font_size = 28
 text = "Abonnés perdus : 0"
 
-[node name="RadicalizedLabel" type="Label" parent="ResultOverlay/ResultPanel/VBoxContainer"]
+[node name="RadicalizedLabel" type="Label" parent="ResultOverlay/ResultPanel/VBoxContainer" unique_id=1024851678]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.23, 0.77, 0.78, 1)
 theme_override_font_sizes/font_size = 28
 text = "Abonnés radicalisés : 0"
 
-[node name="SensitizedLabel" type="Label" parent="ResultOverlay/ResultPanel/VBoxContainer"]
+[node name="SensitizedLabel" type="Label" parent="ResultOverlay/ResultPanel/VBoxContainer" unique_id=501637463]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.23, 0.77, 0.78, 1)
 theme_override_font_sizes/font_size = 28
 text = "Abonnés sensibilisés : 0"
 
-[node name="DonationsLabel" type="Label" parent="ResultOverlay/ResultPanel/VBoxContainer"]
+[node name="DonationsLabel" type="Label" parent="ResultOverlay/ResultPanel/VBoxContainer" unique_id=512693120]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.23, 0.77, 0.78, 1)
 theme_override_font_sizes/font_size = 28
 text = "Dons reçus : 0.00 €"
 
-[node name="EndButton" type="Button" parent="ResultOverlay/ResultPanel/VBoxContainer"]
+[node name="EndButton" type="Button" parent="ResultOverlay/ResultPanel/VBoxContainer" unique_id=1686767154]
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_colors/font_color = Color(0.11, 0.11, 0.11, 1)
 theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("StyleBox_button")
-theme_override_styles/hover = SubResource("StyleBox_button")
 theme_override_styles/pressed = SubResource("StyleBox_button")
+theme_override_styles/hover = SubResource("StyleBox_button")
 theme_override_styles/focus = SubResource("StyleBox_empty")
 text = "Continuer  →"
 
-[node name="ChatTimer" type="Timer" parent="."]
+[node name="ChatTimer" type="Timer" parent="." unique_id=1384264946]
 wait_time = 0.25
