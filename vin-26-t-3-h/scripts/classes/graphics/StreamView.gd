@@ -18,6 +18,7 @@ extends Control
 @onready var chatTimer : Timer = $ChatTimer
 @onready var cameraRect : TextureRect = $LivePanel/Screens/Camera/CameraRect
 @onready var cameraLabel : Label = $LivePanel/Screens/Camera/CameraLabel
+@onready var fakeStreamer : Control = $LivePanel/Screens/Camera/FakeStreamer
 
 signal subjectChosen(stream)
 signal streamFinished
@@ -212,6 +213,8 @@ func startLive(stream, result, viewers : int = 0) -> void:
 	livePanel.visible = true
 	subjectLabel.text = "EN DIRECT : %s (%s)" % [stream.getSubject(), ORIENTATION_NAMES[stream.getOrientation()]]
 	viewersLabel.text = "spectateurs : %d" % viewers
+	# Le faux streamer est affiché tant que la vraie caméra n'envoie pas d'image
+	_showFakeStreamer()
 	_startCamera()
 	chatTimer.start()
 
@@ -265,9 +268,6 @@ func _startCamera(retriesLeft : int = CAMERA_RETRIES) -> void:
 	mainTexture.which_feed = CameraServer.FEED_RGBA_IMAGE
 	cameraRect.texture = mainTexture
 	cameraRect.material = null
-	cameraRect.visible = false
-	cameraLabel.text = "Connexion à la caméra..."
-	cameraLabel.visible = true
 	m_cameraDatatype = -1
 
 
@@ -283,11 +283,17 @@ func _process(_delta : float) -> void:
 	elif datatype == CameraFeed.FEED_RGB:
 		cameraRect.material = null
 	else:
-		cameraRect.visible = false
-		cameraLabel.visible = true
+		_showFakeStreamer()
 		return
 	cameraRect.visible = true
 	cameraLabel.visible = false
+	fakeStreamer.visible = false
+
+
+func _showFakeStreamer() -> void:
+	cameraRect.visible = false
+	cameraLabel.visible = false
+	fakeStreamer.visible = true
 
 
 func _makeYCbCrMaterial() -> ShaderMaterial:
