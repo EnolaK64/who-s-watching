@@ -133,7 +133,7 @@ func getStreamRound(id : int) -> Array[Stream]:
 	for streamRound : Dictionary in m_streamSubjects:
 		if int(streamRound.id) == id:
 			for s in streamRound.subjects:
-				streams.append(Stream.new(s.subject, s.description, s.orientation, int(s.baseImpact), int(s.duration), float(s.donationRate)))
+				streams.append(Stream.new(s.subject, s.description, s.orientation, int(s.baseImpact), int(s.duration), float(s.donationRate), float(s.get("followersGain", 0.0)), str(s.get("type", ""))))
 	return streams
 	
 func getRandomGeneralChat() -> ChatMessage:
