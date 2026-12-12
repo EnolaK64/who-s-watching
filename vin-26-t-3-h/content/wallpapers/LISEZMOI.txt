@@ -1,0 +1,4 @@
+Mets ici tes fonds d'écran (.png, .jpg, .jpeg, .webp ou .svg).
+Ils apparaissent automatiquement dans l'appli "Apparence" du bureau.
+Le nom affiché sous l'aperçu est le nom du fichier (sans l'extension).
+Format conseillé : 16/9, par exemple 1920x1080.

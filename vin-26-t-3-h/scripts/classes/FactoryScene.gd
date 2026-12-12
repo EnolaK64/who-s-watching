@@ -1,7 +1,26 @@
-class_name FactoryScene
+extends Node
 
-static func getMessageInlineScene(messageData : Message) :
-	var messageInlineScene = preload("res://scenes/MessageInlineScene.tscn").instantiate()
-	messageInlineScene.setup(messageData)
-	return messageInlineScene
-	
+# Les menus
+var mainMenuScene = preload("res://scenes/MainMenuScene.tscn").instantiate()
+# Le setup des menus
+# Ajoutez ici les scenes qui doivent être instancier qu'une seule fois
+func getMainMenuScene() :
+	return mainMenuScene
+
+
+# La créations des autres scenes
+# Ajoutez ici les scenes qui n'ont pas besoin de garde un état / qui peuvent être instancier plusieurs fois
+static func getStreamView(subjects : Array, loader : FileLoader) :
+	var streamView = preload("res://scenes/StreamView.tscn").instantiate()
+	streamView.setup(subjects, loader)
+	return streamView
+
+
+static func getBaseDesktop(player : Player, community : Community, day : int, maxDays : int) :
+	var baseDesktop = preload("res://scenes/BaseDesktop.tscn").instantiate()
+	baseDesktop.setup(player, community, day, maxDays)
+	return baseDesktop
+
+
+static func getAppearanceView() :
+	return preload("res://scenes/AppearanceView.tscn").instantiate()

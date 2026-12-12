@@ -1,4 +1,5 @@
 class_name Stream
+extends Action
 
 const DONATION_FACTOR : float = 0.1
 
@@ -17,25 +18,15 @@ func _init(subject : String, description : String, orientation : String, baseImp
 	m_baseImpact = baseImpact
 	m_duration = duration
 	m_donationRate = donationRate
+	m_orientation = Enums.Orientation.get(orientation, Enums.Orientation.NEUTRAL)
 
 
-	match orientation:
-		"RADICALIZE":
-			m_orientation = Enums.Orientation.RADICALIZE
-		"SENSITIZE":
-			m_orientation = Enums.Orientation.SENSITIZE
-		_:
-			m_orientation = Enums.Orientation.NEUTRAL
-
-
-
-
-func getTimeUsed() -> int:
-	return m_duration
+func getTimeUsed() -> float:
+	return float(m_duration)
 
 
 func getMoneyUsed() -> float:
-	return 0.0  
+	return 0.0
 
 
 func getMoneyEarned() -> float:
@@ -44,16 +35,31 @@ func getMoneyEarned() -> float:
 	return m_result.getDonations()
 
 
-func execute(player, community) -> void:
-	var multiplier : float = player.getMultiplier(Enums.SkillEffect.STREAM_IMPACT)
+func execute(player : Player, community : Community) -> void:
+	var direction : Enums.Orientation = community.getDirection()
+
+	var multiplier : float = player.getImpactMultiplier(m_orientation)
 	var movedViewers : int = roundi(m_baseImpact * multiplier)
 	community.moveViewers(movedViewers)
-	var donationMultiplier : float = player.getMultiplier(Enums.SkillEffect.DONATIONS)
+
+	var followersChange : int = _computeFollowersChange(direction, community.getFollowers())
+	community.gainedFollowers(followersChange)
+
+	var donationMultiplier : float = player.getEffectMultiplier(Enums.SkillEffect.DONATIONS)
 	var donations : float = community.getFollowers() * m_donationRate * DONATION_FACTOR * donationMultiplier
-	donations = snappedf(donations, 0.01) 
+	donations = snappedf(donations, 0.01)
 	player.earnMoney(donations)
 
-	m_result = StreamResult.new(donations, movedViewers)
+	m_result = StreamResult.new(donations, movedViewers, followersChange)
+
+
+func _computeFollowersChange(direction : Enums.Orientation, followers : int) -> int:
+	if m_orientation == Enums.Orientation.NEUTRAL:
+		return 0
+	var change : int = roundi(followers * abs(m_baseImpact) / 100.0)
+	if direction == Enums.Orientation.NEUTRAL or direction == m_orientation:
+		return change
+	return -change
 
 
 func getResult() -> StreamResult:

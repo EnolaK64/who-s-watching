@@ -1,0 +1,564 @@
+[gd_scene format=3 uid="uid://bpj28wvcbwsmh"]
+
+[ext_resource type="Script" uid="uid://bjhfrg38eu37d" path="res://scripts/classes/graphics/BaseDesktop.gd" id="1_desk"]
+[ext_resource type="Texture2D" uid="uid://bds11ry7jy6uv" path="res://content/scene_assets/MainMenu/pauseBtn.png" id="2_pause"]
+[ext_resource type="Texture2D" uid="uid://br3gljskyu8r8" path="res://content/scene_assets/Desktop/computerIcon.svg" id="3_computer"]
+[ext_resource type="Texture2D" uid="uid://dlh1mk7al13o4" path="res://content/scene_assets/Desktop/powerIcon.svg" id="4_power"]
+[ext_resource type="Texture2D" uid="uid://bffxjii1farro" path="res://content/scene_assets/Desktop/messageIcon.png" id="5_msg"]
+[ext_resource type="Texture2D" uid="uid://b4ougu1tblnas" path="res://content/scene_assets/Desktop/streamIcon.png" id="6_stream"]
+[ext_resource type="Texture2D" uid="uid://dwdmag8scweb7" path="res://content/scene_assets/Desktop/trainingIcon.png" id="7_training"]
+[ext_resource type="Texture2D" uid="uid://dvvq8708r5vae" path="res://content/scene_assets/Desktop/appearanceIcon.png" id="8_appearance"]
+[ext_resource type="Texture2D" uid="uid://cbjbd1enclqky" path="res://content/scene_assets/Desktop/mailIcon.png" id="9_mail"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_label"]
+bg_color = Color(0.36, 0.88, 0.9, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_gaugeClip"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="Gradient" id="Gradient_gauge"]
+colors = PackedColorArray(1, 0.66, 0, 1, 0.86, 0, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture_gauge"]
+gradient = SubResource("Gradient_gauge")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_cursor"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_gaugeBorder"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_screen"]
+bg_color = Color(0.36, 0.17, 0.76, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.36, 0.17, 0.76, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_taskbar"]
+bg_color = Color(0.32, 0.21, 0.49, 1)
+
+[node name="BaseDesktop" type="Control" unique_id=277924708]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_desk")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1890560700]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.17, 0.15, 0.4, 1)
+
+[node name="btnPause" type="TextureButton" parent="." unique_id=1011012267]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.027
+anchor_top = 0.042
+anchor_right = 0.085
+anchor_bottom = 0.155
+texture_normal = ExtResource("2_pause")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TopBar" type="Control" parent="." unique_id=1372738297]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DayBox" type="Panel" parent="TopBar" unique_id=1028350558]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.115
+anchor_top = 0.049
+anchor_right = 0.292
+anchor_bottom = 0.147
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_label")
+
+[node name="DayLabel" type="Label" parent="TopBar/DayBox" unique_id=1114280228]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Jours :"
+vertical_alignment = 1
+clip_text = true
+
+[node name="TimeBox" type="Panel" parent="TopBar" unique_id=512075586]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.314
+anchor_top = 0.049
+anchor_right = 0.49
+anchor_bottom = 0.147
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_label")
+
+[node name="TimeLabel" type="Label" parent="TopBar/TimeBox" unique_id=2099576876]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Temps :"
+vertical_alignment = 1
+clip_text = true
+
+[node name="MoneyBox" type="Panel" parent="TopBar" unique_id=1812091900]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.513
+anchor_top = 0.049
+anchor_right = 0.74
+anchor_bottom = 0.147
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_label")
+
+[node name="MoneyLabel" type="Label" parent="TopBar/MoneyBox" unique_id=1410809665]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Argent :"
+vertical_alignment = 1
+clip_text = true
+
+[node name="FollowersBox" type="Panel" parent="TopBar" unique_id=247085619]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7625
+anchor_top = 0.049
+anchor_right = 0.989
+anchor_bottom = 0.147
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_label")
+
+[node name="FollowersLabel" type="Label" parent="TopBar/FollowersBox" unique_id=684664388]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Abonnés :"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Gauge" type="Control" parent="." unique_id=322335188]
+layout_mode = 1
+anchor_left = 0.028
+anchor_top = 0.178
+anchor_right = 0.084
+anchor_bottom = 0.976
+mouse_filter = 2
+
+[node name="GaugeClip" type="Panel" parent="Gauge" unique_id=882397893]
+clip_children = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_gaugeClip")
+
+[node name="Gradient" type="TextureRect" parent="Gauge/GaugeClip" unique_id=16059383]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture_gauge")
+expand_mode = 1
+
+[node name="MiddleLine" type="ColorRect" parent="Gauge/GaugeClip" unique_id=1832793222]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -1.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="RadicalizedLabel" type="Label" parent="Gauge/GaugeClip" unique_id=1851036454]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -13.0
+offset_top = 230.0
+offset_right = 207.0
+offset_bottom = 256.0
+rotation = -1.5708
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "Radicalisés"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SensitizedLabel" type="Label" parent="Gauge/GaugeClip" unique_id=29908193]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -13.0
+offset_top = -10.0
+offset_right = 207.0
+offset_bottom = 16.0
+rotation = -1.5708
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "Sensibilisés"
+vertical_alignment = 1
+
+[node name="Cursor" type="Panel" parent="Gauge/GaugeClip" unique_id=1347275986]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 2.0
+offset_right = -2.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_cursor")
+
+[node name="GaugeBorder" type="Panel" parent="Gauge" unique_id=1895655057]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_gaugeBorder")
+
+[node name="Screen" type="Panel" parent="." unique_id=1772105337]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.106
+anchor_top = 0.179
+anchor_right = 0.989
+anchor_bottom = 0.978
+theme_override_styles/panel = SubResource("StyleBox_screen")
+
+[node name="Wallpaper" type="TextureRect" parent="Screen"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="AppArea" type="Control" parent="Screen" unique_id=993491471]
+clip_contents = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 0.87
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -4.0
+mouse_filter = 2
+
+[node name="Home" type="Control" parent="Screen/AppArea" unique_id=1630005208]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MessageApp" type="VBoxContainer" parent="Screen/AppArea/Home" unique_id=2072786596]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 150.0
+mouse_filter = 2
+
+[node name="btnMessage" type="TextureButton" parent="Screen/AppArea/Home/MessageApp" unique_id=879142917]
+custom_minimum_size = Vector2(150, 110)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_msg")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Screen/AppArea/Home/MessageApp" unique_id=84997973]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Message"
+horizontal_alignment = 1
+
+[node name="StreamApp" type="VBoxContainer" parent="Screen/AppArea/Home" unique_id=639766365]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 0
+offset_left = 186.0
+offset_right = 336.0
+offset_bottom = 150.0
+mouse_filter = 2
+
+[node name="btnStream" type="TextureButton" parent="Screen/AppArea/Home/StreamApp" unique_id=2078034159]
+custom_minimum_size = Vector2(150, 110)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_stream")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Screen/AppArea/Home/StreamApp" unique_id=2123260130]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Stream"
+horizontal_alignment = 1
+
+[node name="TrainingApp" type="VBoxContainer" parent="Screen/AppArea/Home" unique_id=100441318]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 0
+offset_left = 382.0
+offset_right = 532.0
+offset_bottom = 150.0
+mouse_filter = 2
+
+[node name="btnTraining" type="TextureButton" parent="Screen/AppArea/Home/TrainingApp" unique_id=82625318]
+custom_minimum_size = Vector2(150, 110)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_training")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Screen/AppArea/Home/TrainingApp" unique_id=39508618]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Formation"
+horizontal_alignment = 1
+
+[node name="AppearanceApp" type="VBoxContainer" parent="Screen/AppArea/Home" unique_id=1062723327]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 0
+offset_left = 589.0
+offset_right = 739.0
+offset_bottom = 150.0
+mouse_filter = 2
+
+[node name="btnAppearance" type="TextureButton" parent="Screen/AppArea/Home/AppearanceApp" unique_id=459157848]
+custom_minimum_size = Vector2(150, 110)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("8_appearance")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Screen/AppArea/Home/AppearanceApp" unique_id=1629001677]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Apparence"
+horizontal_alignment = 1
+
+[node name="MailApp" type="VBoxContainer" parent="Screen/AppArea/Home" unique_id=938868914]
+layout_mode = 0
+offset_left = 801.0
+offset_top = 2.0079956
+offset_right = 951.0
+offset_bottom = 166.008
+mouse_filter = 2
+theme_override_constants/separation = 25
+
+[node name="btnMail" type="TextureButton" parent="Screen/AppArea/Home/MailApp" unique_id=299762333]
+custom_minimum_size = Vector2(150, 90)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("9_mail")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Screen/AppArea/Home/MailApp" unique_id=1687017568]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Mail"
+horizontal_alignment = 1
+
+[node name="Taskbar" type="Panel" parent="Screen" unique_id=1218937320]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.87
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_taskbar")
+
+[node name="btnHome" type="TextureButton" parent="Screen/Taskbar" unique_id=1365783928]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 60.0
+offset_bottom = -8.0
+tooltip_text = "Bureau"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_computer")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Apps" type="HBoxContainer" parent="Screen/Taskbar" unique_id=182526575]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 72.0
+offset_top = 8.0
+offset_right = 420.0
+offset_bottom = -8.0
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="btnMessage" type="TextureButton" parent="Screen/Taskbar/Apps" unique_id=1924933024]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+tooltip_text = "Message"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_msg")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="btnStream" type="TextureButton" parent="Screen/Taskbar/Apps" unique_id=746757767]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+tooltip_text = "Stream"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_stream")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="btnTraining" type="TextureButton" parent="Screen/Taskbar/Apps" unique_id=2039336772]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+tooltip_text = "Formation"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_training")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="btnAppearance" type="TextureButton" parent="Screen/Taskbar/Apps" unique_id=1544404435]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+tooltip_text = "Apparence"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("8_appearance")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="btnMail" type="TextureButton" parent="Screen/Taskbar/Apps" unique_id=725248363]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+tooltip_text = "Mail"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("9_mail")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="btnPower" type="TextureButton" parent="Screen/Taskbar" unique_id=1065231374]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -56.0
+offset_top = 8.0
+offset_right = -14.0
+offset_bottom = -8.0
+texture_normal = ExtResource("4_power")
+ignore_texture_size = true
+stretch_mode = 5

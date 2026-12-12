@@ -4,11 +4,8 @@ const HOURS_PER_DAY : int = 8
 const START_MONEY : float = 100.0
 const START_VIEWERS : int = 100
 const MAX_DAYS : int = 7
-const SUBJECTS_PER_STREAM : int = 3
+const GAME_OVER_RATE : float = 0.5
 
-# chemins provisoires
-const STREAM_SUBJECTS_JSON_PATH = "res://content/stream_subjects.json"
-const STREAM_CHAT_JSON_PATH = "res://content/stream_chat.json"
 
 var m_day : int = 1
 var m_player
@@ -16,31 +13,54 @@ var m_community
 var m_log
 var m_messages : Array = []
 var m_view
+var m_dayStartMoney : float = 0.0
+var m_dayStartFollowers : int = 0
+var m_dayStartSensitized : int = 0
+var m_dayStartRadicalized : int = 0
 
-var m_streamSubjects : Array[Stream] = []
-var m_chatData : Dictionary = {}
+var m_loader : FileLoader
+var m_streamNumber : int = 0
 var m_streamView = null  
+var m_desktop = null
 
 func _ready() -> void:
+	add_to_group("game")
 	m_player = Player.new(HOURS_PER_DAY, START_MONEY)
 	m_community = Community.new(START_VIEWERS)
-	# m_log = FullLog.new()   <- quand Khosgerel l'aura fait
-	m_streamSubjects = _loadStreamSubjects()
-	m_chatData = _readJson(STREAM_CHAT_JSON_PATH)
+	m_log = FullLog.new()
+	m_loader = FileLoader.new()
+	m_desktop = SceneLoader.getBaseDesktop(m_player, m_community, m_day, MAX_DAYS)
+	m_desktop.streamClicked.connect(openStream)
+	m_desktop.homeClicked.connect(_onHomeClicked)
+	m_desktop.powerClicked.connect(_onPowerClicked)
+	m_desktop.messageClicked.connect(func() -> void: print("TODO : ouvrir les messages"))
+	m_desktop.trainingClicked.connect(func() -> void: print("TODO : ouvrir les formations"))
+	m_desktop.appearanceClicked.connect(openAppearance)
+	m_desktop.mailClicked.connect(func() -> void: print("TODO : ouvrir les mails"))
+	add_child(m_desktop)
 	startDay()
 
 
 
 func startDay() -> void:
 	m_player.setTime(HOURS_PER_DAY)
+	m_desktop.setDay(m_day)
+	m_dayStartMoney = m_player.getMoney()
+	m_dayStartFollowers = m_community.getFollowers()
+	m_dayStartSensitized = m_community.getSensitizedCount()
+	m_dayStartRadicalized = m_community.getRadicalizedCount()
 	print("Jour ", m_day, " : ", HOURS_PER_DAY, " h disponibles")
-	# TODO : afficher le menu du jour (écran de Kevin)
-	# en attendant, pour tester, on ouvre directement le stream :
-	openStream()
+	# Le joueur choisit son action en cliquant sur une icône du bureau
 
 
 func endDay() -> void:
-	# TODO : m_log.addDay(LogData.new(...)) quand FullLog existera
+	m_log.addDay(LogData.new(
+		m_day,
+		max(0, m_community.getSensitizedCount() - m_dayStartSensitized),
+		max(0, m_community.getRadicalizedCount() - m_dayStartRadicalized),
+		max(0, m_dayStartFollowers - m_community.getFollowers()),
+		maxf(0.0, m_player.getMoney() - m_dayStartMoney)
+	))
 	if checkGameOver():
 		print("GAME OVER")   # TODO : écran de fin
 		return
@@ -51,15 +71,18 @@ func endDay() -> void:
 	startDay()
 
 
-func checkTime(hours : int) -> bool:
+func checkTime(hours : float) -> bool:
 	return m_player.getTime() >= hours
 
 
 func checkGameOver() -> bool:
-	return m_community.getRadicalizedCount() > m_community.getFollowers() / 2
+	return m_community.getRadicalizationRate() >= GAME_OVER_RATE
 
 
 func _onActionChosen(action) -> void:
+	if action is Message:
+		action.setTimeMultiplier(m_player.getTimeMultiplier())
+
 	if not checkTime(action.getTimeUsed()):
 		print("Pas assez de temps pour cette action")
 		return
@@ -68,55 +91,67 @@ func _onActionChosen(action) -> void:
 	m_player.useTime(action.getTimeUsed())
 
 	if action is Stream:
-		m_streamView.startLive(action, action.getResult())
+		m_streamView.startLive(action, action.getResult(), m_community.getFollowers())
 	# TODO : Training et Message
 
 
 func openStream() -> void:
-	# 3 sujets au hasard
-	var subjects : Array[Stream] = m_streamSubjects.duplicate()
-	subjects.shuffle()
-	subjects = subjects.slice(0, SUBJECTS_PER_STREAM)
+	if m_desktop.hasOpenedApp():
+		return
+	var roundCount : int = m_loader.getStreamRoundCount()
+	if roundCount == 0:
+		printerr("Aucun sujet de stream")
+		return
+	var subjects : Array[Stream] = m_loader.getStreamRound(min(m_streamNumber + 1, roundCount))
+	if not subjects.any(func(stream : Stream) -> bool: return checkTime(stream.getTimeUsed())):
+		endDay()
+		return
+	m_streamNumber += 1
 
-	m_streamView = FactoryScene.getStreamView(subjects, m_chatData)
+	m_streamView = SceneLoader.getStreamView(subjects, m_loader)
 	m_streamView.subjectChosen.connect(_onActionChosen)
 	m_streamView.streamFinished.connect(_onStreamFinished)
-	add_child(m_streamView)  
+	m_desktop.openApp(m_streamView)  
 
 
 func _onStreamFinished() -> void:
 	m_streamView.queue_free()
 	m_streamView = null
-	# TODO : mettre à jour l'affichage des stats
+	# on revient sur le bureau, le joueur choisit sa prochaine action
 	if m_player.getTime() <= 0:
 		endDay()
+
+
+# Icône ordi de la barre des tâches : on ferme l'appli ouverte et on revient au bureau
+func _onHomeClicked() -> void:
+	if m_streamView != null:
+		_onStreamFinished()
 	else:
-		openStream()  
-		
-
-func _loadStreamSubjects() -> Array[Stream]:
-	var streams : Array[Stream] = []
-	var data : Dictionary = _readJson(STREAM_SUBJECTS_JSON_PATH)
-	for s in data.get("subjects", []):
-		streams.append(Stream.new(
-			s.subject,
-			s.description,
-			s.orientation,
-			int(s.baseImpact),
-			int(s.duration),
-			float(s.donationRate)
-		))
-	return streams
+		m_desktop.closeApp()
 
 
-func _readJson(path : String) -> Dictionary:
-	var file := FileAccess.open(path, FileAccess.READ)
-	if file == null:
-		printerr("Impossible d'ouvrir ", path)
-		return {}
-	var data = JSON.parse_string(file.get_as_text())
-	file.close()
-	if typeof(data) != TYPE_DICTIONARY:
-		printerr("Le fichier ", path, " n'est pas du bon format")
-		return {}
-	return data
+# Appli Apparence : choix du fond d'écran du bureau
+func openAppearance() -> void:
+	if m_desktop.hasOpenedApp():
+		return
+	var appearanceView = SceneLoader.getAppearanceView()
+	appearanceView.wallpaperChosen.connect(_onWallpaperChosen)
+	m_desktop.openApp(appearanceView)
+
+
+func _onWallpaperChosen(texture : Texture2D) -> void:
+	m_desktop.setWallpaper(texture)
+	m_desktop.closeApp()
+
+
+# Bouton power : on "éteint" l'ordi, la partie est mise en pause et on revient au menu principal
+func _onPowerClicked() -> void:
+	m_desktop.visible = false
+	process_mode = Node.PROCESS_MODE_DISABLED
+	get_tree().root.add_child(SceneLoader.getMainMenuScene())
+
+
+# Appelée par le menu principal quand on reclique sur Jouer
+func resume() -> void:
+	process_mode = Node.PROCESS_MODE_INHERIT
+	m_desktop.visible = true

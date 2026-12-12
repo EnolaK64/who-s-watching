@@ -1,4 +1,4 @@
-class_name Partyss
+class_name Party
 
 var m_name : String
 var m_trustLevel : float  

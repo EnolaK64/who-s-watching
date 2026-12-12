@@ -5,14 +5,21 @@ const MESSAGE_RADICALIZATION_JSON_PATH = "res://content/messages_parties_radical
 const MESSAGE_SENSITIZATION_JSON_PATH = "res://content/messages_parties_sensibilisation.json"
 const TRAININGS_SENSITIZATION_JSON_PATH = "res://content/formations_sensibilisation.json"
 const TRAININGS_RADICALIZATION_JSON_PATH = "res://content/formations_radicalisation.json"
+const STREAM_SUBJECTS_JSON_PATH = "res://content/stream_subjects.json"
+const STREAM_CHAT_JSON_PATH = "res://content/stream_chat.json"
 
 var m_messages: Array[Dictionary]
 var m_trainings: Array[Dictionary]
+var m_streamChats: Dictionary
+var m_streamSubjects: Array[Dictionary]
+
 
 
 func _init() -> void:
 	_loadMessages()
 	_loadTrainings()
+	_loadStreamChat()
+	_loadStreamSubjects()
 	pass
 
 
@@ -35,6 +42,31 @@ func _loadMessages():
 				m_messages.append_array(json.data)
 			file.close()
 
+func _loadStreamChat():
+	var streamChat :FileAccess = FileAccess.open(STREAM_CHAT_JSON_PATH, FileAccess.READ)
+	
+	if streamChat != null :
+		var jsonString : String = streamChat.get_as_text()
+		var json = JSON.new()
+		var error := json.parse(jsonString)
+		if error == OK:
+			m_streamChats = json.data
+		streamChat.close()
+			
+func _loadStreamSubjects():
+	var streamSubjects :FileAccess = FileAccess.open(STREAM_SUBJECTS_JSON_PATH, FileAccess.READ)
+	
+	if streamSubjects != null :
+		var jsonString : String = streamSubjects.get_as_text()
+		var json = JSON.new()
+		var error := json.parse(jsonString)
+		if error == OK:
+			if typeof(json.data) != TYPE_ARRAY:
+				printerr("Le fichier ", streamSubjects.get_path(), " n'est pas du bon format. Doit commencer par un tableau mais commance par ", jsonString[0])
+				return
+			m_streamSubjects.append_array(json.data)
+		streamSubjects.close()
+			
 func _loadTrainings():
 	var fileRadicalization : FileAccess = FileAccess.open(TRAININGS_RADICALIZATION_JSON_PATH, FileAccess.READ)
 	var fileSensitization : FileAccess= FileAccess.open(TRAININGS_SENSITIZATION_JSON_PATH, FileAccess.READ)
@@ -63,6 +95,7 @@ func getRandomMessage():
 				res.orientation,
 				res.impact,
 				res.trustLevelChange,
+				float(res.get("moneyEarned", 0.0)),
 			)
 			responsesObj.push_front(responseObj)
 		return Message.new(randomMessage.sender, randomMessage.text, responsesObj)
@@ -83,11 +116,63 @@ func getTrainingDetails(title : String) -> Training:
 			var orientation = training.orientation
 			var cost = training.cost
 			var duration = training.duration
-			var skill = Skill.new(training.skill.name, training.skill.description, training.skill.effect)
+			var skill = Skill.new(training.skill.name, training.skill.description, training.skill.effect, float(training.skill.get("bonus", 0.0)), float(training.skill.get("timeReduction", 0.0)))
 			var questions : Array[Question]= []
-			for question in training.quiz:
+			for question in training.quiz.questions:
 				questions.append(Question.new(question.text, question.choices, question.correct))
 			 
 			var quiz = Quiz.new(training.quiz.title, questions)
 			return Training.new(id, title, source, sourceUrl, orientation,cost, duration, skill, quiz)
 	return null
+	
+func getStreamRoundCount() -> int:
+	return m_streamSubjects.size()
+
+func getStreamRound(id : int) -> Array[Stream]:
+	var streams : Array[Stream] = []
+	for streamRound : Dictionary in m_streamSubjects:
+		if int(streamRound.id) == id:
+			for s in streamRound.subjects:
+				streams.append(Stream.new(s.subject, s.description, s.orientation, int(s.baseImpact), int(s.duration), float(s.donationRate)))
+	return streams
+	
+func getRandomGeneralChat() -> ChatMessage:
+	var pseudo = m_streamChats.pseudos.pick_random()
+	var content = m_streamChats.chat.GENERAL.pick_random()
+	return ChatMessage.new(pseudo, content)
+
+	
+func getRandomSensitizedChat() -> ChatMessage:
+	var pseudo = m_streamChats.pseudos.pick_random()
+	var content = m_streamChats.chat.SENSITIZE.pick_random()
+	return ChatMessage.new(pseudo, content)
+
+	
+func getRandomRadicalizedChat() -> ChatMessage:
+	var pseudo = m_streamChats.pseudos.pick_random()
+	var content = m_streamChats.chat.RADICALIZE.pick_random()
+	return ChatMessage.new(pseudo, content)
+
+	
+func getRandomNeutralChat() -> ChatMessage:
+	var pseudo = m_streamChats.pseudos.pick_random()
+	var content = m_streamChats.chat.NEUTRAL.pick_random()
+	return ChatMessage.new(pseudo, content)
+
+
+func getRandomChat(orientation : Enums.Orientation) -> ChatMessage:
+	match orientation:
+		Enums.Orientation.RADICALIZE:
+			return getRandomRadicalizedChat()
+		Enums.Orientation.SENSITIZE:
+			return getRandomSensitizedChat()
+		_:
+			return getRandomNeutralChat()
+
+
+func getRandomDonation(orientation : Enums.Orientation, amount : float) -> ChatMessage:
+	var pseudo = m_streamChats.pseudos.pick_random()
+	var key : String = Enums.Orientation.keys()[orientation]
+	var template : String = m_streamChats.donations.get(key, ["{pseudo} a donné {amount} €"]).pick_random()
+	var content : String = template.replace("{pseudo}", pseudo).replace("{amount}", "%.2f" % amount)
+	return ChatMessage.new(pseudo, content)
