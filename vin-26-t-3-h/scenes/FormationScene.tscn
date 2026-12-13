@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://d2ahgf2qmjnvs"]
+
+[ext_resource type="PackedScene" uid="uid://bpj28wvcbwsmh" path="res://scenes/BaseDesktop.tscn" id="1_0dcox"]
+[ext_resource type="Texture2D" uid="uid://dltekjpenmf4h" path="res://content/scene_assets/FormationScene/passerbtn.png" id="2_0dcox"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8io7b"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c7m4s"]
+bg_color = Color(0.29411766, 0.18039216, 0.5137255, 1)
+
+[node name="FormationScene" type="Control" unique_id=849960750]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BaseDesktop2" parent="." unique_id=277924708 instance=ExtResource("1_0dcox")]
+layout_mode = 1
+
+[node name="FormationScreen" type="Control" parent="." unique_id=136410768]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MainView" type="Control" parent="FormationScreen" unique_id=1374130834]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="FormationListPanel" type="Control" parent="FormationScreen/MainView" unique_id=415139392]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="FormationBtn" type="TextureButton" parent="FormationScreen/MainView/FormationListPanel" unique_id=577323404]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="FormationScreen/MainView/FormationListPanel/FormationBtn" unique_id=474296010]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="FormationDetailsPanel" type="Control" parent="FormationScreen/MainView" unique_id=1631839391]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="FormationScreen/MainView/FormationDetailsPanel" unique_id=1722211922]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8io7b")
+
+[node name="TitleLabel" type="Label" parent="FormationScreen/MainView/FormationDetailsPanel/Panel" unique_id=2027282862]
+layout_mode = 0
+offset_left = 373.0
+offset_top = 127.0
+offset_right = 413.0
+offset_bottom = 150.0
+
+[node name="DurationLabel" type="Label" parent="FormationScreen/MainView/FormationDetailsPanel/Panel" unique_id=345845962]
+layout_mode = 0
+offset_left = 373.0
+offset_top = 127.0
+offset_right = 413.0
+offset_bottom = 150.0
+
+[node name="DescriptionLabel" type="Label" parent="FormationScreen/MainView/FormationDetailsPanel/Panel" unique_id=1236827061]
+layout_mode = 0
+offset_left = 373.0
+offset_top = 127.0
+offset_right = 413.0
+offset_bottom = 150.0
+
+[node name="SourcesLabel" type="Label" parent="FormationScreen/MainView/FormationDetailsPanel/Panel" unique_id=599921974]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 234.0
+offset_right = 573.0
+offset_bottom = 263.0
+
+[node name="StartFormationBtn" type="TextureButton" parent="FormationScreen/MainView/FormationDetailsPanel" unique_id=1908573610]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="FormationScreen/MainView/FormationDetailsPanel/StartFormationBtn" unique_id=513935344]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ExplicationsPopup" type="Control" parent="FormationScreen" unique_id=82821424]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="FormationScreen/ExplicationsPopup" unique_id=1128553442]
+layout_mode = 0
+offset_left = 143.0
+offset_top = 137.0
+offset_right = 477.0
+offset_bottom = 551.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_c7m4s")
+
+[node name="Label" type="Label" parent="FormationScreen/ExplicationsPopup/Panel" unique_id=2131373184]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="TextureButton" type="TextureButton" parent="FormationScreen/ExplicationsPopup/Panel" unique_id=453047265]
+visible = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = 283.0
+offset_right = 1333.0
+offset_bottom = 387.0
+texture_normal = ExtResource("2_0dcox")
+
+[node name="Label" type="Label" parent="FormationScreen/ExplicationsPopup/Panel/TextureButton" unique_id=1893527090]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="QuizPopup" type="Control" parent="FormationScreen" unique_id=1754384985]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="FormationMainView" type="Control" parent="." unique_id=2069727187]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ExplicationsPopup" type="Control" parent="." unique_id=299884180]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="QuizPopup" type="Control" parent="." unique_id=1254417284]
+anchors_preset = 0
+offset_right = 43.0
+offset_bottom = 38.0
