@@ -108,7 +108,7 @@ func openStream() -> void:
 		return
 	m_streamNumber += 1
 
-	m_streamView = SceneLoader.getStreamView(subjects, m_loader)
+	m_streamView = SceneLoader.getStreamView(subjects, m_loader, m_player, m_community)
 	m_streamView.subjectChosen.connect(_onActionChosen)
 	m_streamView.streamFinished.connect(_onStreamFinished)
 	m_desktop.openApp(m_streamView)  
