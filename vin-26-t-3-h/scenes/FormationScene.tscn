@@ -1,12 +1,38 @@
 [gd_scene format=3 uid="uid://d2ahgf2qmjnvs"]
 
 [ext_resource type="PackedScene" uid="uid://bpj28wvcbwsmh" path="res://scenes/BaseDesktop.tscn" id="1_0dcox"]
-[ext_resource type="Texture2D" uid="uid://dltekjpenmf4h" path="res://content/scene_assets/FormationScene/passerbtn.png" id="2_0dcox"]
+[ext_resource type="Script" uid="uid://b0hgluomyrniw" path="res://scripts/classes/graphics/FormationScene.gd" id="1_52g32"]
+[ext_resource type="Texture2D" uid="uid://ce1xlsh0rksrt" path="res://content/scene_assets/FormationScene/bakg.png" id="2_m2hq2"]
+[ext_resource type="Texture2D" uid="uid://caofdota16wv6" path="res://content/scene_assets/FormationScene/nameformation.png" id="3_52g32"]
+[ext_resource type="Texture2D" uid="uid://ck227fhk212ry" path="res://content/scene_assets/FormationScene/textureback.png" id="4_rs7pb"]
+[ext_resource type="Texture2D" uid="uid://c7fmpdd7krq18" path="res://content/scene_assets/FormationScene/explain.png" id="5_m2hq2"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8io7b"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ci1o7"]
+bg_color = Color(0.22352941, 0.75686276, 0.7764706, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c7m4s"]
-bg_color = Color(0.29411766, 0.18039216, 0.5137255, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s1vae"]
+bg_color = Color(0.22352941, 0.75686276, 0.7764706, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7xdsg"]
+bg_color = Color(0.12156863, 0.078431375, 0.2509804, 0.54901963)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jy2f2"]
+bg_color = Color(0.22352941, 0.75686276, 0.7764706, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w7nxh"]
+bg_color = Color(0.12156863, 0.078431375, 0.2509804, 0.54901963)
 
 [node name="FormationScene" type="Control" unique_id=849960750]
 layout_mode = 3
@@ -15,132 +41,283 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_52g32")
 
 [node name="BaseDesktop2" parent="." unique_id=277924708 instance=ExtResource("1_0dcox")]
 layout_mode = 1
+script = ExtResource("1_52g32")
 
 [node name="FormationScreen" type="Control" parent="." unique_id=136410768]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 1151.0
+offset_bottom = 647.0
+
+[node name="TextureRect" type="TextureRect" parent="FormationScreen" unique_id=324570446]
+layout_mode = 0
+offset_left = 134.0
+offset_top = 132.0
+offset_right = 1130.0
+offset_bottom = 431.0
+texture = ExtResource("2_m2hq2")
+expand_mode = 1
 
 [node name="MainView" type="Control" parent="FormationScreen" unique_id=1374130834]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 1151.0
+offset_bottom = 650.0
 
-[node name="FormationListPanel" type="Control" parent="FormationScreen/MainView" unique_id=415139392]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="FormationBtn" type="TextureButton" parent="FormationScreen/MainView/FormationListPanel" unique_id=577323404]
+[node name="FormationListBack" type="TextureRect" parent="FormationScreen/MainView" unique_id=935881913]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 147.0
+offset_top = 131.0
+offset_right = 424.0
+offset_bottom = 549.0
+texture = ExtResource("3_52g32")
+expand_mode = 1
 
-[node name="Label" type="Label" parent="FormationScreen/MainView/FormationListPanel/FormationBtn" unique_id=474296010]
+[node name="FormationBtn" type="Button" parent="FormationScreen/MainView/FormationListBack" unique_id=1834942774]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 15.0
+offset_top = 26.0
+offset_right = 262.0
+offset_bottom = 90.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_ci1o7")
+
+[node name="FormationName" type="Label" parent="FormationScreen/MainView/FormationListBack/FormationBtn" unique_id=1748802050]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 3.0
+offset_right = 196.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(0, 0.10043012, 0.058414415, 1)
+theme_override_font_sizes/font_size = 20
+text = "Nom de Formation"
+
+[node name="FormationCost" type="Label" parent="FormationScreen/MainView/FormationListBack/FormationBtn" unique_id=758589575]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.024
+offset_left = 14.0
+offset_top = 27.0
+offset_right = 70.072
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "Cout : "
 
 [node name="FormationDetailsPanel" type="Control" parent="FormationScreen/MainView" unique_id=1631839391]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 1151.0
+offset_bottom = 648.0
 
-[node name="Panel" type="Panel" parent="FormationScreen/MainView/FormationDetailsPanel" unique_id=1722211922]
+[node name="TextureRect" type="TextureRect" parent="FormationScreen/MainView/FormationDetailsPanel" unique_id=951581565]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_8io7b")
+offset_left = 449.0
+offset_top = 130.0
+offset_right = 1118.0
+offset_bottom = 477.0
+texture = ExtResource("4_rs7pb")
+expand_mode = 1
 
-[node name="TitleLabel" type="Label" parent="FormationScreen/MainView/FormationDetailsPanel/Panel" unique_id=2027282862]
+[node name="TitleLabel" type="Label" parent="FormationScreen/MainView/FormationDetailsPanel/TextureRect" unique_id=2027282862]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.024
+offset_left = 23.0
+offset_top = 22.0
+offset_right = 292.944
+offset_bottom = 71.0
+theme_override_font_sizes/font_size = 32
+text = "Nom de formation"
+
+[node name="DurationLabel" type="Label" parent="FormationScreen/MainView/FormationDetailsPanel/TextureRect" unique_id=345845962]
 layout_mode = 0
-offset_left = 373.0
-offset_top = 127.0
-offset_right = 413.0
-offset_bottom = 150.0
+offset_left = 23.0
+offset_top = 70.0
+offset_right = 98.0
+offset_bottom = 98.0
+theme_override_font_sizes/font_size = 20
+text = "Durée : "
 
-[node name="DurationLabel" type="Label" parent="FormationScreen/MainView/FormationDetailsPanel/Panel" unique_id=345845962]
+[node name="DescriptionLabel" type="Label" parent="FormationScreen/MainView/FormationDetailsPanel/TextureRect" unique_id=1236827061]
 layout_mode = 0
-offset_left = 373.0
-offset_top = 127.0
-offset_right = 413.0
-offset_bottom = 150.0
+offset_left = 23.0
+offset_top = 102.0
+offset_right = 125.0
+offset_bottom = 125.0
+theme_override_font_sizes/font_size = 20
+text = "Description : "
 
-[node name="DescriptionLabel" type="Label" parent="FormationScreen/MainView/FormationDetailsPanel/Panel" unique_id=1236827061]
+[node name="SourcesLabel" type="Label" parent="FormationScreen/MainView/FormationDetailsPanel/TextureRect" unique_id=599921974]
 layout_mode = 0
-offset_left = 373.0
-offset_top = 127.0
-offset_right = 413.0
-offset_bottom = 150.0
+offset_left = 31.0
+offset_top = 302.0
+offset_right = 172.0
+offset_bottom = 331.0
+text = "Sources : "
 
-[node name="SourcesLabel" type="Label" parent="FormationScreen/MainView/FormationDetailsPanel/Panel" unique_id=599921974]
+[node name="Formationbtn" type="Button" parent="FormationScreen/MainView/FormationDetailsPanel" unique_id=1602585905]
 layout_mode = 0
-offset_left = 432.0
-offset_top = 234.0
-offset_right = 573.0
-offset_bottom = 263.0
+offset_left = 449.0
+offset_top = 493.0
+offset_right = 1116.0
+offset_bottom = 548.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_s1vae")
 
-[node name="StartFormationBtn" type="TextureButton" parent="FormationScreen/MainView/FormationDetailsPanel" unique_id=1908573610]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Label" type="Label" parent="FormationScreen/MainView/FormationDetailsPanel/StartFormationBtn" unique_id=513935344]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="ExplicationsPopup" type="Control" parent="FormationScreen" unique_id=82821424]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Panel" type="Panel" parent="FormationScreen/ExplicationsPopup" unique_id=1128553442]
+[node name="Label" type="Label" parent="FormationScreen/MainView/FormationDetailsPanel/Formationbtn" unique_id=731145769]
 layout_mode = 0
 offset_left = 143.0
-offset_top = 137.0
-offset_right = 477.0
-offset_bottom = 551.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_c7m4s")
+offset_top = 3.0
+offset_right = 539.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Passer la formation : cout"
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 171
 
-[node name="Label" type="Label" parent="FormationScreen/ExplicationsPopup/Panel" unique_id=2131373184]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="TextureButton" type="TextureButton" parent="FormationScreen/ExplicationsPopup/Panel" unique_id=453047265]
+[node name="ExplicationsPopup" type="Panel" parent="FormationScreen" unique_id=876419973]
 visible = false
 layout_mode = 0
-offset_left = 20.0
-offset_top = 283.0
-offset_right = 1333.0
-offset_bottom = 387.0
-texture_normal = ExtResource("2_0dcox")
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_7xdsg")
 
-[node name="Label" type="Label" parent="FormationScreen/ExplicationsPopup/Panel/TextureButton" unique_id=1893527090]
+[node name="TextureRect" type="TextureRect" parent="FormationScreen/ExplicationsPopup" unique_id=1174806041]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 192.0
+offset_top = 56.0
+offset_right = 960.0
+offset_bottom = 576.0
+texture = ExtResource("5_m2hq2")
+expand_mode = 1
 
-[node name="QuizPopup" type="Control" parent="FormationScreen" unique_id=1754384985]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="FormName" type="Label" parent="FormationScreen/ExplicationsPopup/TextureRect" unique_id=680083713]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 32.0
+offset_right = 494.0
+offset_bottom = 77.0
+theme_override_font_sizes/font_size = 32
+text = "Nom formation"
+horizontal_alignment = 1
 
-[node name="FormationMainView" type="Control" parent="." unique_id=2069727187]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="FormExplanation" type="Label" parent="FormationScreen/ExplicationsPopup/TextureRect" unique_id=356229524]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 104.0
+offset_right = 177.0
+offset_bottom = 138.0
+theme_override_font_sizes/font_size = 26
+text = "Explanation"
+justification_flags = 171
 
-[node name="ExplicationsPopup" type="Control" parent="." unique_id=299884180]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="QuizBtn" type="Button" parent="FormationScreen/ExplicationsPopup/TextureRect" unique_id=1836925163]
+layout_mode = 0
+offset_top = 456.0
+offset_right = 768.0
+offset_bottom = 520.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_jy2f2")
+text = "Passer le quiz"
 
-[node name="QuizPopup" type="Control" parent="." unique_id=1254417284]
-anchors_preset = 0
-offset_right = 43.0
-offset_bottom = 38.0
+[node name="QuizPopup" type="Panel" parent="FormationScreen" unique_id=411633267]
+visible = false
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_w7nxh")
+
+[node name="TextureRect" type="TextureRect" parent="FormationScreen/QuizPopup" unique_id=1330440855]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 56.0
+offset_right = 960.0
+offset_bottom = 576.0
+texture = ExtResource("5_m2hq2")
+expand_mode = 1
+
+[node name="Quiz" type="Label" parent="FormationScreen/QuizPopup/TextureRect" unique_id=1016928521]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 32.0
+offset_right = 389.0
+offset_bottom = 77.0
+theme_override_font_sizes/font_size = 32
+text = "QUIZ"
+horizontal_alignment = 1
+justification_flags = 171
+
+[node name="Question" type="Label" parent="FormationScreen/QuizPopup/TextureRect" unique_id=1642030581]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 96.0
+offset_right = 187.0
+offset_bottom = 135.0
+theme_override_font_sizes/font_size = 28
+text = "Question"
+
+[node name="Formationbtn" type="Button" parent="FormationScreen/QuizPopup/TextureRect" unique_id=1354696657]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 343.0
+offset_right = 679.0
+offset_bottom = 398.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_s1vae")
+
+[node name="Label" type="Label" parent="FormationScreen/QuizPopup/TextureRect/Formationbtn" unique_id=52803143]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 3.0
+offset_right = 483.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Passer la formation : cout"
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 171
+
+[node name="Formationbtn2" type="Button" parent="FormationScreen/QuizPopup/TextureRect" unique_id=2116164263]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 260.0
+offset_right = 676.0
+offset_bottom = 315.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_s1vae")
+
+[node name="Option2" type="Label" parent="FormationScreen/QuizPopup/TextureRect/Formationbtn2" unique_id=721498310]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 4.0
+offset_right = 492.0
+offset_bottom = 49.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Passer la formation : cout"
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 171
+
+[node name="Formationbtn3" type="Button" parent="FormationScreen/QuizPopup/TextureRect" unique_id=688372847]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 173.0
+offset_right = 672.0
+offset_bottom = 228.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_s1vae")
+
+[node name="Option3" type="Label" parent="FormationScreen/QuizPopup/TextureRect/Formationbtn3" unique_id=1398885662]
+layout_mode = 0
+offset_left = 89.0
+offset_top = 2.0
+offset_right = 485.0
+offset_bottom = 47.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Passer la formation : cout"
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 171

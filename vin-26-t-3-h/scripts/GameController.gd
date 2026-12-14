@@ -34,7 +34,7 @@ func _ready() -> void:
 	m_desktop.homeClicked.connect(_onHomeClicked)
 	m_desktop.powerClicked.connect(_onPowerClicked)
 	m_desktop.messageClicked.connect(func() -> void: print("TODO : ouvrir les messages"))
-	m_desktop.trainingClicked.connect(func() -> void: print("TODO : ouvrir les formations"))
+	m_desktop.trainingClicked.connect(openTraining)
 	m_desktop.appearanceClicked.connect(openAppearance)
 	m_desktop.mailClicked.connect(func() -> void: print("TODO : ouvrir les mails"))
 	add_child(m_desktop)
@@ -155,3 +155,38 @@ func _onPowerClicked() -> void:
 func resume() -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT
 	m_desktop.visible = true
+	
+func openTraining() -> void:
+	if m_desktop.hasOpenedApp():
+		return
+	var view = load("res://scenes/FormationScene.tscn").instantiate()
+	m_desktop.openApp(view)
+
+	# On ne propose pas les formations dont on a déjà la compétence
+	var owned : Array = m_player.getSkills().map(func(skill : Skill) -> String: return skill.getName())
+	var trainings : Array[Training] = []
+	for title in m_loader.getAllTrainingsTitle():
+		var training : Training = m_loader.getTrainingDetails(title)
+		if not training.getSkill().getName() in owned:
+			trainings.append(training)
+
+	# Achat : on retire l'argent et le temps
+	view.trainingChosen.connect(func(training : Training) -> void:
+		m_player.useMoney(training.getMoneyUsed())
+		m_player.useTime(training.getTimeUsed())
+		view.updateResources(m_player.getMoney(), m_player.getTime()))
+
+	# Fin du quiz : on donne la compétence au joueur
+	view.quizFinished.connect(func(training : Training, answers : Array[int]) -> void:
+		var score : float = training.getQuiz().getScore(answers)
+		var skill : Skill = training.createSkill(score)
+		m_player.addSkill(skill)
+		print("Compétences : ", m_player.getSkills().map(func(s : Skill) -> String: return s.getName()))
+		trainings.erase(training)
+		view.showScore(score, skill)
+		# Plus de temps : on passe au jour suivant
+		if m_player.getTime() <= 0:
+			endDay()
+			view.updateResources(m_player.getMoney(), m_player.getTime()))
+
+	view.showTrainings(trainings, m_player.getMoney(), m_player.getTime())
