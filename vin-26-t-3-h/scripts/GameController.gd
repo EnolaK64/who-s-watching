@@ -33,10 +33,8 @@ func _ready() -> void:
 	m_desktop.streamClicked.connect(openStream)
 	m_desktop.homeClicked.connect(_onHomeClicked)
 	m_desktop.powerClicked.connect(_onPowerClicked)
-	m_desktop.messageClicked.connect(func() -> void: print("TODO : ouvrir les messages"))
-	m_desktop.trainingClicked.connect(func() -> void: print("TODO : ouvrir les formations"))
 	m_desktop.appearanceClicked.connect(openAppearance)
-	m_desktop.mailClicked.connect(func() -> void: print("TODO : ouvrir les mails"))
+	# TODO : messageClicked, trainingClicked et mailClicked (applis pas encore faites)
 	add_child(m_desktop)
 	startDay()
 
@@ -103,7 +101,7 @@ func openStream() -> void:
 		printerr("Aucun sujet de stream")
 		return
 	var subjects : Array[Stream] = m_loader.getStreamRound(min(m_streamNumber + 1, roundCount))
-	if not subjects.any(func(stream : Stream) -> bool: return checkTime(stream.getTimeUsed())):
+	if not _hasEnoughTimeForOneSubject(subjects):
 		endDay()
 		return
 	m_streamNumber += 1
@@ -111,7 +109,15 @@ func openStream() -> void:
 	m_streamView = SceneLoader.getStreamView(subjects, m_loader, m_player, m_community)
 	m_streamView.subjectChosen.connect(_onActionChosen)
 	m_streamView.streamFinished.connect(_onStreamFinished)
-	m_desktop.openApp(m_streamView)  
+	m_desktop.openApp(m_streamView)
+
+
+# Vrai s'il reste assez de temps pour faire au moins un des sujets
+func _hasEnoughTimeForOneSubject(subjects : Array[Stream]) -> bool:
+	for stream : Stream in subjects:
+		if checkTime(stream.getTimeUsed()):
+			return true
+	return false
 
 
 func _onStreamFinished() -> void:
