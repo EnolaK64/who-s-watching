@@ -10,9 +10,9 @@ func getMainMenuScene() :
 
 # La créations des autres scenes
 # Ajoutez ici les scenes qui n'ont pas besoin de garde un état / qui peuvent être instancier plusieurs fois
-static func getStreamView(subjects : Array, loader : FileLoader) :
+static func getStreamView(subjects : Array, loader : FileLoader, player : Player, community : Community) :
 	var streamView = preload("res://scenes/StreamView.tscn").instantiate()
-	streamView.setup(subjects, loader)
+	streamView.setup(subjects, loader, player, community)
 	return streamView
 
 

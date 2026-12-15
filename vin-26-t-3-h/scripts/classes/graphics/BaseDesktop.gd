@@ -8,8 +8,7 @@ extends Control
 @onready var gaugeCursor : Panel = $Gauge/GaugeClip/Cursor
 @onready var appArea : Control = $Screen/AppArea
 @onready var wallpaper : TextureRect = $Screen/Wallpaper
-@onready var home : Control = $Screen/AppArea/Home
-@onready var taskbarApps : HBoxContainer = $Screen/Taskbar/Apps
+@onready var home : HomeScreen = $Screen/AppArea/Home
 @onready var btnPause : TextureButton = $btnPause
 @onready var btnPower : TextureButton = $Screen/Taskbar/btnPower
 @onready var btnHome : TextureButton = $Screen/Taskbar/btnHome
@@ -48,22 +47,27 @@ func setup(player : Player, community : Community, day : int, maxDays : int) -> 
 
 
 func _ready() -> void:
-	btnPause.pressed.connect(func() -> void: pauseClicked.emit())
-	btnPower.pressed.connect(func() -> void: powerClicked.emit())
-	btnHome.pressed.connect(func() -> void: homeClicked.emit())
-	# Les icônes du bureau et celles de la barre des tâches font la même chose
-	var appSignals : Dictionary = {
-		"Message": messageClicked,
-		"Stream": streamClicked,
-		"Training": trainingClicked,
-		"Appearance": appearanceClicked,
-		"Mail": mailClicked,
-	}
-	for appName : String in appSignals:
-		var appSignal : Signal = appSignals[appName]
-		var onClick : Callable = func() -> void: appSignal.emit()
-		home.get_node("%sApp/btn%s" % [appName, appName]).pressed.connect(onClick)
-		taskbarApps.get_node("btn%s" % appName).pressed.connect(onClick)
+	# Quand on clique sur un bouton, le bureau renvoie son propre signal.
+	# C'est GameController qui écoute ces signaux et décide quoi faire.
+	btnPause.pressed.connect(pauseClicked.emit)
+	btnPower.pressed.connect(powerClicked.emit)
+	btnHome.pressed.connect(homeClicked.emit)
+
+	# Icônes du bureau : elles sont dans la scène HomeScreen, qui a ses propres signaux
+	home.messageClicked.connect(messageClicked.emit)
+	home.streamClicked.connect(streamClicked.emit)
+	home.trainingClicked.connect(trainingClicked.emit)
+	home.appearanceClicked.connect(appearanceClicked.emit)
+	home.mailClicked.connect(mailClicked.emit)
+
+	# Icônes de la barre des tâches (elles font la même chose)
+	$Screen/Taskbar/Apps/btnMessage.pressed.connect(messageClicked.emit)
+	$Screen/Taskbar/Apps/btnStream.pressed.connect(streamClicked.emit)
+	$Screen/Taskbar/Apps/btnTraining.pressed.connect(trainingClicked.emit)
+	$Screen/Taskbar/Apps/btnAppearance.pressed.connect(appearanceClicked.emit)
+	$Screen/Taskbar/Apps/btnMail.pressed.connect(mailClicked.emit)
+
+	# La jauge : on replace le curseur si sa taille change
 	gaugeClip.resized.connect(_placeCursor)
 	_placeCursor()
 	refresh()

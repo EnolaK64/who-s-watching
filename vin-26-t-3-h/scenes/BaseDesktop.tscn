@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dwdmag8scweb7" path="res://content/scene_assets/Desktop/trainingIcon.png" id="7_training"]
 [ext_resource type="Texture2D" uid="uid://dvvq8708r5vae" path="res://content/scene_assets/Desktop/appearanceIcon.png" id="8_appearance"]
 [ext_resource type="Texture2D" uid="uid://cbjbd1enclqky" path="res://content/scene_assets/Desktop/mailIcon.png" id="9_mail"]
+[ext_resource type="PackedScene" path="res://scenes/HomeScreen.tscn" id="10_home"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_label"]
 bg_color = Color(0.36, 0.88, 0.9, 1)
@@ -344,128 +345,12 @@ offset_right = -5.0
 offset_bottom = -4.0
 mouse_filter = 2
 
-[node name="Home" type="Control" parent="Screen/AppArea" unique_id=1630005208]
+[node name="Home" parent="Screen/AppArea" instance=ExtResource("10_home")]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
 offset_left = 20.0
 offset_top = 20.0
 offset_right = -20.0
 offset_bottom = -20.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="MessageApp" type="VBoxContainer" parent="Screen/AppArea/Home" unique_id=2072786596]
-custom_minimum_size = Vector2(150, 0)
-layout_mode = 0
-offset_right = 150.0
-offset_bottom = 150.0
-mouse_filter = 2
-
-[node name="btnMessage" type="TextureButton" parent="Screen/AppArea/Home/MessageApp" unique_id=879142917]
-custom_minimum_size = Vector2(150, 110)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-texture_normal = ExtResource("5_msg")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Screen/AppArea/Home/MessageApp" unique_id=84997973]
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Message"
-horizontal_alignment = 1
-
-[node name="StreamApp" type="VBoxContainer" parent="Screen/AppArea/Home" unique_id=639766365]
-custom_minimum_size = Vector2(150, 0)
-layout_mode = 0
-offset_left = 186.0
-offset_right = 336.0
-offset_bottom = 150.0
-mouse_filter = 2
-
-[node name="btnStream" type="TextureButton" parent="Screen/AppArea/Home/StreamApp" unique_id=2078034159]
-custom_minimum_size = Vector2(150, 110)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-texture_normal = ExtResource("6_stream")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Screen/AppArea/Home/StreamApp" unique_id=2123260130]
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Stream"
-horizontal_alignment = 1
-
-[node name="TrainingApp" type="VBoxContainer" parent="Screen/AppArea/Home" unique_id=100441318]
-custom_minimum_size = Vector2(150, 0)
-layout_mode = 0
-offset_left = 382.0
-offset_right = 532.0
-offset_bottom = 150.0
-mouse_filter = 2
-
-[node name="btnTraining" type="TextureButton" parent="Screen/AppArea/Home/TrainingApp" unique_id=82625318]
-custom_minimum_size = Vector2(150, 110)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-texture_normal = ExtResource("7_training")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Screen/AppArea/Home/TrainingApp" unique_id=39508618]
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Formation"
-horizontal_alignment = 1
-
-[node name="AppearanceApp" type="VBoxContainer" parent="Screen/AppArea/Home" unique_id=1062723327]
-custom_minimum_size = Vector2(150, 0)
-layout_mode = 0
-offset_left = 589.0
-offset_right = 739.0
-offset_bottom = 150.0
-mouse_filter = 2
-
-[node name="btnAppearance" type="TextureButton" parent="Screen/AppArea/Home/AppearanceApp" unique_id=459157848]
-custom_minimum_size = Vector2(150, 110)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-texture_normal = ExtResource("8_appearance")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Screen/AppArea/Home/AppearanceApp" unique_id=1629001677]
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Apparence"
-horizontal_alignment = 1
-
-[node name="MailApp" type="VBoxContainer" parent="Screen/AppArea/Home" unique_id=938868914]
-layout_mode = 0
-offset_left = 801.0
-offset_top = 2.0079956
-offset_right = 951.0
-offset_bottom = 166.008
-mouse_filter = 2
-theme_override_constants/separation = 25
-
-[node name="btnMail" type="TextureButton" parent="Screen/AppArea/Home/MailApp" unique_id=299762333]
-custom_minimum_size = Vector2(150, 90)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-texture_normal = ExtResource("9_mail")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="Screen/AppArea/Home/MailApp" unique_id=1687017568]
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Mail"
-horizontal_alignment = 1
 
 [node name="Taskbar" type="Panel" parent="Screen" unique_id=1218937320]
 layout_mode = 1

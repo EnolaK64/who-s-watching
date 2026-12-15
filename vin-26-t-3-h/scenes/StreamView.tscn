@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://iqy1ju4orpjm"]
 
 [ext_resource type="Script" uid="uid://dkrtbdfv0mhr7" path="res://scripts/classes/graphics/StreamView.gd" id="1_stream"]
+[ext_resource type="Script" path="res://scripts/classes/graphics/FakeStreamer.gd" id="2_fake"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_bg"]
 bg_color = Color(0.36, 0.16, 0.77, 1)
@@ -74,22 +75,23 @@ anchor_bottom = 1.0
 offset_left = 24.0
 offset_top = 16.0
 offset_right = -24.0
-offset_bottom = -24.0
+offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 8
 
 [node name="Title" type="Label" parent="SubjectPanel" unique_id=1083919594]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 36
-text = "Choisis un sujet"
+theme_override_font_sizes/font_size = 26
+text = "Choisis le sujet de ton stream"
 
-[node name="SubjectList" type="HBoxContainer" parent="SubjectPanel" unique_id=2087375936]
+[node name="SubjectList" type="GridContainer" parent="SubjectPanel" unique_id=2087375936]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 40
-alignment = 1
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 8
+columns = 4
 
 [node name="LivePanel" type="VBoxContainer" parent="." unique_id=1707257674]
 visible = false
@@ -147,6 +149,12 @@ theme_override_font_sizes/font_size = 28
 text = "Caméra non disponible"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="FakeStreamer" type="Control" parent="LivePanel/Screens/Camera"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_fake")
 
 [node name="ChatPanel" type="PanelContainer" parent="LivePanel/Screens" unique_id=684047797]
 clip_contents = true

@@ -1,7 +1,7 @@
 extends Control
 
 @onready var subjectPanel : VBoxContainer = $SubjectPanel
-@onready var subjectList : HBoxContainer = $SubjectPanel/SubjectList
+@onready var subjectList : GridContainer = $SubjectPanel/SubjectList
 @onready var livePanel : VBoxContainer = $LivePanel
 @onready var subjectLabel : Label = $LivePanel/Header/SubjectLabel
 @onready var viewersLabel : Label = $LivePanel/Header/ViewersLabel
@@ -13,10 +13,12 @@ extends Control
 @onready var radicalizedLabel : Label = $ResultOverlay/ResultPanel/VBoxContainer/RadicalizedLabel
 @onready var sensitizedLabel : Label = $ResultOverlay/ResultPanel/VBoxContainer/SensitizedLabel
 @onready var donationsLabel : Label = $ResultOverlay/ResultPanel/VBoxContainer/DonationsLabel
+@onready var recapTitle : Label = $ResultOverlay/ResultPanel/VBoxContainer/RecapTitle
 @onready var endButton : Button = $ResultOverlay/ResultPanel/VBoxContainer/EndButton
 @onready var chatTimer : Timer = $ChatTimer
 @onready var cameraRect : TextureRect = $LivePanel/Screens/Camera/CameraRect
 @onready var cameraLabel : Label = $LivePanel/Screens/Camera/CameraLabel
+@onready var fakeStreamer : Control = $LivePanel/Screens/Camera/FakeStreamer
 
 signal subjectChosen(stream)
 signal streamFinished
@@ -40,12 +42,33 @@ const CARD_COLOR : Color = Color(0.29, 0.2, 0.55, 1)
 const CARD_HOVER_COLOR : Color = Color(0.4, 0.28, 0.7, 1)
 const TEXT_COLOR : Color = Color(1, 1, 1, 1)
 const DONATION_COLOR : Color = Color(0.23, 0.77, 0.78, 1)
-const CARD_MARGIN : float = 20.0
-const CARD_FONT_SIZE : int = 34
+const CARD_MARGIN : float = 6.0
+const CARD_FONT_SIZE : int = 16
+const CARD_INFO_FONT_SIZE : int = 14
+const HEADER_FONT_SIZE : int = 18
+const CARD_BORDER : int = 3
+const MUTED_COLOR : Color = Color(1, 1, 1, 0.75)
+
+# Grille de choix : une ligne par direction, une colonne par type de sujet
+const ROW_ORIENTATIONS : Array[Enums.Orientation] = [Enums.Orientation.RADICALIZE, Enums.Orientation.NEUTRAL, Enums.Orientation.SENSITIZE]
+const COLUMN_TYPES : Array[String] = ["IMPACT", "FOLLOWERS", "MONEY"]
+const TYPE_NAMES : Dictionary = {"IMPACT": "Impact fort", "FOLLOWERS": "Abonnés", "MONEY": "Argent"}
+const ORIENTATION_NAMES : Dictionary = {
+	Enums.Orientation.RADICALIZE: "Radicalise",
+	Enums.Orientation.NEUTRAL: "Neutre",
+	Enums.Orientation.SENSITIZE: "Sensibilise",
+}
+const ORIENTATION_COLORS : Dictionary = {
+	Enums.Orientation.RADICALIZE: Color(1, 0.66, 0, 1),
+	Enums.Orientation.NEUTRAL: Color(0.75, 0.75, 0.8, 1),
+	Enums.Orientation.SENSITIZE: Color(0.86, 0, 1, 1),
+}
 const CHAT_FONT_SIZE : int = 22
 
 var m_subjects : Array = []
 var m_loader : FileLoader = null
+var m_player : Player = null
+var m_community : Community = null
 var m_stream = null
 var m_result = null
 var m_lineCount : int = 0
@@ -55,9 +78,11 @@ var m_cameraFeed : CameraFeed = null
 var m_cameraDatatype : int = -1
 
 
-func setup(subjects : Array, loader : FileLoader) -> void:
+func setup(subjects : Array, loader : FileLoader, player : Player, community : Community) -> void:
 	m_subjects = subjects
 	m_loader = loader
+	m_player = player
+	m_community = community
 
 
 func _ready() -> void:
@@ -73,43 +98,104 @@ func _ready() -> void:
 func showSubjects() -> void:
 	for child in subjectList.get_children():
 		child.queue_free()
+	# Ligne d'en-tête : une case vide puis le nom de chaque type
+	subjectList.add_child(Control.new())
+	for type : String in COLUMN_TYPES:
+		subjectList.add_child(_makeHeader(TYPE_NAMES[type], TEXT_COLOR, HORIZONTAL_ALIGNMENT_CENTER))
+	for orientation : Enums.Orientation in ROW_ORIENTATIONS:
+		subjectList.add_child(_makeHeader(ORIENTATION_NAMES[orientation], ORIENTATION_COLORS[orientation], HORIZONTAL_ALIGNMENT_LEFT))
+		for type : String in COLUMN_TYPES:
+			var stream = _findSubject(orientation, type)
+			if stream == null:
+				subjectList.add_child(Control.new())
+			else:
+				subjectList.add_child(_makeSubjectCard(stream))
+
+
+func _findSubject(orientation : Enums.Orientation, type : String):
 	for stream in m_subjects:
-		subjectList.add_child(_makeSubjectCard(stream))
+		if stream.getOrientation() == orientation and stream.getType() == type:
+			return stream
+	return null
+
+
+func _makeHeader(text : String, color : Color, alignment : HorizontalAlignment) -> Label:
+	var header := Label.new()
+	header.text = text
+	header.horizontal_alignment = alignment
+	header.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	header.add_theme_font_size_override("font_size", HEADER_FONT_SIZE)
+	header.add_theme_color_override("font_color", color)
+	return header
 
 
 func _makeSubjectCard(stream) -> Button:
+	var color : Color = ORIENTATION_COLORS[stream.getOrientation()]
 	var card := Button.new()
-	card.custom_minimum_size = Vector2(220, 0)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	card.focus_mode = Control.FOCUS_NONE
-	card.add_theme_stylebox_override("normal", _makeCardStyle(CARD_COLOR))
-	card.add_theme_stylebox_override("hover", _makeCardStyle(CARD_HOVER_COLOR))
-	card.add_theme_stylebox_override("pressed", _makeCardStyle(CARD_HOVER_COLOR))
+	card.tooltip_text = stream.getDescription()
+	card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	card.clip_contents = true
+	card.add_theme_stylebox_override("normal", _makeCardStyle(CARD_COLOR, color))
+	card.add_theme_stylebox_override("hover", _makeCardStyle(CARD_HOVER_COLOR, color))
+	card.add_theme_stylebox_override("pressed", _makeCardStyle(CARD_HOVER_COLOR, color))
+	card.disabled = m_player != null and m_player.getTime() < stream.getTimeUsed()
 	card.pressed.connect(_onSubjectPressed.bind(stream))
 
-	var title := Label.new()
-	title.text = stream.getSubject()
-	title.set_anchors_preset(Control.PRESET_FULL_RECT)
-	title.offset_left = CARD_MARGIN
-	title.offset_top = CARD_MARGIN
-	title.offset_right = -CARD_MARGIN
-	title.offset_bottom = -CARD_MARGIN
-	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", CARD_FONT_SIZE)
-	title.add_theme_color_override("font_color", TEXT_COLOR)
-	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	card.add_child(title)
+	var content := VBoxContainer.new()
+	content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, CARD_MARGIN)
+	content.alignment = BoxContainer.ALIGNMENT_CENTER
+	content.add_theme_constant_override("separation", 0)
+	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(content)
 
+	var title := _makeCardLabel(stream.getSubject(), CARD_FONT_SIZE, TEXT_COLOR)
+	content.add_child(title)
+	content.add_child(_makeCardLabel(getGainsText(stream, _previewOf(stream), true), CARD_INFO_FONT_SIZE, MUTED_COLOR))
 	return card
 
 
-func _makeCardStyle(color : Color) -> StyleBoxFlat:
+func _makeCardLabel(text : String, fontSize : int, color : Color) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", fontSize)
+	label.add_theme_color_override("font_color", color)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return label
+
+
+func _previewOf(stream):
+	if m_player == null or m_community == null:
+		return null
+	return stream.preview(m_player, m_community)
+
+
+# Texte des gains : prévus (avant le stream, avec ≈) ou obtenus (après)
+static func getGainsText(stream, result, isPreview : bool) -> String:
+	var effects : Array[String] = []
+	var money : String = ""
+	if result != null:
+		var moved : int = result.getMovedViewers()
+		if moved > 0:
+			effects.append("+%d radicalisés" % moved)
+		elif moved < 0:
+			effects.append("+%d sensibilisés" % -moved)
+		effects.append("%+d abonnés" % result.getFollowersChange())
+		money = "%.2f € · " % result.getDonations()
+	var prefix : String = "≈ " if isPreview else ""
+	return "%s%s\n%s%d h" % [prefix, " · ".join(effects), money, stream.getDuration()]
+
+
+func _makeCardStyle(color : Color, borderColor : Color = Color.TRANSPARENT) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = color
-	style.set_corner_radius_all(16)
+	style.border_color = borderColor
+	style.set_border_width_all(CARD_BORDER)
+	style.set_corner_radius_all(12)
 	return style
 
 
@@ -125,8 +211,10 @@ func startLive(stream, result, viewers : int = 0) -> void:
 	m_donationLinesLeft = DONATION_LINES
 	subjectPanel.visible = false
 	livePanel.visible = true
-	subjectLabel.text = "EN DIRECT : " + stream.getSubject()
+	subjectLabel.text = "EN DIRECT : %s (%s)" % [stream.getSubject(), ORIENTATION_NAMES[stream.getOrientation()]]
 	viewersLabel.text = "spectateurs : %d" % viewers
+	# Le faux streamer est affiché tant que la vraie caméra n'envoie pas d'image
+	_showFakeStreamer()
 	_startCamera()
 	chatTimer.start()
 
@@ -180,9 +268,6 @@ func _startCamera(retriesLeft : int = CAMERA_RETRIES) -> void:
 	mainTexture.which_feed = CameraServer.FEED_RGBA_IMAGE
 	cameraRect.texture = mainTexture
 	cameraRect.material = null
-	cameraRect.visible = false
-	cameraLabel.text = "Connexion à la caméra..."
-	cameraLabel.visible = true
 	m_cameraDatatype = -1
 
 
@@ -198,11 +283,17 @@ func _process(_delta : float) -> void:
 	elif datatype == CameraFeed.FEED_RGB:
 		cameraRect.material = null
 	else:
-		cameraRect.visible = false
-		cameraLabel.visible = true
+		_showFakeStreamer()
 		return
 	cameraRect.visible = true
 	cameraLabel.visible = false
+	fakeStreamer.visible = false
+
+
+func _showFakeStreamer() -> void:
+	cameraRect.visible = false
+	cameraLabel.visible = false
+	fakeStreamer.visible = true
 
 
 func _makeYCbCrMaterial() -> ShaderMaterial:
@@ -235,6 +326,10 @@ func showResult(result) -> void:
 	radicalizedLabel.text = "Abonnés radicalisés : %d" % max(0, moved)
 	sensitizedLabel.text = "Abonnés sensibilisés : %d" % max(0, -moved)
 	donationsLabel.text = "Dons reçus : %.2f €" % result.getDonations()
+	recapTitle.text = "%s\n%s" % [m_stream.getSubject(), ORIENTATION_NAMES[m_stream.getOrientation()]]
+	recapTitle.add_theme_color_override("font_color", ORIENTATION_COLORS[m_stream.getOrientation()])
+	recapTitle.add_theme_font_size_override("font_size", 28)
+	recapTitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	resultOverlay.visible = true
 
 

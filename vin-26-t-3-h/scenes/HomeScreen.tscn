@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/classes/graphics/HomeScreen.gd" id="1_home"]
+[ext_resource type="Texture2D" uid="uid://bffxjii1farro" path="res://content/scene_assets/Desktop/messageIcon.png" id="2_msg"]
+[ext_resource type="Texture2D" uid="uid://b4ougu1tblnas" path="res://content/scene_assets/Desktop/streamIcon.png" id="3_stream"]
+[ext_resource type="Texture2D" uid="uid://dwdmag8scweb7" path="res://content/scene_assets/Desktop/trainingIcon.png" id="4_training"]
+[ext_resource type="Texture2D" uid="uid://dvvq8708r5vae" path="res://content/scene_assets/Desktop/appearanceIcon.png" id="5_appearance"]
+[ext_resource type="Texture2D" uid="uid://cbjbd1enclqky" path="res://content/scene_assets/Desktop/mailIcon.png" id="6_mail"]
+
+[node name="HomeScreen" type="Control" unique_id=1630005208]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_home")
+
+[node name="MessageApp" type="VBoxContainer" parent="." unique_id=2072786596]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 150.0
+mouse_filter = 2
+
+[node name="btnMessage" type="TextureButton" parent="MessageApp" unique_id=879142917]
+custom_minimum_size = Vector2(150, 110)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("2_msg")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MessageApp" unique_id=84997973]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Message"
+horizontal_alignment = 1
+
+[node name="StreamApp" type="VBoxContainer" parent="." unique_id=639766365]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 0
+offset_left = 186.0
+offset_right = 336.0
+offset_bottom = 150.0
+mouse_filter = 2
+
+[node name="btnStream" type="TextureButton" parent="StreamApp" unique_id=2078034159]
+custom_minimum_size = Vector2(150, 110)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_stream")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="StreamApp" unique_id=2123260130]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Stream"
+horizontal_alignment = 1
+
+[node name="TrainingApp" type="VBoxContainer" parent="." unique_id=100441318]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 0
+offset_left = 382.0
+offset_right = 532.0
+offset_bottom = 150.0
+mouse_filter = 2
+
+[node name="btnTraining" type="TextureButton" parent="TrainingApp" unique_id=82625318]
+custom_minimum_size = Vector2(150, 110)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_training")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="TrainingApp" unique_id=39508618]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Formation"
+horizontal_alignment = 1
+
+[node name="AppearanceApp" type="VBoxContainer" parent="." unique_id=1062723327]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 0
+offset_left = 589.0
+offset_right = 739.0
+offset_bottom = 150.0
+mouse_filter = 2
+
+[node name="btnAppearance" type="TextureButton" parent="AppearanceApp" unique_id=459157848]
+custom_minimum_size = Vector2(150, 110)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_appearance")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="AppearanceApp" unique_id=1629001677]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Apparence"
+horizontal_alignment = 1
+
+[node name="MailApp" type="VBoxContainer" parent="." unique_id=938868914]
+layout_mode = 0
+offset_left = 801.0
+offset_top = 2.0079956
+offset_right = 951.0
+offset_bottom = 166.008
+mouse_filter = 2
+theme_override_constants/separation = 25
+
+[node name="btnMail" type="TextureButton" parent="MailApp" unique_id=299762333]
+custom_minimum_size = Vector2(150, 90)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_mail")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MailApp" unique_id=1687017568]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Mail"
+horizontal_alignment = 1
