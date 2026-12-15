@@ -76,6 +76,7 @@ var m_donationsLeft : float = 0.0
 var m_donationLinesLeft : int = 0
 var m_cameraFeed : CameraFeed = null
 var m_cameraDatatype : int = -1
+var m_cameraHasFrame : bool = false   # vrai dès que la caméra a envoyé une vraie image
 
 
 func setup(subjects : Array, loader : FileLoader, player : Player, community : Community) -> void:
@@ -261,7 +262,16 @@ func _startCamera(retriesLeft : int = CAMERA_RETRIES) -> void:
 		return
 
 	m_cameraFeed = CameraServer.get_feed(0)
+	# Sous Linux, il faut choisir un format avant d'allumer la caméra, sinon elle ne démarre pas
+	_chooseCameraFormat(m_cameraFeed)
 	m_cameraFeed.feed_is_active = true
+	if not m_cameraFeed.feed_is_active:
+		# La caméra n'a pas pu s'allumer : on garde le faux streamer
+		m_cameraFeed = null
+		return
+	# On n'affiche la caméra qu'une fois qu'une vraie image est arrivée
+	m_cameraHasFrame = false
+	m_cameraFeed.frame_changed.connect(_onCameraFrame, CONNECT_DEFERRED | CONNECT_ONE_SHOT)
 
 	var mainTexture := CameraTexture.new()
 	mainTexture.camera_feed_id = m_cameraFeed.get_id()
@@ -271,8 +281,40 @@ func _startCamera(retriesLeft : int = CAMERA_RETRIES) -> void:
 	m_cameraDatatype = -1
 
 
+# Choisit le format de la caméra : de préférence YUYV (converti en RGB par Godot),
+# sinon MJPEG, en évitant les images trop grandes. Sans format, on ne fait rien (macOS).
+func _chooseCameraFormat(feed : CameraFeed) -> void:
+	var formats : Array = feed.formats
+	if formats.is_empty():
+		return
+	var bestIndex : int = 0
+	var bestScore : int = -1
+	for i in formats.size():
+		var format : Dictionary = formats[i]
+		var formatName : String = str(format.get("format", "")).to_upper()
+		var width : int = int(format.get("width", 0))
+		var score : int = 0
+		if formatName.contains("YUYV") or formatName.contains("YUV"):
+			score = 2
+		elif formatName.contains("JPEG") or formatName.contains("MJPG"):
+			score = 1
+		else:
+			continue
+		if width > 1280:
+			continue
+		score = score * 10000 + width
+		if score > bestScore:
+			bestScore = score
+			bestIndex = i
+	feed.set_format(bestIndex, {})
+
+
+func _onCameraFrame() -> void:
+	m_cameraHasFrame = true
+
+
 func _process(_delta : float) -> void:
-	if m_cameraFeed == null:
+	if m_cameraFeed == null or not m_cameraHasFrame:
 		return
 	var datatype : int = m_cameraFeed.get_datatype()
 	if datatype == m_cameraDatatype:
