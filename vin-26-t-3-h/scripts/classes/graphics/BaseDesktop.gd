@@ -71,6 +71,8 @@ func _ready() -> void:
 	gaugeClip.resized.connect(_placeCursor)
 	_placeCursor()
 	refresh()
+	add_child(SceneLoader.openEndMenu())
+
 
 
 func setDay(day : int) -> void:

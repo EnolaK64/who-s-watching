@@ -8,6 +8,8 @@ func getMainMenuScene() :
 	return mainMenuScene
 
 
+
+
 # La créations des autres scenes
 # Ajoutez ici les scenes qui n'ont pas besoin de garde un état / qui peuvent être instancier plusieurs fois
 static func getStreamView(subjects : Array, loader : FileLoader, player : Player, community : Community) :
@@ -16,6 +18,12 @@ static func getStreamView(subjects : Array, loader : FileLoader, player : Player
 	return streamView
 
 
+
+static func openEndMenu() : 
+	var endMenu = preload("res://scenes/EndMenuScene.tscn").instantiate()
+	return endMenu
+	
+	
 static func getBaseDesktop(player : Player, community : Community, day : int, maxDays : int) :
 	var baseDesktop = preload("res://scenes/BaseDesktop.tscn").instantiate()
 	baseDesktop.setup(player, community, day, maxDays)

@@ -260,3 +260,7 @@ func openTraining() -> void:
 	)
 
 	view.showTrainings(trainings, m_player.getMoney(), m_player.getTime())
+
+
+func getCommunity():
+	return m_community
