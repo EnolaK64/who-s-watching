@@ -1,7 +1,6 @@
-[gd_scene format=3 uid="uid://ykuye6xpeq2f"]
+[gd_scene format=3 uid="uid://bklv02xfudqvl"]
 
 [ext_resource type="Script" path="res://scripts/classes/graphics/EndMenuScene.gd" id="1_wfns0"]
-[ext_resource type="Texture2D" path="res://content/scene_assets/EndMenu/arrowRight.png" id="2_ckmov"]
 [ext_resource type="Texture2D" uid="uid://c3pj8crj82fja" path="res://content/scene_assets/EndMenu/background.png" id="2_knyn4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ieo0w"]
@@ -150,11 +149,6 @@ offset_right = 50.270813
 offset_bottom = 42.098755
 grow_horizontal = 0
 grow_vertical = 0
-texture_normal = ExtResource("2_ckmov")
-texture_pressed = ExtResource("2_ckmov")
-texture_hover = ExtResource("2_ckmov")
-texture_disabled = ExtResource("2_ckmov")
-texture_focused = ExtResource("2_ckmov")
 ignore_texture_size = true
 stretch_mode = 4
 
