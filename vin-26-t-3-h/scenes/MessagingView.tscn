@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://dffdkhmff2kro"]
+
+[ext_resource type="Script" uid="uid://bafmfjiik4seg" path="res://scripts/classes/graphics/MessagingView.gd" id="1_msgview"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_sidebar"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.22, 0.12, 0.48, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.36, 0.88, 0.9, 0.7)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_chatPanel"]
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+bg_color = Color(0.21960784, 0.12156863, 0.47843137, 0.8509804)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.36078432, 0.8784314, 0.9019608, 0.7019608)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_incomingBubble"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.3, 0.22, 0.56, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_replyBubble"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.14, 0.48, 0.56, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_feedbackBox"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.12, 0.08, 0.28, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.75, 0.25, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MessagingView" type="Control" unique_id=982663665]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_msgview")
+
+[node name="RootMargin" type="MarginContainer" parent="." unique_id=585673587]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="MainLayout" type="VBoxContainer" parent="RootMargin" unique_id=1958961321]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="RootMargin/MainLayout" unique_id=136249201]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="RootMargin/MainLayout/Header" unique_id=890765275]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Messages privés"
+
+[node name="CostLabel" type="Label" parent="RootMargin/MainLayout/Header" unique_id=491813404]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36, 0.88, 0.9, 1)
+theme_override_font_sizes/font_size = 16
+text = "Coût : 1 h / réponse"
+
+[node name="CloseButton" type="Button" parent="RootMargin/MainLayout/Header" unique_id=1052980181]
+custom_minimum_size = Vector2(90, 32)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Fermer"
+
+[node name="Body" type="HBoxContainer" parent="RootMargin/MainLayout" unique_id=592673128]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="ContactPanel" type="PanelContainer" parent="RootMargin/MainLayout/Body" unique_id=1717200101]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_sidebar")
+
+[node name="ContactScroll" type="ScrollContainer" parent="RootMargin/MainLayout/Body/ContactPanel" unique_id=751223993]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="ContactList" type="VBoxContainer" parent="RootMargin/MainLayout/Body/ContactPanel/ContactScroll" unique_id=1671337795]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="ChatPanel" type="PanelContainer" parent="RootMargin/MainLayout/Body" unique_id=1157513829]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBox_chatPanel")
+
+[node name="ChatLayout" type="VBoxContainer" parent="RootMargin/MainLayout/Body/ChatPanel" unique_id=59148389]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SenderLabel" type="Label" parent="RootMargin/MainLayout/Body/ChatPanel/ChatLayout" unique_id=1662659634]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36, 0.88, 0.9, 1)
+theme_override_font_sizes/font_size = 20
+text = "Sélectionne une conversation"
+
+[node name="MessageScroll" type="ScrollContainer" parent="RootMargin/MainLayout/Body/ChatPanel/ChatLayout" unique_id=954599631]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="MessagesBox" type="VBoxContainer" parent="RootMargin/MainLayout/Body/ChatPanel/ChatLayout/MessageScroll" unique_id=1611734403]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="IncomingBubble" type="PanelContainer" parent="RootMargin/MainLayout/Body/ChatPanel/ChatLayout/MessageScroll/MessagesBox" unique_id=1394581928]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_incomingBubble")
+
+[node name="IncomingText" type="Label" parent="RootMargin/MainLayout/Body/ChatPanel/ChatLayout/MessageScroll/MessagesBox/IncomingBubble" unique_id=1254872424]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "..."
+autowrap_mode = 3
+
+[node name="ReplyBubble" type="PanelContainer" parent="RootMargin/MainLayout/Body/ChatPanel/ChatLayout/MessageScroll/MessagesBox" unique_id=1760927828]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_replyBubble")
+
+[node name="ReplyText" type="Label" parent="RootMargin/MainLayout/Body/ChatPanel/ChatLayout/MessageScroll/MessagesBox/ReplyBubble" unique_id=1794937575]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="FeedbackBox" type="PanelContainer" parent="RootMargin/MainLayout/Body/ChatPanel/ChatLayout/MessageScroll/MessagesBox" unique_id=591581988]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_feedbackBox")
+
+[node name="FeedbackText" type="Label" parent="RootMargin/MainLayout/Body/ChatPanel/ChatLayout/MessageScroll/MessagesBox/FeedbackBox" unique_id=1374140966]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.55, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="StatusLabel" type="Label" parent="RootMargin/MainLayout/Body/ChatPanel/ChatLayout" unique_id=651896558]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.45, 1)
+theme_override_font_sizes/font_size = 14
+text = "Pas assez de temps disponible pour répondre aujourd'hui."
+
+[node name="ResponsesBox" type="VBoxContainer" parent="RootMargin/MainLayout/Body/ChatPanel/ChatLayout" unique_id=1504386490]
+layout_mode = 2
+theme_override_constants/separation = 8

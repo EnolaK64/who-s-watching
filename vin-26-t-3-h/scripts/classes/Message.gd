@@ -41,6 +41,14 @@ func getResponses() -> Array[Response]:
 	return m_responses
 
 
+func getChosenResponseIndex() -> int:
+	return m_chosenResponse
+
+
+func isAnswered() -> bool:
+	return m_chosenResponse >= 0
+
+
 func getTimeUsed() -> float:
 	return snappedf(BASE_TIME * m_timeMultiplier, 0.05)
 
