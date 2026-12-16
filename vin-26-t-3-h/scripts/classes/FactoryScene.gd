@@ -1,11 +1,23 @@
 extends Node
 
+
+var rootNode := preload("res://scenes/BasePopup.tscn").instantiate()
+
+func _ready() -> void:
+	rootNode.z_index = 100
+	get_tree().current_scene.add_child(rootNode)
+
 # Les menus
 var mainMenuScene = preload("res://scenes/MainMenuScene.tscn").instantiate()
 # Le setup des menus
 # Ajoutez ici les scenes qui doivent être instancier qu'une seule fois
 func getMainMenuScene() :
 	return mainMenuScene
+
+func openEndMenu() -> void:
+	rootNode.removeChildren()
+	var endMenuScene = preload("res://scenes/EndMenuScene.tscn").instantiate()
+	rootNode.addNode(endMenuScene)
 
 
 # La créations des autres scenes

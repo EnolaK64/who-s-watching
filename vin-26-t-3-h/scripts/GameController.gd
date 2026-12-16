@@ -3,7 +3,7 @@ extends Node
 const HOURS_PER_DAY : int = 8
 const START_MONEY : float = 100.0
 const START_VIEWERS : int = 100
-const MAX_DAYS : int = 7
+const MAX_DAYS : int = 2
 const GAME_OVER_RATE : float = 0.5
 const MESSAGES_PER_DAY : int = 4
 const MAILS_PER_DAY : int = 3
@@ -41,10 +41,6 @@ func _ready() -> void:
 	m_desktop.homeClicked.connect(_onHomeClicked)
 	m_desktop.pauseClicked.connect(openPauseMenu)
 	m_desktop.powerClicked.connect(_onPowerClicked)
-	m_desktop.messageClicked.connect(
-		func() -> void:
-			print("TODO : ouvrir les messages"),
-	)
 	m_desktop.trainingClicked.connect(openTraining)
 	m_desktop.appearanceClicked.connect(openAppearance)
 	m_desktop.messageClicked.connect(openMessages)
@@ -82,10 +78,14 @@ func endDay() -> void:
 	)
 	if checkGameOver():
 		print("GAME OVER") # TODO : écran de fin
+		SceneLoader.openEndMenu()
+		
+		
 		return
 	m_day += 1
 	if m_day > MAX_DAYS:
 		print("Fin de la partie") # TODO : écran de fin
+		SceneLoader.openEndMenu()
 		return
 	startDay()
 
@@ -210,6 +210,48 @@ func resume() -> void:
 	m_desktop.visible = true
 
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and m_desktop.visible and m_pauseMenu == null:
+		get_viewport().set_input_as_handled()
+		openPauseMenu()
+
+
+func openPauseMenu() -> void:
+	if m_pauseMenu != null:
+		return
+	get_tree().paused = true
+	m_pauseMenu = SceneLoader.getPauseMenu(true)
+	m_pauseMenu.resumeRequested.connect(_onPauseResume)
+	m_pauseMenu.restartRequested.connect(_onPauseRestart)
+	m_pauseMenu.quitRequested.connect(_onPauseQuit)
+	get_tree().root.add_child(m_pauseMenu)
+
+
+func _onPauseResume() -> void:
+	get_tree().paused = false
+	if m_pauseMenu != null:
+		m_pauseMenu.queue_free()
+		m_pauseMenu = null
+
+
+func _onPauseRestart() -> void:
+	_onPauseResume()
+	remove_from_group("game")
+	if m_desktop != null:
+		m_desktop.queue_free()
+		m_desktop = null
+	var newGame := Node.new()
+	newGame.name = "Game"
+	newGame.set_script(load("res://scripts/GameController.gd"))
+	get_tree().root.add_child(newGame)
+	queue_free()
+
+
+func _onPauseQuit() -> void:
+	get_tree().paused = false
+	get_tree().quit()
+
+
 func openTraining() -> void:
 	if m_desktop.hasOpenedApp():
 		return
@@ -257,43 +299,7 @@ func openTraining() -> void:
 	)
 
 	view.showTrainings(trainings, m_player.getMoney(), m_player.getTime())
-func _input(event : InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and m_desktop.visible and m_pauseMenu == null:
-		get_viewport().set_input_as_handled()
-		openPauseMenu()
 
 
-func openPauseMenu() -> void:
-	if m_pauseMenu != null:
-		return
-	get_tree().paused = true
-	m_pauseMenu = SceneLoader.getPauseMenu(true)
-	m_pauseMenu.resumeRequested.connect(_onPauseResume)
-	m_pauseMenu.restartRequested.connect(_onPauseRestart)
-	m_pauseMenu.quitRequested.connect(_onPauseQuit)
-	get_tree().root.add_child(m_pauseMenu)
-
-
-func _onPauseResume() -> void:
-	get_tree().paused = false
-	if m_pauseMenu != null:
-		m_pauseMenu.queue_free()
-		m_pauseMenu = null
-
-
-func _onPauseRestart() -> void:
-	_onPauseResume()
-	remove_from_group("game")
-	if m_desktop != null:
-		m_desktop.queue_free()
-		m_desktop = null
-	var newGame := Node.new()
-	newGame.name = "Game"
-	newGame.set_script(load("res://scripts/GameController.gd"))
-	get_tree().root.add_child(newGame)
-	queue_free()
-
-
-func _onPauseQuit() -> void:
-	get_tree().paused = false
-	get_tree().quit()
+func getCommunity():
+	return m_community

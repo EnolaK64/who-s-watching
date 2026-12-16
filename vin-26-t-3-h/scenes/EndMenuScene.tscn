@@ -1,37 +1,73 @@
-[gd_scene format=3 uid="uid://ykuye6xpeq2f"]
+[gd_scene format=3 uid="uid://bklv02xfudqvl"]
 
-[ext_resource type="Script" path="res://scripts/classes/graphics/EndMenuScene.gd" id="1_wfns0"]
-[ext_resource type="Texture2D" path="res://content/scene_assets/EndMenu/arrowRight.png" id="2_ckmov"]
-[ext_resource type="Texture2D" uid="uid://c3pj8crj82fja" path="res://content/scene_assets/EndMenu/background.png" id="2_knyn4"]
+[ext_resource type="Script" uid="uid://o3ynnvwdjtcg" path="res://scripts/classes/graphics/EndMenuScene.gd" id="1_wfns0"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ieo0w"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0.36078432, 0.88235295, 0.9019608, 1)
-corner_radius_top_left = 50
-corner_radius_top_right = 50
-corner_radius_bottom_right = 50
-corner_radius_bottom_left = 50
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yqary"]
+bg_color = Color(0.35686275, 0.05490196, 0.6431373, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 
-[sub_resource type="LabelSettings" id="LabelSettings_ckmov"]
-font_size = 23
-font_color = Color(0, 0, 0, 1)
+[sub_resource type="LabelSettings" id="LabelSettings_77a7o"]
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_rim1j"]
+font_size = 20
 
 [sub_resource type="LabelSettings" id="LabelSettings_pwmvq"]
-font_size = 37
+font_size = 30
 
-[node name="EndMenu" type="Control" unique_id=165965687]
+[sub_resource type="StyleBoxFlat" id="StyleBox_gaugeClip"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="Gradient" id="Gradient_gauge"]
+colors = PackedColorArray(0.86, 0, 1, 1, 1, 0.66, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture_gauge"]
+gradient = SubResource("Gradient_gauge")
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_cursor"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_gaugeBorder"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="EndMenu" type="CanvasLayer" unique_id=1638344503]
+script = ExtResource("1_wfns0")
+
+[node name="mouseFilter" type="Control" parent="." unique_id=2132178828]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_wfns0")
+metadata/_edit_use_anchors_ = true
 
-[node name="imgBackground" type="TextureRect" parent="." unique_id=880820198]
+[node name="imgBackground" type="Panel" parent="mouseFilter" unique_id=344398948]
 custom_minimum_size = Vector2(1000, 400)
 layout_mode = 1
 anchors_preset = -1
@@ -41,103 +77,39 @@ anchor_right = 0.9340278
 anchor_bottom = 0.80864197
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_knyn4")
-expand_mode = 1
-
-[node name="MarginContainer" type="MarginContainer" parent="imgBackground" unique_id=947321888]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.003
-anchor_top = 0.2275
-anchor_right = 0.997
-anchor_bottom = 1.01
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
+theme_override_styles/panel = SubResource("StyleBoxFlat_yqary")
 metadata/_edit_use_anchors_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="imgBackground/MarginContainer" unique_id=2097155549]
-layout_mode = 2
-metadata/_edit_use_anchors_ = true
-
-[node name="Panel2" type="PanelContainer" parent="imgBackground/MarginContainer/VBoxContainer" unique_id=636992948]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_ieo0w")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="imgBackground/MarginContainer/VBoxContainer/Panel2" unique_id=778237218]
-layout_mode = 2
-
-[node name="lblTotalFollow" type="Label" parent="imgBackground/MarginContainer/VBoxContainer/Panel2/HBoxContainer" unique_id=1414002681]
-layout_mode = 2
-text = "Nombre total d'abonnés : "
-label_settings = SubResource("LabelSettings_ckmov")
-vertical_alignment = 1
-
-[node name="lblTotalFollowFill" type="Label" parent="imgBackground/MarginContainer/VBoxContainer/Panel2/HBoxContainer" unique_id=277716645]
-layout_mode = 2
-label_settings = SubResource("LabelSettings_ckmov")
-vertical_alignment = 1
-
-[node name="Panel" type="PanelContainer" parent="imgBackground/MarginContainer/VBoxContainer" unique_id=1929480404]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_ieo0w")
-
-[node name="HBoxContainer3" type="HBoxContainer" parent="imgBackground/MarginContainer/VBoxContainer/Panel" unique_id=845833498]
-layout_mode = 2
-
-[node name="lblTotalSensitized" type="Label" parent="imgBackground/MarginContainer/VBoxContainer/Panel/HBoxContainer3" unique_id=1024526919]
-layout_mode = 2
-text = "Nombre total de personnes sensibilisés : "
-label_settings = SubResource("LabelSettings_ckmov")
-vertical_alignment = 1
-
-[node name="lblTotalSensitizedFill" type="Label" parent="imgBackground/MarginContainer/VBoxContainer/Panel/HBoxContainer3" unique_id=615934404]
-layout_mode = 2
-label_settings = SubResource("LabelSettings_ckmov")
-vertical_alignment = 1
-
-[node name="Panel3" type="PanelContainer" parent="imgBackground/MarginContainer/VBoxContainer" unique_id=795356002]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_ieo0w")
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="imgBackground/MarginContainer/VBoxContainer/Panel3" unique_id=1383595947]
-layout_mode = 2
-
-[node name="lblTotalRadicalized" type="Label" parent="imgBackground/MarginContainer/VBoxContainer/Panel3/HBoxContainer2" unique_id=601935596]
-layout_mode = 2
-text = "Nombre total de personnes radicalisés : "
-label_settings = SubResource("LabelSettings_ckmov")
-vertical_alignment = 1
-
-[node name="lblTotalRadicalizedFill" type="Label" parent="imgBackground/MarginContainer/VBoxContainer/Panel3/HBoxContainer2" unique_id=593785384]
-layout_mode = 2
-label_settings = SubResource("LabelSettings_ckmov")
-vertical_alignment = 1
-
-[node name="lblTitle" type="Label" parent="imgBackground" unique_id=2048725075]
+[node name="lblTitle" type="Label" parent="mouseFilter/imgBackground" unique_id=2048725075]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.003
-anchor_top = 0.005000002
-anchor_right = 1.001
-anchor_bottom = 0.175
-offset_right = -6.1035156e-05
+anchor_left = 0.3315
+anchor_right = 0.6685
+anchor_bottom = 0.1275
 grow_horizontal = 2
 text = "Récapitulatif de fin"
-label_settings = SubResource("LabelSettings_pwmvq")
+label_settings = SubResource("LabelSettings_77a7o")
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="btnNext" type="TextureButton" parent="imgBackground" unique_id=1121845016]
+[node name="lblTitle2" type="Label" parent="mouseFilter/imgBackground" unique_id=1820245471]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.262
+anchor_top = 0.0989011
+anchor_right = 0.741
+anchor_bottom = 0.21098901
+grow_horizontal = 2
+text = "Voici l'impact de vos choix sur votre communauté"
+label_settings = SubResource("LabelSettings_rim1j")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="btnNext" type="TextureButton" parent="mouseFilter/imgBackground" unique_id=1121845016]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.8307292
@@ -150,12 +122,168 @@ offset_right = 50.270813
 offset_bottom = 42.098755
 grow_horizontal = 0
 grow_vertical = 0
-texture_normal = ExtResource("2_ckmov")
-texture_pressed = ExtResource("2_ckmov")
-texture_hover = ExtResource("2_ckmov")
-texture_disabled = ExtResource("2_ckmov")
-texture_focused = ExtResource("2_ckmov")
 ignore_texture_size = true
 stretch_mode = 4
 
-[connection signal="pressed" from="imgBackground/btnNext" to="." method="btnNextClick"]
+[node name="HBoxContainer" type="HBoxContainer" parent="mouseFilter/imgBackground" unique_id=1103793564]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.017
+anchor_top = 0.2571429
+anchor_right = 0.795
+anchor_bottom = 0.3621429
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="lblNbInflu" type="Label" parent="mouseFilter/imgBackground/HBoxContainer" unique_id=1500483442]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Nombres d'abonnés influencé : "
+label_settings = SubResource("LabelSettings_pwmvq")
+metadata/_edit_use_anchors_ = true
+
+[node name="lblTotalInfluenced" type="Label" parent="mouseFilter/imgBackground/HBoxContainer" unique_id=1443886966]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+label_settings = SubResource("LabelSettings_pwmvq")
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="mouseFilter/imgBackground" unique_id=912339516]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.018
+anchor_top = 0.32307693
+anchor_right = 0.796
+anchor_bottom = 0.42807692
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="lblFollowers" type="Label" parent="mouseFilter/imgBackground/HBoxContainer4" unique_id=844568480]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Nombres final d'abonné : "
+label_settings = SubResource("LabelSettings_rim1j")
+metadata/_edit_use_anchors_ = true
+
+[node name="lblTotalFollowers" type="Label" parent="mouseFilter/imgBackground/HBoxContainer4" unique_id=358656626]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+label_settings = SubResource("LabelSettings_rim1j")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="mouseFilter/imgBackground" unique_id=216840891]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.729
+anchor_top = 0.6725275
+anchor_right = 0.95
+anchor_bottom = 0.77752745
+grow_horizontal = 0
+alignment = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="lblRadi" type="Label" parent="mouseFilter/imgBackground/HBoxContainer2" unique_id=1643730205]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Radicalisés: "
+label_settings = SubResource("LabelSettings_pwmvq")
+metadata/_edit_use_anchors_ = true
+
+[node name="lblTotalRadi" type="Label" parent="mouseFilter/imgBackground/HBoxContainer2" unique_id=891294642]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+label_settings = SubResource("LabelSettings_pwmvq")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="mouseFilter/imgBackground" unique_id=1511211088]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.048
+anchor_top = 0.6725275
+anchor_right = 0.311
+anchor_bottom = 0.77752745
+metadata/_edit_use_anchors_ = true
+
+[node name="lblSensi" type="Label" parent="mouseFilter/imgBackground/HBoxContainer3" unique_id=1258244357]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Sensibilisé : "
+label_settings = SubResource("LabelSettings_pwmvq")
+metadata/_edit_use_anchors_ = true
+
+[node name="lblTotalSensi" type="Label" parent="mouseFilter/imgBackground/HBoxContainer3" unique_id=2032572745]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+label_settings = SubResource("LabelSettings_pwmvq")
+
+[node name="Gauge" type="Control" parent="mouseFilter/imgBackground" unique_id=731904562]
+layout_mode = 1
+anchor_left = 0.05
+anchor_top = 0.44
+anchor_right = 0.95
+anchor_bottom = 0.58
+mouse_filter = 2
+
+[node name="GaugeClip" type="Panel" parent="mouseFilter/imgBackground/Gauge" unique_id=918273645]
+clip_children = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_gaugeClip")
+
+[node name="Gradient" type="TextureRect" parent="mouseFilter/imgBackground/Gauge/GaugeClip" unique_id=645120987]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture_gauge")
+expand_mode = 1
+
+[node name="MiddleLine" type="ColorRect" parent="mouseFilter/imgBackground/Gauge/GaugeClip" unique_id=502816349]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="Cursor" type="Panel" parent="mouseFilter/imgBackground/Gauge/GaugeClip" unique_id=374650218]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = 2.0
+offset_right = 5.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_cursor")
+
+[node name="GaugeBorder" type="Panel" parent="mouseFilter/imgBackground/Gauge" unique_id=286415973]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_gaugeBorder")

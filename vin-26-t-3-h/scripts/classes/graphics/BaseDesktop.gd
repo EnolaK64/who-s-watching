@@ -73,6 +73,7 @@ func _ready() -> void:
 	refresh()
 
 
+
 func setDay(day : int) -> void:
 	m_day = day
 	refresh()
