@@ -100,6 +100,43 @@ func getRandomMessage():
 			responsesObj.push_front(responseObj)
 		return Message.new(randomMessage.sender, randomMessage.text, responsesObj)
 	pass
+
+
+func getMessagesBySender(senderType : Enums.SenderType, count : int = 4) -> Array[Message]:
+	var targetSender : String = Enums.SenderType.keys()[senderType]
+	var matching : Array[Dictionary] = []
+	for msg : Dictionary in m_messages:
+		if msg.get("sender", "") == targetSender:
+			matching.append(msg)
+	matching.shuffle()
+	var result : Array[Message] = []
+	for i in range(min(count, matching.size())):
+		var raw : Dictionary = matching[i]
+		var responsesObj : Array[Response] = []
+		if typeof(raw.get("responses", null)) == TYPE_ARRAY:
+			for res in raw.responses:
+				responsesObj.append(Response.new(
+					res.text,
+					res.orientation,
+					int(res.impact),
+					float(res.trustLevelChange),
+					float(res.get("moneyEarned", 0.0)),
+					str(res.get("feedback", ""))
+				))
+		result.append(Message.new(raw.sender, raw.text, responsesObj))
+	return result
+
+
+func getRandomPseudos(count : int) -> Array[String]:
+	var pool : Array = m_streamChats.get("pseudos", ["Viewer"]).duplicate()
+	pool.shuffle()
+	var pseudos : Array[String] = []
+	for i in range(count):
+		if pool.is_empty():
+			pseudos.append("Viewer_" + str(i + 1))
+		else:
+			pseudos.append(str(pool[i % pool.size()]))
+	return pseudos
 	
 func getAllTrainingsTitle() -> Array[String]: 
 	var trainingTitles : Array[String] = []

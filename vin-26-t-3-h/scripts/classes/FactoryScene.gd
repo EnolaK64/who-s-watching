@@ -24,3 +24,9 @@ static func getBaseDesktop(player : Player, community : Community, day : int, ma
 
 static func getAppearanceView() :
 	return preload("res://scenes/AppearanceView.tscn").instantiate()
+
+
+static func getMessagingView(title : String, messages : Array[Message], contactNames : Array[String], player : Player) :
+	var messagingView = preload("res://scenes/MessagingView.tscn").instantiate()
+	messagingView.setup(title, messages, contactNames, player)
+	return messagingView

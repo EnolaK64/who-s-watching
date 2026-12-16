@@ -1,10 +1,12 @@
 extends Node
 
-const HOURS_PER_DAY: int = 8
-const START_MONEY: float = 100.0
-const START_VIEWERS: int = 100
-const MAX_DAYS: int = 7
-const GAME_OVER_RATE: float = 0.5
+const HOURS_PER_DAY : int = 8
+const START_MONEY : float = 100.0
+const START_VIEWERS : int = 100
+const MAX_DAYS : int = 7
+const GAME_OVER_RATE : float = 0.5
+const MESSAGES_PER_DAY : int = 4
+const MAILS_PER_DAY : int = 3
 
 var m_day: int = 1
 var m_player
@@ -21,6 +23,10 @@ var m_loader: FileLoader
 var m_streamNumber: int = 0
 var m_streamView = null
 var m_desktop = null
+var m_dailyViewerMessages : Array[Message] = []
+var m_dailyViewerNames : Array[String] = []
+var m_dailyPartyMessages : Array[Message] = []
+var m_dailyPartyNames : Array[String] = []
 
 
 func _ready() -> void:
@@ -39,7 +45,9 @@ func _ready() -> void:
 	)
 	m_desktop.trainingClicked.connect(openTraining)
 	m_desktop.appearanceClicked.connect(openAppearance)
-	# TODO : messageClicked, trainingClicked et mailClicked (applis pas encore faites)
+	m_desktop.messageClicked.connect(openMessages)
+	m_desktop.mailClicked.connect(openMails)
+	# TODO : trainingClicked (appli pas encore faite)
 	add_child(m_desktop)
 	startDay()
 
@@ -51,6 +59,12 @@ func startDay() -> void:
 	m_dayStartFollowers = m_community.getFollowers()
 	m_dayStartSensitized = m_community.getSensitizedCount()
 	m_dayStartRadicalized = m_community.getRadicalizedCount()
+	m_dailyViewerMessages = m_loader.getMessagesBySender(Enums.SenderType.VIEWER, MESSAGES_PER_DAY)
+	m_dailyViewerNames = m_loader.getRandomPseudos(m_dailyViewerMessages.size())
+	m_dailyPartyMessages = m_loader.getMessagesBySender(Enums.SenderType.PARTY, MAILS_PER_DAY)
+	m_dailyPartyNames.clear()
+	for i in range(m_dailyPartyMessages.size()):
+		m_dailyPartyNames.append("Partenaire #" + str(i + 1))
 	print("Jour ", m_day, " : ", HOURS_PER_DAY, " h disponibles")
 	# Le joueur choisit son action en cliquant sur une icône du bureau
 
@@ -140,6 +154,32 @@ func _onHomeClicked() -> void:
 		_onStreamFinished()
 	else:
 		m_desktop.closeApp()
+		if m_player.getTime() <= 0:
+			endDay()
+
+
+func openMessages() -> void:
+	if m_desktop.hasOpenedApp():
+		return
+	var view = SceneLoader.getMessagingView("Messages privés (Viewers)", m_dailyViewerMessages, m_dailyViewerNames, m_player)
+	view.responseChosen.connect(_onActionChosen)
+	view.closed.connect(_onMessagingClosed)
+	m_desktop.openApp(view)
+
+
+func openMails() -> void:
+	if m_desktop.hasOpenedApp():
+		return
+	var view = SceneLoader.getMessagingView("Boîte Mail (Partis & Associations)", m_dailyPartyMessages, m_dailyPartyNames, m_player)
+	view.responseChosen.connect(_onActionChosen)
+	view.closed.connect(_onMessagingClosed)
+	m_desktop.openApp(view)
+
+
+func _onMessagingClosed() -> void:
+	m_desktop.closeApp()
+	if m_player.getTime() <= 0:
+		endDay()
 
 
 # Appli Apparence : choix du fond d'écran du bureau
