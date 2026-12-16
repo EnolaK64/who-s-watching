@@ -1,27 +1,27 @@
 extends Node
 
-const HOURS_PER_DAY : int = 8
-const START_MONEY : float = 100.0
-const START_VIEWERS : int = 100
-const MAX_DAYS : int = 7
-const GAME_OVER_RATE : float = 0.5
+const HOURS_PER_DAY: int = 8
+const START_MONEY: float = 100.0
+const START_VIEWERS: int = 100
+const MAX_DAYS: int = 7
+const GAME_OVER_RATE: float = 0.5
 
-
-var m_day : int = 1
+var m_day: int = 1
 var m_player
 var m_community
 var m_log
-var m_messages : Array = []
+var m_messages: Array = []
 var m_view
-var m_dayStartMoney : float = 0.0
-var m_dayStartFollowers : int = 0
-var m_dayStartSensitized : int = 0
-var m_dayStartRadicalized : int = 0
+var m_dayStartMoney: float = 0.0
+var m_dayStartFollowers: int = 0
+var m_dayStartSensitized: int = 0
+var m_dayStartRadicalized: int = 0
 
-var m_loader : FileLoader
-var m_streamNumber : int = 0
-var m_streamView = null  
+var m_loader: FileLoader
+var m_streamNumber: int = 0
+var m_streamView = null
 var m_desktop = null
+
 
 func _ready() -> void:
 	add_to_group("game")
@@ -33,11 +33,15 @@ func _ready() -> void:
 	m_desktop.streamClicked.connect(openStream)
 	m_desktop.homeClicked.connect(_onHomeClicked)
 	m_desktop.powerClicked.connect(_onPowerClicked)
+	m_desktop.messageClicked.connect(
+		func() -> void:
+			print("TODO : ouvrir les messages"),
+	)
+	m_desktop.trainingClicked.connect(openTraining)
 	m_desktop.appearanceClicked.connect(openAppearance)
 	# TODO : messageClicked, trainingClicked et mailClicked (applis pas encore faites)
 	add_child(m_desktop)
 	startDay()
-
 
 
 func startDay() -> void:
@@ -52,24 +56,26 @@ func startDay() -> void:
 
 
 func endDay() -> void:
-	m_log.addDay(LogData.new(
-		m_day,
-		max(0, m_community.getSensitizedCount() - m_dayStartSensitized),
-		max(0, m_community.getRadicalizedCount() - m_dayStartRadicalized),
-		max(0, m_dayStartFollowers - m_community.getFollowers()),
-		maxf(0.0, m_player.getMoney() - m_dayStartMoney)
-	))
+	m_log.addDay(
+		LogData.new(
+			m_day,
+			max(0, m_community.getSensitizedCount() - m_dayStartSensitized),
+			max(0, m_community.getRadicalizedCount() - m_dayStartRadicalized),
+			max(0, m_dayStartFollowers - m_community.getFollowers()),
+			maxf(0.0, m_player.getMoney() - m_dayStartMoney),
+		)
+	)
 	if checkGameOver():
-		print("GAME OVER")   # TODO : écran de fin
+		print("GAME OVER") # TODO : écran de fin
 		return
 	m_day += 1
 	if m_day > MAX_DAYS:
-		print("Fin de la partie")   # TODO : écran de fin
+		print("Fin de la partie") # TODO : écran de fin
 		return
 	startDay()
 
 
-func checkTime(hours : float) -> bool:
+func checkTime(hours: float) -> bool:
 	return m_player.getTime() >= hours
 
 
@@ -85,7 +91,7 @@ func _onActionChosen(action) -> void:
 		print("Pas assez de temps pour cette action")
 		return
 
-	action.execute(m_player, m_community)   
+	action.execute(m_player, m_community)
 	m_player.useTime(action.getTimeUsed())
 
 	if action is Stream:
@@ -96,11 +102,11 @@ func _onActionChosen(action) -> void:
 func openStream() -> void:
 	if m_desktop.hasOpenedApp():
 		return
-	var roundCount : int = m_loader.getStreamRoundCount()
+	var roundCount: int = m_loader.getStreamRoundCount()
 	if roundCount == 0:
 		printerr("Aucun sujet de stream")
 		return
-	var subjects : Array[Stream] = m_loader.getStreamRound(min(m_streamNumber + 1, roundCount))
+	var subjects: Array[Stream] = m_loader.getStreamRound(min(m_streamNumber + 1, roundCount))
 	if not _hasEnoughTimeForOneSubject(subjects):
 		endDay()
 		return
@@ -113,8 +119,8 @@ func openStream() -> void:
 
 
 # Vrai s'il reste assez de temps pour faire au moins un des sujets
-func _hasEnoughTimeForOneSubject(subjects : Array[Stream]) -> bool:
-	for stream : Stream in subjects:
+func _hasEnoughTimeForOneSubject(subjects: Array[Stream]) -> bool:
+	for stream: Stream in subjects:
 		if checkTime(stream.getTimeUsed()):
 			return true
 	return false
@@ -145,7 +151,7 @@ func openAppearance() -> void:
 	m_desktop.openApp(appearanceView)
 
 
-func _onWallpaperChosen(texture : Texture2D) -> void:
+func _onWallpaperChosen(texture: Texture2D) -> void:
 	m_desktop.setWallpaper(texture)
 	m_desktop.closeApp()
 
@@ -161,3 +167,52 @@ func _onPowerClicked() -> void:
 func resume() -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT
 	m_desktop.visible = true
+
+
+func openTraining() -> void:
+	if m_desktop.hasOpenedApp():
+		return
+	var view = load("res://scenes/FormationScene.tscn").instantiate()
+	m_desktop.openApp(view)
+
+	# On ne propose pas les formations dont on a déjà la compétence
+	var owned: Array = m_player.getSkills().map(
+		func(skill: Skill) -> String:
+			return skill.getName(),
+	)
+	var trainings: Array[Training] = []
+	for title in m_loader.getAllTrainingsTitle():
+		var training: Training = m_loader.getTrainingDetails(title)
+		if not training.getSkill().getName() in owned:
+			trainings.append(training)
+
+	# Achat : on retire l'argent et le temps
+	view.trainingChosen.connect(
+		func(training: Training) -> void:
+			m_player.useMoney(training.getMoneyUsed())
+			m_player.useTime(training.getTimeUsed())
+			view.updateResources(m_player.getMoney(), m_player.getTime()),
+	)
+
+	# Fin du quiz : on donne la compétence au joueur
+	view.quizFinished.connect(
+		func(training: Training, answers: Array[int]) -> void:
+			var score: float = training.getQuiz().getScore(answers)
+			var skill: Skill = training.createSkill(score)
+			m_player.addSkill(skill)
+			print(
+				"Compétences : ",
+				m_player.getSkills().map(
+					func(s: Skill) -> String:
+						return s.getName(),
+				),
+			)
+			trainings.erase(training)
+			view.showScore(score, skill)
+			# Plus de temps : on passe au jour suivant
+			if m_player.getTime() <= 0:
+				endDay()
+				view.updateResources(m_player.getMoney(), m_player.getTime()),
+	)
+
+	view.showTrainings(trainings, m_player.getMoney(), m_player.getTime())
