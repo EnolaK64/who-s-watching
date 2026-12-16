@@ -12,26 +12,20 @@ corner_radius_bottom_left = 20
 [sub_resource type="LabelSettings" id="LabelSettings_pwmvq"]
 font_size = 37
 
-[node name="EndMenu" type="Control" unique_id=165965687]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="EndMenu" type="CanvasLayer" unique_id=1638344503]
 script = ExtResource("1_wfns0")
 
 [node name="imgBackground" type="Panel" parent="." unique_id=344398948]
 custom_minimum_size = Vector2(1000, 400)
-layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.065972224
 anchor_top = 0.19135803
 anchor_right = 0.9340278
-anchor_bottom = 0.80864197
+anchor_bottom = 0.8935185
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_yqary")
+metadata/_edit_use_anchors_ = true
 
 [node name="lblTitle" type="Label" parent="imgBackground" unique_id=2048725075]
 custom_minimum_size = Vector2(100, 0)
@@ -66,10 +60,10 @@ stretch_mode = 4
 [node name="HBoxContainer" type="HBoxContainer" parent="imgBackground" unique_id=1103793564]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.018
-anchor_top = 0.25000003
-anchor_right = 0.796
-anchor_bottom = 0.35500005
+anchor_left = 0.017
+anchor_top = 0.2571429
+anchor_right = 0.795
+anchor_bottom = 0.3621429
 grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
@@ -83,40 +77,44 @@ metadata/_edit_use_anchors_ = true
 [node name="lblTotalInfluenced" type="Label" parent="imgBackground/HBoxContainer" unique_id=1443886966]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 30
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="imgBackground" unique_id=216840891]
-layout_mode = 0
-anchor_right = 0.463
-anchor_bottom = 0.105
-offset_right = -423.0
-offset_bottom = -2.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.729
+anchor_top = 0.72087914
+anchor_right = 1.015
+anchor_bottom = 0.8258791
 metadata/_edit_use_anchors_ = true
 
 [node name="lblRadi" type="Label" parent="imgBackground/HBoxContainer2" unique_id=1643730205]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
-text = "Nombres d'abonnés influencé : "
+text = "Radicalisés: "
 metadata/_edit_use_anchors_ = true
 
-[node name="lblTotalRadi2" type="Label" parent="imgBackground/HBoxContainer2" unique_id=891294642]
+[node name="lblTotalRadi" type="Label" parent="imgBackground/HBoxContainer2" unique_id=891294642]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 30
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="imgBackground" unique_id=1511211088]
-layout_mode = 0
-anchor_top = 0.25
-anchor_right = 0.463
-anchor_bottom = 0.355
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.048
+anchor_top = 0.6725275
+anchor_right = 0.311
+anchor_bottom = 0.77752745
 metadata/_edit_use_anchors_ = true
 
 [node name="lblSensi" type="Label" parent="imgBackground/HBoxContainer3" unique_id=1258244357]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
-text = "Nombres d'abonnés influencé : "
+text = "Sensibilisé : "
 metadata/_edit_use_anchors_ = true
 
 [node name="lblTotalSensi" type="Label" parent="imgBackground/HBoxContainer3" unique_id=2032572745]
 unique_name_in_owner = true
 layout_mode = 2
-
-[connection signal="pressed" from="imgBackground/btnNext" to="." method="btnNextClick"]
+theme_override_font_sizes/font_size = 30

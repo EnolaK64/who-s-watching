@@ -1,17 +1,19 @@
-extends Control
+extends Node
 
 @onready var game : Node = get_tree().get_first_node_in_group("game")
-@onready var lblNbFill: Label = %lblTotalInfluenced
+@onready var lblTotalInfluenced: Label = %lblTotalInfluenced
 @onready var lblTotalRadi: Label = %lblTotalRadi
 @onready var lblTotalSensi: Label = %lblTotalSensi
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var community : Community = game.getCommunity()
+	var radicalizedCount : int = community.getRadicalizedCount()
+	var sensitizedCount : int = community.getSensitizedCount()
 	
-	print(community.getFollowers())
-	print(community.getRadicalizedCount())
-	print(community.getSensitizedCount())
+	lblTotalInfluenced.text = str(radicalizedCount + sensitizedCount)
+	lblTotalRadi.text = str(radicalizedCount)
+	lblTotalSensi.text = str(sensitizedCount)
 	pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
