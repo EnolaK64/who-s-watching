@@ -49,7 +49,6 @@ func _ready() -> void:
 	m_desktop.appearanceClicked.connect(openAppearance)
 	m_desktop.messageClicked.connect(openMessages)
 	m_desktop.mailClicked.connect(openMails)
-	# TODO : trainingClicked (appli pas encore faite)
 	add_child(m_desktop)
 	startDay()
 
