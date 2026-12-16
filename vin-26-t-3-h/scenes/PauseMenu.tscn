@@ -1,11 +1,12 @@
-[gd_scene format=3 uid="uid://bks6wqvt41v61"]
+[gd_scene format=3 uid="uid://ceem7watfde8m"]
 
-[ext_resource type="Script" path="res://scripts/classes/graphics/PauseMenu.gd" id="1_pause"]
-[ext_resource type="Texture2D" path="res://content/scene_assets/PauseMenu/pauseBackground.webp" id="2_bg"]
-[ext_resource type="Texture2D" path="res://content/scene_assets/PauseMenu/resumeBtn.webp" id="3_resume"]
-[ext_resource type="Texture2D" path="res://content/scene_assets/PauseMenu/restarBtn.webp" id="4_restart"]
-[ext_resource type="Texture2D" path="res://content/scene_assets/PauseMenu/SoundOnBtn.webp" id="5_sound_on"]
-[ext_resource type="Texture2D" path="res://content/scene_assets/PauseMenu/quitBtn.webp" id="7_quit"]
+[ext_resource type="Script" uid="uid://khg0rw7tx2mg" path="res://scripts/classes/graphics/PauseMenu.gd" id="1_pause"]
+[ext_resource type="Texture2D" uid="uid://c8echc5n4j4io" path="res://content/scene_assets/PauseMenu/pauseBackground.webp" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://cm4tgqmypx37j" path="res://content/scene_assets/PauseMenu/resumeBtn.webp" id="3_resume"]
+[ext_resource type="Texture2D" uid="uid://yrvlxnr54lvj" path="res://content/scene_assets/PauseMenu/restarBtn.webp" id="4_restart"]
+[ext_resource type="Texture2D" uid="uid://bcp6csmvubg5j" path="res://content/scene_assets/PauseMenu/SoundOnBtn.webp" id="5_sound_on"]
+[ext_resource type="Texture2D" uid="uid://ch4oc3bjxd8i5" path="res://content/scene_assets/PauseMenu/SoundOffBtn.png" id="6_sound_off"]
+[ext_resource type="Texture2D" uid="uid://b5cuxh4hkqdkp" path="res://content/scene_assets/PauseMenu/quitBtn.webp" id="7_quit"]
 
 [node name="PauseMenu" type="Control" unique_id=573702073]
 process_mode = 3

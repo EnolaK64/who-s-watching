@@ -1,15 +1,35 @@
 extends Control
 @onready var btn = $background/Control/btnPlay
+var m_pauseMenu = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
 
+func _input(event : InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and is_inside_tree() and m_pauseMenu == null:
+		get_viewport().set_input_as_handled()
+		pauseClicked()
+
+
 func pauseClicked() -> void:
-	#TODO :ouvrir menu pause ici
-	#FactoryScene.getPauseScene
-	pass # Replace with function body.
+	if m_pauseMenu != null:
+		return
+	m_pauseMenu = SceneLoader.getPauseMenu(false)
+	m_pauseMenu.resumeRequested.connect(_onPauseResume)
+	m_pauseMenu.quitRequested.connect(_onPauseQuit)
+	get_tree().root.add_child(m_pauseMenu)
+
+
+func _onPauseResume() -> void:
+	if m_pauseMenu != null:
+		m_pauseMenu.queue_free()
+		m_pauseMenu = null
+
+
+func _onPauseQuit() -> void:
+	get_tree().quit()
 
 
 func diaryClick() -> void:

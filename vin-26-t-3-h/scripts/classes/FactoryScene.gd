@@ -30,3 +30,7 @@ static func getMessagingView(title : String, messages : Array[Message], contactN
 	var messagingView = preload("res://scenes/MessagingView.tscn").instantiate()
 	messagingView.setup(title, messages, contactNames, player)
 	return messagingView
+static func getPauseMenu(showRestartButton : bool = true) :
+	var pauseMenu = preload("res://scenes/PauseMenu.tscn").instantiate()
+	pauseMenu.setup(showRestartButton)
+	return pauseMenu

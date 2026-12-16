@@ -28,6 +28,7 @@ var m_dailyViewerNames : Array[String] = []
 var m_dailyPartyMessages : Array[Message] = []
 var m_dailyPartyNames : Array[String] = []
 
+var m_pauseMenu = null
 
 func _ready() -> void:
 	add_to_group("game")
@@ -38,6 +39,7 @@ func _ready() -> void:
 	m_desktop = SceneLoader.getBaseDesktop(m_player, m_community, m_day, MAX_DAYS)
 	m_desktop.streamClicked.connect(openStream)
 	m_desktop.homeClicked.connect(_onHomeClicked)
+	m_desktop.pauseClicked.connect(openPauseMenu)
 	m_desktop.powerClicked.connect(_onPowerClicked)
 	m_desktop.messageClicked.connect(
 		func() -> void:
@@ -256,3 +258,43 @@ func openTraining() -> void:
 	)
 
 	view.showTrainings(trainings, m_player.getMoney(), m_player.getTime())
+func _input(event : InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and m_desktop.visible and m_pauseMenu == null:
+		get_viewport().set_input_as_handled()
+		openPauseMenu()
+
+
+func openPauseMenu() -> void:
+	if m_pauseMenu != null:
+		return
+	get_tree().paused = true
+	m_pauseMenu = SceneLoader.getPauseMenu(true)
+	m_pauseMenu.resumeRequested.connect(_onPauseResume)
+	m_pauseMenu.restartRequested.connect(_onPauseRestart)
+	m_pauseMenu.quitRequested.connect(_onPauseQuit)
+	get_tree().root.add_child(m_pauseMenu)
+
+
+func _onPauseResume() -> void:
+	get_tree().paused = false
+	if m_pauseMenu != null:
+		m_pauseMenu.queue_free()
+		m_pauseMenu = null
+
+
+func _onPauseRestart() -> void:
+	_onPauseResume()
+	remove_from_group("game")
+	if m_desktop != null:
+		m_desktop.queue_free()
+		m_desktop = null
+	var newGame := Node.new()
+	newGame.name = "Game"
+	newGame.set_script(load("res://scripts/GameController.gd"))
+	get_tree().root.add_child(newGame)
+	queue_free()
+
+
+func _onPauseQuit() -> void:
+	get_tree().paused = false
+	get_tree().quit()
