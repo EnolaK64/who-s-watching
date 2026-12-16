@@ -1,10 +1,29 @@
 extends Control
 @onready var btn = $background/Control/btnPlay
+@onready var btnDiary : TextureButton = $background/btnDiary
+var m_diaryTween : Tween = null
 var m_pauseMenu = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	var glow := ShaderMaterial.new()
+	glow.shader = preload("res://content/shaders/glow.gdshader")
+	glow.set_shader_parameter("hover", 0.0)
+	btnDiary.material = glow
+	btnDiary.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	btnDiary.tooltip_text = "Ouvrir le journal"
+	btnDiary.pivot_offset = btnDiary.size / 2.0
+	btnDiary.mouse_entered.connect(_animateDiary.bind(1.0, 1.05))
+	btnDiary.mouse_exited.connect(_animateDiary.bind(0.0, 1.0))
+
+
+# hover : force de la lueur (0 à 1), zoom : taille du journal
+func _animateDiary(hover : float, zoom : float) -> void:
+	if m_diaryTween != null:
+		m_diaryTween.kill()
+	m_diaryTween = create_tween().set_parallel().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	m_diaryTween.tween_property(btnDiary.material, "shader_parameter/hover", hover, 0.2)
+	m_diaryTween.tween_property(btnDiary, "scale", Vector2(zoom, zoom), 0.2)
 
 
 func _input(event : InputEvent) -> void:
