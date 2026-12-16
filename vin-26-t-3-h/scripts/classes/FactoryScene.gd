@@ -19,7 +19,10 @@ func openEndMenu() -> void:
 	var endMenuScene = preload("res://scenes/EndMenuScene.tscn").instantiate()
 	rootNode.addNode(endMenuScene)
 
-
+func closePopup() -> void:
+	rootNode.removeChildren()
+	
+	
 # La créations des autres scenes
 # Ajoutez ici les scenes qui n'ont pas besoin de garde un état / qui peuvent être instancier plusieurs fois
 static func getStreamView(subjects : Array, loader : FileLoader, player : Player, community : Community) :

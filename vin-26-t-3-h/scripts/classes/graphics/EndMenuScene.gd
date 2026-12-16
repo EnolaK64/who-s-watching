@@ -37,3 +37,7 @@ func _placeCursor(radicalizedCount : int, sensitizedCount : int, followers : int
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+
+func btnQuit() -> void:
+	SceneLoader.closePopup() # devrai fermer le menu de fin rien d'autre
