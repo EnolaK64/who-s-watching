@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://ceem7watfde8m"]
+
+[ext_resource type="Script" uid="uid://khg0rw7tx2mg" path="res://scripts/classes/graphics/PauseMenu.gd" id="1_pause"]
+[ext_resource type="Texture2D" uid="uid://c8echc5n4j4io" path="res://content/scene_assets/PauseMenu/pauseBackground.webp" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://cm4tgqmypx37j" path="res://content/scene_assets/PauseMenu/resumeBtn.webp" id="3_resume"]
+[ext_resource type="Texture2D" uid="uid://yrvlxnr54lvj" path="res://content/scene_assets/PauseMenu/restarBtn.webp" id="4_restart"]
+[ext_resource type="Texture2D" uid="uid://bcp6csmvubg5j" path="res://content/scene_assets/PauseMenu/SoundOnBtn.webp" id="5_sound_on"]
+[ext_resource type="Texture2D" uid="uid://ch4oc3bjxd8i5" path="res://content/scene_assets/PauseMenu/SoundOffBtn.png" id="6_sound_off"]
+[ext_resource type="Texture2D" uid="uid://b5cuxh4hkqdkp" path="res://content/scene_assets/PauseMenu/quitBtn.webp" id="7_quit"]
+
+[node name="PauseMenu" type="Control" unique_id=573702073]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pause")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1466147861]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=78453206]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 15.0
+offset_right = 1.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuFrame" type="TextureRect" parent="CenterContainer" unique_id=111342014]
+custom_minimum_size = Vector2(390, 416)
+layout_mode = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/MenuFrame" unique_id=2005785222]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.24
+anchor_right = 0.94
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="ResumeSlot" type="Control" parent="CenterContainer/MenuFrame/GridContainer" unique_id=682718666]
+custom_minimum_size = Vector2(155, 136)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="ResumeButton" type="TextureButton" parent="CenterContainer/MenuFrame/GridContainer/ResumeSlot" unique_id=1416497792]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -106.0
+offset_top = -165.0
+offset_right = 274.0
+offset_bottom = 215.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Reprendre le jeu"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_resume")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="RestartSlot" type="Control" parent="CenterContainer/MenuFrame/GridContainer" unique_id=1444366940]
+custom_minimum_size = Vector2(155, 136)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="RestartButton" type="TextureButton" parent="CenterContainer/MenuFrame/GridContainer/RestartSlot" unique_id=1601372146]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -269.0
+offset_top = -165.0
+offset_right = 111.0
+offset_bottom = 215.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Recommencer la partie"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_restart")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MuteSlot" type="Control" parent="CenterContainer/MenuFrame/GridContainer" unique_id=687959596]
+custom_minimum_size = Vector2(155, 136)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="MuteButton" type="TextureButton" parent="CenterContainer/MenuFrame/GridContainer/MuteSlot" unique_id=1879503919]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -106.0
+offset_top = -304.0
+offset_right = 274.0
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Couper / remettre le son"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+texture_normal = ExtResource("5_sound_on")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="QuitSlot" type="Control" parent="CenterContainer/MenuFrame/GridContainer" unique_id=1750600590]
+custom_minimum_size = Vector2(155, 136)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="QuitButton" type="TextureButton" parent="CenterContainer/MenuFrame/GridContainer/QuitSlot" unique_id=238828345]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -269.0
+offset_top = -304.0
+offset_right = 111.0
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Quitter le jeu"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_quit")
+ignore_texture_size = true
+stretch_mode = 5

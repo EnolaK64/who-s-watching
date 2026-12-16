@@ -24,3 +24,9 @@ static func getBaseDesktop(player : Player, community : Community, day : int, ma
 
 static func getAppearanceView() :
 	return preload("res://scenes/AppearanceView.tscn").instantiate()
+
+
+static func getPauseMenu(showRestartButton : bool = true) :
+	var pauseMenu = preload("res://scenes/PauseMenu.tscn").instantiate()
+	pauseMenu.setup(showRestartButton)
+	return pauseMenu
