@@ -56,9 +56,10 @@ func startDay() -> void:
 
 
 func endDay() -> void:
+
 	m_log.addDay(LogData.new(
 		m_day,
-		max(0, m_community.getSensitizedCount() - m_dayStartSensitized),
+				max(0, m_community.getSensitizedCount() - m_dayStartSensitized),
 		max(0, m_community.getRadicalizedCount() - m_dayStartRadicalized),
 		max(0, m_dayStartFollowers - m_community.getFollowers()),
 		maxf(0.0, m_player.getMoney() - m_dayStartMoney),
