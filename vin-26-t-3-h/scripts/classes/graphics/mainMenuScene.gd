@@ -54,9 +54,23 @@ func _onPauseQuit() -> void:
 
 
 func diaryClick() -> void:
-	#TODO :ouvrir journal ici
-	#FactoryScene.getDiaryScene
-	pass # Replace with function body.
+	# Si aucune partie n'est lancée, le journal est vide
+	
+	var skills : Array = []
+	var days : Array = []
+	var day : int = 0
+	var maxDays : int = 0
+	var game : Node = get_tree().get_first_node_in_group("game")
+	if game != null:
+		skills = game.getJournalSkills()
+		days = game.getJournalDays()
+		day = game.m_day
+		maxDays = game.MAX_DAYS
+	var journal : Control = load("res://scenes/JournalScene.tscn").instantiate()
+	journal.setup(skills, days, day, maxDays)
+	journal.closeRequested.connect(journal.queue_free)
+	add_child(journal)
+	journal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 
 # Reliée au signal "pressed" de btnPlay dans MainMenuScene.tscn

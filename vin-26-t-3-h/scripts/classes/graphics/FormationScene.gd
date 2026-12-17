@@ -14,31 +14,49 @@ var m_questionIndex : int = 0
 var m_answers : Array[int] = []
 var m_money : float = INF
 var m_time : float = INF
-var m_showingResult : bool = false
 var m_list : VBoxContainer = null
-var m_answerRect : Rect2
 
+var m_owned : Array = []
+
+
+# Titres des formations déjà acquises (appelée par le contrôleur avant showTrainings)
+func setOwned(titles : Array) -> void:
+	m_owned = titles
+
+
+func _isOwned(training : Training) -> bool:
+	return training.getTitle() in m_owned
+
+
+func _canUse(training : Training) -> bool:
+	return _isOwned(training) or (training.getCost() <= m_money and training.getTimeUsed() <= m_time)
+	
 @onready var screen : Control = get_node_or_null("FormationScreen")
 @onready var listBack : Control = $FormationScreen/MainView/FormationListBack
 @onready var template : BaseButton = $FormationScreen/MainView/FormationListBack/FormationBtn
-@onready var details : Control = $FormationScreen/MainView/FormationDetailsPanel/TextureRect
 @onready var startButton : BaseButton = $FormationScreen/MainView/FormationDetailsPanel/Formationbtn
 @onready var explainPopup : Control = $FormationScreen/ExplicationsPopup
 @onready var explainBox : Control = $FormationScreen/ExplicationsPopup/TextureRect
 @onready var quizPopup : Control = $FormationScreen/QuizPopup
-@onready var quizBox : Control = $FormationScreen/QuizPopup/TextureRect
+
+@onready var details : Control = $FormationScreen/MainView/FormationDetailsPanel/Description
+@onready var quizBox : Control = $FormationScreen/QuizPopup/TextureRec
+@onready var backButton : Button = $FormationScreen/QuizPopup/TextureRec/BackBtn
 @onready var answerButtons : Array[BaseButton] = [
-	$FormationScreen/QuizPopup/TextureRect/Formationbtn,
-	$FormationScreen/QuizPopup/TextureRect/Formationbtn2,
-	$FormationScreen/QuizPopup/TextureRect/Formationbtn3,
+	$FormationScreen/QuizPopup/TextureRec/Formationbtn,
+	$FormationScreen/QuizPopup/TextureRec/Formationbtn2,
+	$FormationScreen/QuizPopup/TextureRec/Formationbtn3,
 ]
 @onready var answerLabels : Array[Label] = [
-	$FormationScreen/QuizPopup/TextureRect/Formationbtn/Label,
-	$FormationScreen/QuizPopup/TextureRect/Formationbtn2/Option2,
-	$FormationScreen/QuizPopup/TextureRect/Formationbtn3/Option3,
+	$FormationScreen/QuizPopup/TextureRec/Formationbtn/Label,
+	$FormationScreen/QuizPopup/TextureRec/Formationbtn2/Option2,
+	$FormationScreen/QuizPopup/TextureRec/Formationbtn3/Option3,
 ]
-
-
+func setup(trainings : Array[Training], money : float, time : float) -> void:
+	m_trainings = trainings
+	m_money = money
+	m_time = time
+	
 func _ready() -> void:
 	if screen == null:
 		push_error("Attache ce script au noeud racine FormationScene")
@@ -59,11 +77,15 @@ func _ready() -> void:
 	_setupNodes()
 	startButton.pressed.connect(_onStartPressed)
 	explainBox.get_node("QuizBtn").pressed.connect(_onQuizStartPressed)
+	backButton.hide()
+	backButton.pressed.connect(_onBackPressed)
 	for i in answerButtons.size():
 		answerButtons[i].pressed.connect(_onChoicePressed.bind(i))
 	# Scène lancée seule : démo
 	if get_parent() == get_tree().root:
 		_runDemo()
+	elif not m_trainings.is_empty():
+		showTrainings(m_trainings, m_money, m_time)
 
 
 func showTrainings(trainings : Array[Training], money : float = INF, time : float = INF) -> void:
@@ -73,36 +95,47 @@ func showTrainings(trainings : Array[Training], money : float = INF, time : floa
 	for child in m_list.get_children():
 		m_list.remove_child(child)
 		child.queue_free()
+	# Les formations acquises d'abord, les autres ensuite
+	var ordered : Array[Training] = []
 	for training in trainings:
+		if _isOwned(training):
+			ordered.append(training)
+	for training in trainings:
+		if not _isOwned(training):
+			ordered.append(training)
+	for training in ordered:
 		var button : Button = template.duplicate()
 		button.show()
 		for child in button.get_children():
 			child.hide()
-		button.text = "%s\nCoût : %d € · %d h" % [training.getTitle(), int(training.getCost()), int(training.getDuration())]
+		if _isOwned(training):
+			button.text = "%s\nAcquise · refaire le quiz" % training.getTitle()
+		else:
+			button.text = "%s\nCoût : %d € · %d h" % [training.getTitle(), int(training.getCost()), int(training.getDuration())]
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.custom_minimum_size = Vector2(template.size.x, 80)
 		button.add_theme_font_size_override("font_size", 15)
-		for colorName in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-			button.add_theme_color_override(colorName, Color.BLACK)
+		
 		m_list.add_child(button)
 		button.pressed.connect(_select.bind(training))
 		button.set_meta("training", training)
 	explainPopup.hide()
 	quizPopup.hide()
-	if trainings.is_empty():
+	if ordered.is_empty():
 		_write(details.get_node("TitleLabel"), "Aucune formation disponible", 22)
 		startButton.disabled = true
 	else:
-		_select(trainings[0])
-
+		_select(ordered[0])
+	_updateList()
+	
 
 func updateResources(money : float, time : float) -> void:
 	m_money = money
 	m_time = time
 	if m_selected != null:
 		_select(m_selected)
-
-
+	_updateList()
+	
 func showQuestion(question : Question) -> void:
 	var total : int = m_selected.getQuiz().getQuestionCount()
 	_write(quizBox.get_node("Question"), "%d/%d - %s" % [m_questionIndex + 1, total, question.getText()], 20)
@@ -114,23 +147,17 @@ func showQuestion(question : Question) -> void:
 
 
 func showScore(score : float, skill : Skill) -> void:
+	if not m_selected.getTitle() in m_owned:
+		m_owned.append(m_selected.getTitle())
 	var total : int = m_selected.getQuiz().getQuestionCount()
 	var text : String = "Score : %d / %d (%d %%)" % [int(round(score * total)), total, int(round(score * 100.0))]
 	if skill != null:
 		text += "\n\nCompétence : %s\n%s" % [skill.getName(), skill.getDescription()]
 	_write(quizBox.get_node("Question"), text, 20)
-	m_showingResult = true
-	answerButtons[0].hide()
-	answerButtons[1].hide()
-	answerButtons[2].show()
-	answerLabels[2].text = "Retour à la liste"
+	for button in answerButtons:
+		button.hide()
+	backButton.show()
 	quizPopup.show()
-	# Même place et même taille que "Passer le quiz"
-	var quizButton : Control = explainBox.get_node("QuizBtn")
-	m_answerRect = answerButtons[2].get_rect()
-	answerButtons[2].position = quizButton.position
-	answerButtons[2].size = quizButton.size
-	answerLabels[2].add_theme_font_size_override("font_size", quizButton.get_theme_font_size("font_size"))
 
 
 func _setupNodes() -> void:
@@ -156,11 +183,15 @@ func _setupNodes() -> void:
 	_fitPopup(quizBox)
 
 
-func _write(label : Label, text : String, fontSize : int) -> void:
+func _write(label : Label, text : String, fontSize : int, width : float = 0.0) -> void:
 	label.text = text
 	label.add_theme_font_size_override("font_size", fontSize)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.size.x = (label.get_parent() as Control).size.x - label.position.x * 2
+	if width > 0.0:
+		label.custom_minimum_size.x = width
+		label.size.x = width
+	else:
+		label.size.x = (label.get_parent() as Control).size.x - label.position.x * 2
 
 
 # Description et explication, lues dans les JSON
@@ -180,13 +211,20 @@ func _select(training : Training) -> void:
 	var entry : Dictionary = _readEntry(training.getTitle())
 	_write(details.get_node("TitleLabel"), training.getTitle(), 22)
 	_write(details.get_node("DurationLabel"), "Durée : %d h" % int(training.getDuration()), 18)
-	_write(details.get_node("DescriptionLabel"), "Description : " + str(entry.get("description", "")), 18)
-	_write(details.get_node("SourcesLabel"), "Sources : " + training.getSource(), 13)
-	var affordable : bool = training.getCost() <= m_money and training.getTimeUsed() <= m_time
-	startButton.disabled = not affordable
-	startButton.modulate = Color.WHITE if affordable else Color(1, 1, 1, 0.5)
-	startButton.get_node("Label").text = "Passer la formation : %d €" % int(training.getCost())
-
+	_write(details.get_node("DescriptionLabel"), "Description : " + str(entry.get("description", "")), 18, 630)
+	_write(details.get_node("SourcesLabel"), "Sources : " + training.getSource(), 13, 630)
+	var usable : bool = _canUse(training)
+	startButton.disabled = not usable
+	startButton.modulate = Color.WHITE if usable else Color(1, 1, 1, 0.5)
+	var buttonLabel : Label = startButton.get_node("Label")
+	if _isOwned(training):
+		buttonLabel.text = "Déjà acquise : refaire le quiz"
+	elif usable:
+		buttonLabel.text = "Passer la formation : %d €" % int(training.getCost())
+	elif training.getCost() > m_money:
+		buttonLabel.text = "Pas assez d'argent"
+	else:
+		buttonLabel.text = "Pas assez de temps (%d h nécessaires)" % int(training.getTimeUsed())
 
 func _onStartPressed() -> void:
 	trainingChosen.emit(m_selected)
@@ -202,7 +240,6 @@ func _onStartPressed() -> void:
 func _onQuizStartPressed() -> void:
 	m_answers.clear()
 	m_questionIndex = 0
-	m_showingResult = false
 	explainPopup.hide()
 	var questions : Array[Question] = m_selected.getQuiz().getQuestions()
 	if questions.is_empty():
@@ -213,13 +250,6 @@ func _onQuizStartPressed() -> void:
 
 
 func _onChoicePressed(index : int) -> void:
-	if m_showingResult:
-		# On remet le bouton à sa place pour le prochain quiz
-		answerButtons[2].position = m_answerRect.position
-		answerButtons[2].size = m_answerRect.size
-		answerLabels[2].add_theme_font_size_override("font_size", 18)
-		showTrainings(m_trainings, m_money, m_time)
-		return
 	m_answers.append(index)
 	m_questionIndex += 1
 	var questions : Array[Question] = m_selected.getQuiz().getQuestions()
@@ -228,6 +258,9 @@ func _onChoicePressed(index : int) -> void:
 	else:
 		quizFinished.emit(m_selected, m_answers)
 
+func _onBackPressed() -> void:
+	backButton.hide()
+	showTrainings(m_trainings, m_money, m_time)
 
 func _runDemo() -> void:
 	var loader := FileLoader.new()
@@ -262,8 +295,4 @@ func _fitPopup(box : Control) -> void:
 func _updateList() -> void:
 	for button : Button in m_list.get_children():
 		var training : Training = button.get_meta("training")
-		var affordable : bool = training.getCost() <= m_money and training.getTimeUsed() <= m_time
-		button.disabled = not affordable
-		button.modulate = Color.WHITE if affordable else Color(0.55, 0.55, 0.55)
-		button.add_theme_stylebox_override("disabled", button.get_theme_stylebox("normal"))
-		button.add_theme_color_override("font_disabled_color", Color.BLACK)
+		button.modulate = Color.WHITE if _canUse(training) else Color(0.55, 0.55, 0.55)

@@ -1,12 +1,12 @@
 extends Node
 
-const HOURS_PER_DAY : int = 8
-const START_MONEY : float = 100.0
-const START_VIEWERS : int = 100
-const MAX_DAYS : int = 7
-const GAME_OVER_RATE : float = 0.5
-const MESSAGES_PER_DAY : int = 4
-const MAILS_PER_DAY : int = 3
+const HOURS_PER_DAY: int = 8
+const START_MONEY: float = 100.0
+const START_VIEWERS: int = 100
+const MAX_DAYS: int = 7
+const GAME_OVER_RATE: float = 0.5
+const MESSAGES_PER_DAY: int = 4
+const MAILS_PER_DAY: int = 3
 
 var m_day: int = 1
 var m_player
@@ -24,12 +24,13 @@ var m_streamNumber: int = 0
 var m_streamView = null
 var m_currentStream: Stream = null
 var m_desktop = null
-var m_dailyViewerMessages : Array[Message] = []
-var m_dailyViewerNames : Array[String] = []
-var m_dailyPartyMessages : Array[Message] = []
-var m_dailyPartyNames : Array[String] = []
+var m_dailyViewerMessages: Array[Message] = []
+var m_dailyViewerNames: Array[String] = []
+var m_dailyPartyMessages: Array[Message] = []
+var m_dailyPartyNames: Array[String] = []
 
 var m_pauseMenu = null
+
 
 func _ready() -> void:
 	add_to_group("game")
@@ -75,13 +76,13 @@ func endDay() -> void:
 			max(0, m_community.getRadicalizedCount() - m_dayStartRadicalized),
 			max(0, m_dayStartFollowers - m_community.getFollowers()),
 			maxf(0.0, m_player.getMoney() - m_dayStartMoney),
+			max(0, m_community.getFollowers() - m_dayStartFollowers),
 		)
 	)
 	if checkGameOver():
 		print("GAME OVER") # TODO : écran de fin
 		SceneLoader.openEndMenu()
-		
-		
+
 		return
 	m_day += 1
 	if m_day > MAX_DAYS:
@@ -185,7 +186,12 @@ func _onHomeClicked() -> void:
 func openMessages() -> void:
 	if not _closeOpenedApp():
 		return
-	var view = SceneLoader.getMessagingView("Messages privés (Viewers)", m_dailyViewerMessages, m_dailyViewerNames, m_player)
+	var view = SceneLoader.getMessagingView(
+		"Messages privés (Viewers)",
+		m_dailyViewerMessages,
+		m_dailyViewerNames,
+		m_player,
+	)
 	view.responseChosen.connect(_onActionChosen)
 	view.closed.connect(_onMessagingClosed)
 	m_desktop.openApp(view)
@@ -194,7 +200,12 @@ func openMessages() -> void:
 func openMails() -> void:
 	if not _closeOpenedApp():
 		return
-	var view = SceneLoader.getMessagingView("Boîte Mail (Partis & Associations)", m_dailyPartyMessages, m_dailyPartyNames, m_player)
+	var view = SceneLoader.getMessagingView(
+		"Boîte Mail (Partis & Associations)",
+		m_dailyPartyMessages,
+		m_dailyPartyNames,
+		m_player,
+	)
 	view.responseChosen.connect(_onActionChosen)
 	view.closed.connect(_onMessagingClosed)
 	m_desktop.openApp(view)
@@ -281,41 +292,30 @@ func openTraining() -> void:
 	var view = load("res://scenes/FormationScene.tscn").instantiate()
 	m_desktop.openApp(view)
 
-	# On ne propose pas les formations dont on a déjà la compétence
-	var owned: Array = m_player.getSkills().map(
-		func(skill: Skill) -> String:
-			return skill.getName(),
-	)
 	var trainings: Array[Training] = []
+	var owned: Array = []
 	for title in m_loader.getAllTrainingsTitle():
 		var training: Training = m_loader.getTrainingDetails(title)
-		if not training.getSkill().getName() in owned:
-			trainings.append(training)
+		trainings.append(training)
+		if _findSkill(training) != null:
+			owned.append(training.getTitle())
+	view.setOwned(owned)
 
-	# Achat : on retire l'argent et le temps
+	# Achat : seulement si la formation n'est pas déjà acquise
 	view.trainingChosen.connect(
 		func(training: Training) -> void:
-			m_player.useMoney(training.getMoneyUsed())
-			m_player.useTime(training.getTimeUsed())
+			if _findSkill(training) == null:
+				m_player.useMoney(training.getMoneyUsed())
+				m_player.useTime(training.getTimeUsed())
 			view.updateResources(m_player.getMoney(), m_player.getTime()),
 	)
 
-	# Fin du quiz : on donne la compétence au joueur
+	# Fin du quiz : nouvelle compétence, ou meilleur score gardé
 	view.quizFinished.connect(
 		func(training: Training, answers: Array[int]) -> void:
 			var score: float = training.getQuiz().getScore(answers)
-			var skill: Skill = training.createSkill(score)
-			m_player.addSkill(skill)
-			print(
-				"Compétences : ",
-				m_player.getSkills().map(
-					func(s: Skill) -> String:
-						return s.getName(),
-				),
-			)
-			trainings.erase(training)
+			var skill: Skill = _giveSkill(training, score)
 			view.showScore(score, skill)
-			# Plus de temps : on passe au jour suivant
 			if m_player.getTime() <= 0:
 				endDay()
 				view.updateResources(m_player.getMoney(), m_player.getTime()),
@@ -326,3 +326,45 @@ func openTraining() -> void:
 
 func getCommunity():
 	return m_community
+
+
+# La compétence du joueur correspondant à cette formation (null s'il ne l'a pas)
+func _findSkill(training: Training) -> Skill:
+	for skill: Skill in m_player.getSkills():
+		if skill.getName() == training.getSkill().getName():
+			return skill
+	return null
+
+
+# Première fois : on ajoute la compétence. Ensuite : on garde le meilleur score.
+func _giveSkill(training: Training, score: float) -> Skill:
+	var skill: Skill = _findSkill(training)
+	if skill == null:
+		skill = training.createSkill(score)
+		m_player.addSkill(skill)
+	elif score > skill.getScore():
+		skill.setScore(score)
+	return skill
+
+	# Données du journal : compétences du joueur et bilan de chaque jour terminé
+
+
+func getJournalSkills() -> Array:
+	return m_player.getSkills().map(
+		func(skill: Skill) -> Dictionary:
+			return { "name": skill.getName(), "value": skill.getScore() },
+	)
+
+
+func getJournalDays() -> Array:
+	return m_log.getDays().map(
+		func(data: LogData) -> Dictionary:
+			return {
+				"day": data.getDay(),
+				"sensitized": data.getSensitized(),
+				"radicalized": data.getRadicalized(),
+				"lost": data.getLost(),
+				"gained": data.getGained(),
+				"money": data.getMoneEarned(),
+			},
+	)
