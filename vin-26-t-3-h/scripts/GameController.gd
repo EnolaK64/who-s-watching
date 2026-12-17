@@ -3,11 +3,13 @@ extends Node
 const HOURS_PER_DAY: int = 8
 const START_MONEY: float = 100.0
 const START_VIEWERS: int = 100
-const MAX_DAYS: int = 1
+const MAX_DAYS: int = 7
 const GAME_OVER_RATE: float = 0.5
 const QUIZ_HOURS : float = 0.5
 const MESSAGES_PER_DAY: int = 4
 const MAILS_PER_DAY: int = 3
+# abonnés perdus si aucun stream dans la journée (5 %)
+const NO_STREAM_DECAY: float = 0.05
 
 
 var m_day: int = 1
@@ -20,6 +22,7 @@ var m_dayStartMoney: float = 0.0
 var m_dayStartFollowers: int = 0
 var m_dayStartSensitized: int = 0
 var m_dayStartRadicalized: int = 0
+var m_streamedToday: bool = false
 
 var m_loader: FileLoader
 var m_streamNumber: int = 0
@@ -59,6 +62,7 @@ func _ready() -> void:
 
 func startDay() -> void:
 	m_player.setTime(HOURS_PER_DAY)
+	m_streamedToday = false
 	m_desktop.setDay(m_day)
 	m_dayStartMoney = m_player.getMoney()
 	m_dayStartFollowers = m_community.getFollowers()
@@ -75,6 +79,9 @@ func startDay() -> void:
 
 
 func endDay() -> void:
+	# pas de stream aujourd'hui = perte d'abonnés
+	if not m_streamedToday:
+		m_community.gainedFollowers(-roundi(m_community.getFollowers() * NO_STREAM_DECAY))
 	m_log.addDay(
 		LogData.new(
 			m_day,
@@ -117,6 +124,7 @@ func _onActionChosen(action) -> void:
 	# Les gains d'un stream ne s'affichent sur le bureau qu'à la fin du live
 	var viewersBefore: int = m_community.getFollowers()
 	if action is Stream:
+		m_streamedToday = true
 		m_desktop.setLocked(true)
 
 	action.execute(m_player, m_community)

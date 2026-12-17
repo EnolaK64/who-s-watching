@@ -2,6 +2,8 @@ class_name Stream
 extends Action
 
 const DONATION_FACTOR : float = 0.25
+# portée gagnée par stream "abonnés", gardée toute la partie
+const REACH_PER_FOLLOWERS_STREAM : float = 0.05
 
 var m_subject : String
 var m_description : String
@@ -55,29 +57,34 @@ func computeResult(player : Player, community : Community) -> void:
 func applyResult(player : Player, community : Community) -> void:
 	community.moveViewers(m_result.getMovedViewers())
 	community.gainedFollowers(m_result.getFollowersChange())
+	if m_type == "FOLLOWERS":
+		community.addReach(REACH_PER_FOLLOWERS_STREAM)
 	player.earnMoney(m_result.getDonations())
 
 
 # Ce que le stream devrait rapporter, sans rien changer (pour l'afficher sur la carte)
 func preview(player : Player, community : Community) -> StreamResult:
-	var movedViewers : int = _computeMovedViewers(player)
-	var followersChange : int = _computeFollowersChange(community.getDirection(), community.getFollowers())
+	var movedViewers : int = _computeMovedViewers(player, community.getFollowers())
+	var growth : float = community.getReach() * player.getEffectMultiplier(Enums.SkillEffect.STREAM_AUDIENCE)
+	var followersChange : int = _computeFollowersChange(community.getDirection(), community.getFollowers(), growth)
 	var donations : float = _computeDonations(player, community.getFollowers() + followersChange)
 	return StreamResult.new(donations, movedViewers, followersChange)
 
 
-func _computeMovedViewers(player : Player) -> int:
-	return roundi(m_baseImpact * player.getImpactMultiplier(m_orientation))
+# baseImpact = % des abonnés déplacés
+func _computeMovedViewers(player : Player, followers : int) -> int:
+	return roundi(followers * m_baseImpact / 100.0 * player.getImpactMultiplier(m_orientation))
 
 
-func _computeFollowersChange(direction : Enums.Orientation, followers : int) -> int:
+# growth = portée x bonus audience, multiplie les gains seulement
+func _computeFollowersChange(direction : Enums.Orientation, followers : int, growth : float = 1.0) -> int:
 	if m_followersGain > 0.0:
-		return roundi(followers * m_followersGain / 100.0)
+		return roundi(followers * m_followersGain / 100.0 * growth)
 	if m_orientation == Enums.Orientation.NEUTRAL:
 		return 0
 	var change : int = roundi(followers * abs(m_baseImpact) / 100.0)
 	if direction == Enums.Orientation.NEUTRAL or direction == m_orientation:
-		return change
+		return roundi(change * growth)
 	return -change
 
 

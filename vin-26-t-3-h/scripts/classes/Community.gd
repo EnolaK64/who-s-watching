@@ -3,6 +3,8 @@ class_name Community
 var m_sensitizedCount: int
 var m_radicalizedCount: int
 var m_viewerCount: int
+# portée : multiplie les abonnés gagnés en stream, ne baisse jamais
+var m_reach: float = 1.0
 
 signal statsChanged()
 
@@ -65,6 +67,15 @@ func getRadicalizationRate() -> float:
 	if m_viewerCount <= 0:
 		return 0.0
 	return float(m_radicalizedCount) / float(m_viewerCount)
+
+
+func getReach() -> float:
+	return m_reach
+
+
+func addReach(amount: float) -> void:
+	m_reach += amount
+	statsChanged.emit()
 
 
 func getFollowers() -> int:
