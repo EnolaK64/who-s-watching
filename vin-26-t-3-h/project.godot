@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 SceneLoader="*uid://b7dey17n0a8af"
+MusicPlayer="*res://scripts/classes/MusicPlayer.gd"
 
 [display]
 
