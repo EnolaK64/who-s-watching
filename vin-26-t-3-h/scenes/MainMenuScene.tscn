@@ -5,18 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://ddhfc6lt7cqoy" path="res://content/scene_assets/MainMenu/referenceImage.png" id="3_aicb3"]
 [ext_resource type="Texture2D" uid="uid://fa88ltklfq8s" path="res://content/scene_assets/MainMenu/diary.png" id="4_pi2b6"]
 [ext_resource type="Texture2D" uid="uid://bds11ry7jy6uv" path="res://content/scene_assets/MainMenu/pauseBtn.png" id="5_buumc"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pwmvq"]
-content_margin_left = 20.0
-content_margin_top = 20.0
-content_margin_right = 20.0
-content_margin_bottom = 20.0
-bg_color = Color(0.35686275, 0.05490196, 0.6431373, 1)
-border_color = Color(0, 0.7294118, 0, 1)
-corner_radius_top_left = 50
-corner_radius_top_right = 50
-corner_radius_bottom_right = 50
-corner_radius_bottom_left = 50
+[ext_resource type="Texture2D" path="res://content/scene_assets/MainMenu/playIcon.svg" id="6_play"]
 
 [node name="MainMenuScene" type="Control" unique_id=2023258803]
 layout_mode = 3
@@ -81,7 +70,7 @@ anchor_right = 0.7881944
 anchor_bottom = 0.5308642
 metadata/_edit_use_anchors_ = true
 
-[node name="btnPlay" type="Button" parent="background/Control" unique_id=477012255]
+[node name="btnPlay" type="TextureButton" parent="background/Control" unique_id=477012255]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.31374723
@@ -90,11 +79,10 @@ anchor_right = 0.6862528
 anchor_bottom = 0.68600684
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 50
-theme_override_styles/normal = SubResource("StyleBoxFlat_pwmvq")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_pwmvq")
-theme_override_styles/hover = SubResource("StyleBoxFlat_pwmvq")
-text = "Jouer"
+tooltip_text = "Jouer"
+texture_normal = ExtResource("6_play")
+ignore_texture_size = true
+stretch_mode = 5
 metadata/_edit_use_anchors_ = true
 
 [node name="MarginArgent" type="MarginContainer" parent="." unique_id=1854444514]

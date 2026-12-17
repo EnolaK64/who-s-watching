@@ -22,6 +22,7 @@ var m_dayStartRadicalized: int = 0
 var m_loader: FileLoader
 var m_streamNumber: int = 0
 var m_streamView = null
+var m_currentStream: Stream = null
 var m_desktop = null
 var m_dailyViewerMessages : Array[Message] = []
 var m_dailyViewerNames : Array[String] = []
@@ -106,16 +107,21 @@ func _onActionChosen(action) -> void:
 		print("Pas assez de temps pour cette action")
 		return
 
-	action.execute(m_player, m_community)
+	# pour le stream, l'argent et les abonnés ne sont donnés qu'à la fin (_onStreamFinished)
+	if action is Stream:
+		action.computeResult(m_player, m_community)
+	else:
+		action.execute(m_player, m_community)
 	m_player.useTime(action.getTimeUsed())
 
 	if action is Stream:
+		m_currentStream = action
 		m_streamView.startLive(action, action.getResult(), m_community.getFollowers())
 	# TODO : Training et Message
 
 
 func openStream() -> void:
-	if m_desktop.hasOpenedApp():
+	if not _closeOpenedApp():
 		return
 	var roundCount: int = m_loader.getStreamRoundCount()
 	if roundCount == 0:
@@ -142,6 +148,9 @@ func _hasEnoughTimeForOneSubject(subjects: Array[Stream]) -> bool:
 
 
 func _onStreamFinished() -> void:
+	if m_currentStream != null:
+		m_currentStream.applyResult(m_player, m_community)
+		m_currentStream = null
 	m_streamView.queue_free()
 	m_streamView = null
 	# on revient sur le bureau, le joueur choisit sa prochaine action
@@ -149,8 +158,22 @@ func _onStreamFinished() -> void:
 		endDay()
 
 
+# ferme l'appli ouverte pour pouvoir en ouvrir une autre depuis la barre des tâches
+# renvoie faux si on est en plein stream, là on ne peut rien ouvrir d'autre
+func _closeOpenedApp() -> bool:
+	if not m_desktop.hasOpenedApp():
+		return true
+	if m_streamView != null and m_streamView.isLive():
+		return false
+	_onHomeClicked()
+	return true
+
+
 # Icône ordi de la barre des tâches : on ferme l'appli ouverte et on revient au bureau
 func _onHomeClicked() -> void:
+	# pendant le direct on ne peut pas quitter, il faut finir le stream
+	if m_streamView != null and m_streamView.isLive():
+		return
 	if m_streamView != null:
 		_onStreamFinished()
 	else:
@@ -160,7 +183,7 @@ func _onHomeClicked() -> void:
 
 
 func openMessages() -> void:
-	if m_desktop.hasOpenedApp():
+	if not _closeOpenedApp():
 		return
 	var view = SceneLoader.getMessagingView("Messages privés (Viewers)", m_dailyViewerMessages, m_dailyViewerNames, m_player)
 	view.responseChosen.connect(_onActionChosen)
@@ -169,7 +192,7 @@ func openMessages() -> void:
 
 
 func openMails() -> void:
-	if m_desktop.hasOpenedApp():
+	if not _closeOpenedApp():
 		return
 	var view = SceneLoader.getMessagingView("Boîte Mail (Partis & Associations)", m_dailyPartyMessages, m_dailyPartyNames, m_player)
 	view.responseChosen.connect(_onActionChosen)
@@ -185,7 +208,7 @@ func _onMessagingClosed() -> void:
 
 # Appli Apparence : choix du fond d'écran du bureau
 func openAppearance() -> void:
-	if m_desktop.hasOpenedApp():
+	if not _closeOpenedApp():
 		return
 	var appearanceView = SceneLoader.getAppearanceView()
 	appearanceView.wallpaperChosen.connect(_onWallpaperChosen)
@@ -253,7 +276,7 @@ func _onPauseQuit() -> void:
 
 
 func openTraining() -> void:
-	if m_desktop.hasOpenedApp():
+	if not _closeOpenedApp():
 		return
 	var view = load("res://scenes/FormationScene.tscn").instantiate()
 	m_desktop.openApp(view)

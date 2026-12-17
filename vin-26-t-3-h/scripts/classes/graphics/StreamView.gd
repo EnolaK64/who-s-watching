@@ -200,6 +200,11 @@ func _makeCardStyle(color : Color, borderColor : Color = Color.TRANSPARENT) -> S
 	return style
 
 
+# vrai dès qu'un sujet est choisi et que le direct a commencé
+func isLive() -> bool:
+	return m_stream != null
+
+
 func _onSubjectPressed(stream) -> void:
 	subjectChosen.emit(stream)
 
@@ -354,6 +359,13 @@ func _stopCamera() -> void:
 	if m_cameraFeed != null:
 		m_cameraFeed.feed_is_active = false
 		m_cameraFeed = null
+	# sans ça la texture de la caméra éteinte reste affichée, on laisse juste l'écran noir
+	m_cameraHasFrame = false
+	cameraRect.texture = null
+	cameraRect.material = null
+	cameraRect.visible = false
+	cameraLabel.visible = false
+	fakeStreamer.visible = false
 
 
 func _exit_tree() -> void:

@@ -67,6 +67,10 @@ func _ready() -> void:
 	$Screen/Taskbar/Apps/btnAppearance.pressed.connect(appearanceClicked.emit)
 	$Screen/Taskbar/Apps/btnMail.pressed.connect(mailClicked.emit)
 
+	# Effet de survol sur tous les boutons du bureau (barre des tâches, icônes, pause...)
+	# pour qu'on comprenne qu'ils sont cliquables
+	ButtonHover.applyToChildren(self)
+
 	# La jauge : on replace le curseur si sa taille change
 	gaugeClip.resized.connect(_placeCursor)
 	_placeCursor()

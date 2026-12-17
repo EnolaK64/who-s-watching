@@ -15,6 +15,8 @@ func _ready() -> void:
 	btnDiary.pivot_offset = btnDiary.size / 2.0
 	btnDiary.mouse_entered.connect(_animateDiary.bind(1.0, 1.05))
 	btnDiary.mouse_exited.connect(_animateDiary.bind(0.0, 1.0))
+	ButtonHover.apply(btn)
+	ButtonHover.apply($background/btnPause)
 
 
 # hover : force de la lueur (0 à 1), zoom : taille du journal

@@ -42,18 +42,20 @@ func getMoneyEarned() -> float:
 
 
 func execute(player : Player, community : Community) -> void:
-	var direction : Enums.Orientation = community.getDirection()
+	computeResult(player, community)
+	applyResult(player, community)
 
-	var movedViewers : int = _computeMovedViewers(player)
-	community.moveViewers(movedViewers)
 
-	var followersChange : int = _computeFollowersChange(direction, community.getFollowers())
-	community.gainedFollowers(followersChange)
+# calcule ce que le stream rapporte sans encore le donner au joueur
+func computeResult(player : Player, community : Community) -> void:
+	m_result = preview(player, community)
 
-	var donations : float = _computeDonations(player, community.getFollowers())
-	player.earnMoney(donations)
 
-	m_result = StreamResult.new(donations, movedViewers, followersChange)
+# donne au joueur ce qui a été calculé, appelée à la fin du stream
+func applyResult(player : Player, community : Community) -> void:
+	community.moveViewers(m_result.getMovedViewers())
+	community.gainedFollowers(m_result.getFollowersChange())
+	player.earnMoney(m_result.getDonations())
 
 
 # Ce que le stream devrait rapporter, sans rien changer (pour l'afficher sur la carte)

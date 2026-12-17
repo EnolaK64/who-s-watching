@@ -26,6 +26,7 @@ func _ready() -> void:
 	restartButton.pressed.connect(_onRestartPressed)
 	muteButton.toggled.connect(_onMuteToggled)
 	quitButton.pressed.connect(_onQuitPressed)
+	ButtonHover.applyToChildren(self)
 
 
 func _input(event : InputEvent) -> void:
