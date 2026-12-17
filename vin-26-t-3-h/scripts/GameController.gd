@@ -307,6 +307,9 @@ func openTraining() -> void:
 		return
 	var view = load("res://scenes/FormationScene.tscn").instantiate()
 	m_desktop.openApp(view, "Formation")
+	view.quizRunningChanged.connect(m_desktop.setTaskbarLocked)
+	# si formation est fermée pendant le quiz la barre ne doit pas rester bloquée
+	view.tree_exited.connect(m_desktop.setTaskbarLocked.bind(false))
 	view.quizMinimized.connect(
 		func() -> void:
 			m_desktop.minimizeApp(preload("res://content/scene_assets/Desktop/quizIcon.svg"), "Quiz"),
