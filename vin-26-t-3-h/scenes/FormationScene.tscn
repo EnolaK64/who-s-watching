@@ -120,7 +120,7 @@ offset_top = 3.0
 offset_right = 196.0
 offset_bottom = 31.0
 theme_override_colors/font_color = Color(0.9515795, 0.95157963, 0.9515795, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 16
 text = "Nom de Formation"
 
 [node name="FormationCost" type="Label" parent="FormationScreen/MainView/FormationListBack/FormationBtn" unique_id=758589575]
@@ -132,7 +132,7 @@ offset_top = 27.0
 offset_right = 70.072
 offset_bottom = 55.0
 theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.93408036, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 14
 text = "Cout : "
 
 [node name="FormationDetailsPanel" type="Control" parent="FormationScreen/MainView" unique_id=1631839391]
@@ -157,7 +157,7 @@ offset_left = 23.0
 offset_top = 22.0
 offset_right = 292.944
 offset_bottom = 71.0
-theme_override_font_sizes/font_size = 31
+theme_override_font_sizes/font_size = 24
 text = "Nom de formation"
 
 [node name="DurationLabel" type="Label" parent="FormationScreen/MainView/FormationDetailsPanel/Description" unique_id=345845962]
@@ -166,7 +166,7 @@ offset_left = 23.0
 offset_top = 70.0
 offset_right = 98.0
 offset_bottom = 98.0
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 16
 text = "Durée : "
 
 [node name="DescriptionLabel" type="Label" parent="FormationScreen/MainView/FormationDetailsPanel/Description" unique_id=1236827061]
@@ -175,7 +175,7 @@ offset_left = 23.0
 offset_top = 102.0
 offset_right = 125.0
 offset_bottom = 125.0
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 16
 text = "Description : "
 
 [node name="SourcesLabel" type="Label" parent="FormationScreen/MainView/FormationDetailsPanel/Description" unique_id=599921974]
@@ -201,7 +201,7 @@ offset_top = 3.0
 offset_right = 539.0
 offset_bottom = 48.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 20
 text = "Passer la formation : cout"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -236,7 +236,7 @@ offset_left = 229.0
 offset_top = 16.0
 offset_right = 475.0
 offset_bottom = 61.0
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 24
 text = "Nom formation"
 horizontal_alignment = 1
 
@@ -246,7 +246,7 @@ offset_left = 33.0
 offset_top = 108.0
 offset_right = 182.0
 offset_bottom = 144.0
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 20
 text = "Explanation"
 justification_flags = 171
 
@@ -256,7 +256,7 @@ offset_top = 456.0
 offset_right = 768.0
 offset_bottom = 520.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 29
+theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_jy2f2")
 text = "Passer le quiz"
 
@@ -289,7 +289,7 @@ offset_left = 51.0
 offset_top = 14.0
 offset_right = 249.0
 offset_bottom = 59.0
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 24
 text = "QUIZ RAPIDE"
 horizontal_alignment = 1
 justification_flags = 171
@@ -300,7 +300,7 @@ offset_left = 62.0
 offset_top = 124.0
 offset_right = 185.0
 offset_bottom = 163.0
-theme_override_font_sizes/font_size = 29
+theme_override_font_sizes/font_size = 22
 text = "Question"
 
 [node name="Formationbtn" type="Button" parent="FormationScreen/QuizPopup/TextureRec" unique_id=1354696657]
@@ -318,7 +318,7 @@ offset_top = 3.0
 offset_right = 483.0
 offset_bottom = 48.0
 theme_override_colors/font_color = Color(0.9297146, 0.9297147, 0.9297146, 1)
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 24
 text = "Passer la formation : cout"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -339,7 +339,7 @@ offset_top = 4.0
 offset_right = 492.0
 offset_bottom = 49.0
 theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.93408036, 1)
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 24
 text = "Passer la formation : cout"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -360,7 +360,7 @@ offset_top = 2.0
 offset_right = 485.0
 offset_bottom = 47.0
 theme_override_colors/font_color = Color(0.91228896, 0.9122889, 0.91228884, 1)
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 24
 text = "Passer la formation : cout"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -373,6 +373,6 @@ offset_top = 454.0
 offset_right = 769.0
 offset_bottom = 518.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 29
+theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_jy2f2")
 text = "Retour à la liste"

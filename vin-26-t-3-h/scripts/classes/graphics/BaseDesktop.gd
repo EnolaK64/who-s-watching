@@ -21,6 +21,11 @@ signal streamClicked
 signal trainingClicked
 signal appearanceClicked
 signal mailClicked
+# boutons de la barre de fenêtre de l'appli ouverte
+signal appMinimizeClicked
+signal appCloseClicked
+# bouton de l'appli réduite dans la barre des tâches (le quiz)
+signal minimizedAppClicked
 
 # Position du curseur : 0.5 = milieu, on garde une marge pour qu'il reste visible
 const CURSOR_MIN : float = 0.03
@@ -35,6 +40,14 @@ var m_maxDays : int = 1
 var m_cursorTween : Tween = null
 var m_cursorRatio : float = 0.5
 var m_openedApp : Control = null
+var m_appTitle : String = ""
+var m_windowBar : WindowBar = null
+var m_minimizedApp : Control = null
+var m_minimizedTitle : String = ""
+var m_minimizedButton : TextureButton = null
+
+const WINDOW_BAR_HEIGHT : float = 26.0
+const APP_AREA_TOP : float = 5.0
 
 
 func setup(player : Player, community : Community, day : int, maxDays : int) -> void:
@@ -71,6 +84,19 @@ func _ready() -> void:
 	# pour qu'on comprenne qu'ils sont cliquables
 	ButtonHover.applyToChildren(self)
 
+	# barre de fenêtre en haut de l'écran violet, visible seulement quand une appli a un titre
+	# créée après applyToChildren car elle gère déjà l'effet de ses boutons
+	m_windowBar = WindowBar.new()
+	m_windowBar.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	m_windowBar.offset_left = 5
+	m_windowBar.offset_right = -5
+	m_windowBar.offset_top = APP_AREA_TOP
+	m_windowBar.offset_bottom = APP_AREA_TOP + WINDOW_BAR_HEIGHT
+	m_windowBar.visible = false
+	m_windowBar.minimizeClicked.connect(appMinimizeClicked.emit)
+	m_windowBar.closeClicked.connect(appCloseClicked.emit)
+	$Screen.add_child(m_windowBar)
+
 	# La jauge : on replace le curseur si sa taille change
 	gaugeClip.resized.connect(_placeCursor)
 	_placeCursor()
@@ -85,11 +111,65 @@ func setDay(day : int) -> void:
 
 # Ouvre une "appli" (stream, messages...) dans la zone violette du bureau
 # Les icônes du bureau sont cachées tant que l'appli est ouverte
-func openApp(view : Control) -> void:
+# avec un titre, l'appli a une barre de fenêtre en haut
+func openApp(view : Control, title : String = "") -> void:
 	m_openedApp = view
 	home.visible = false
 	view.tree_exited.connect(_onAppClosed.bind(view))
+	_showWindowBar(title)
 	appArea.add_child(view)
+
+
+func _showWindowBar(title : String) -> void:
+	m_appTitle = title
+	m_windowBar.visible = title != ""
+	m_windowBar.setTitle(title)
+	appArea.offset_top = APP_AREA_TOP + (WINDOW_BAR_HEIGHT if title != "" else 0.0)
+
+
+# cache l'appli ouverte sans la fermer et met un bouton dans la barre des tâches pour la rouvrir
+func minimizeApp(icon : Texture2D, tooltip : String) -> void:
+	if m_openedApp == null:
+		return
+	m_minimizedApp = m_openedApp
+	m_minimizedTitle = m_appTitle
+	m_minimizedApp.visible = false
+	m_openedApp = null
+	home.visible = true
+	_showWindowBar("")
+
+	m_minimizedButton = TextureButton.new()
+	m_minimizedButton.texture_normal = icon
+	m_minimizedButton.ignore_texture_size = true
+	m_minimizedButton.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	m_minimizedButton.custom_minimum_size = Vector2(48, 0)
+	m_minimizedButton.tooltip_text = tooltip
+	m_minimizedButton.pressed.connect(minimizedAppClicked.emit)
+	ButtonHover.apply(m_minimizedButton)
+	$Screen/Taskbar/Apps.add_child(m_minimizedButton)
+
+
+# remet l'appli réduite à l'écran (il ne faut pas qu'une autre appli soit ouverte)
+func restoreMinimizedApp() -> void:
+	if m_minimizedApp == null:
+		return
+	m_openedApp = m_minimizedApp
+	m_openedApp.visible = true
+	home.visible = false
+	_showWindowBar(m_minimizedTitle)
+	_clearMinimized()
+
+
+func hasMinimizedApp() -> bool:
+	return m_minimizedApp != null
+
+
+func _clearMinimized() -> void:
+	m_minimizedApp = null
+	m_minimizedTitle = ""
+	if m_minimizedButton != null:
+		m_minimizedButton.queue_free()
+		m_minimizedButton = null
 
 
 func closeApp() -> void:
@@ -108,10 +188,14 @@ func hasOpenedApp() -> bool:
 
 
 func _onAppClosed(view : Control) -> void:
+	if view == m_minimizedApp:
+		_clearMinimized()
+		return
 	if view != m_openedApp:
 		return
 	m_openedApp = null
 	home.visible = true
+	_showWindowBar("")
 
 
 func refresh() -> void:

@@ -3,7 +3,7 @@ extends Node
 const HOURS_PER_DAY: int = 8
 const START_MONEY: float = 100.0
 const START_VIEWERS: int = 100
-const MAX_DAYS: int = 7
+const MAX_DAYS: int = 1
 const GAME_OVER_RATE: float = 0.5
 const MESSAGES_PER_DAY: int = 4
 const MAILS_PER_DAY: int = 3
@@ -47,6 +47,10 @@ func _ready() -> void:
 	m_desktop.appearanceClicked.connect(openAppearance)
 	m_desktop.messageClicked.connect(openMessages)
 	m_desktop.mailClicked.connect(openMails)
+	# réduire fait comme fermer pour toutes les applis, sauf le quiz qui gère le sien
+	m_desktop.appMinimizeClicked.connect(_onHomeClicked)
+	m_desktop.appCloseClicked.connect(_onHomeClicked)
+	m_desktop.minimizedAppClicked.connect(_restoreMinimizedApp)
 	add_child(m_desktop)
 	startDay()
 
@@ -137,7 +141,7 @@ func openStream() -> void:
 	m_streamView = SceneLoader.getStreamView(subjects, m_loader, m_player, m_community)
 	m_streamView.subjectChosen.connect(_onActionChosen)
 	m_streamView.streamFinished.connect(_onStreamFinished)
-	m_desktop.openApp(m_streamView)
+	m_desktop.openApp(m_streamView, "Stream")
 
 
 # Vrai s'il reste assez de temps pour faire au moins un des sujets
@@ -170,6 +174,13 @@ func _closeOpenedApp() -> bool:
 	return true
 
 
+# bouton du quiz réduit dans la barre des tâches
+func _restoreMinimizedApp() -> void:
+	if not _closeOpenedApp():
+		return
+	m_desktop.restoreMinimizedApp()
+
+
 # Icône ordi de la barre des tâches : on ferme l'appli ouverte et on revient au bureau
 func _onHomeClicked() -> void:
 	# pendant le direct on ne peut pas quitter, il faut finir le stream
@@ -194,7 +205,7 @@ func openMessages() -> void:
 	)
 	view.responseChosen.connect(_onActionChosen)
 	view.closed.connect(_onMessagingClosed)
-	m_desktop.openApp(view)
+	m_desktop.openApp(view, "Messages")
 
 
 func openMails() -> void:
@@ -208,7 +219,7 @@ func openMails() -> void:
 	)
 	view.responseChosen.connect(_onActionChosen)
 	view.closed.connect(_onMessagingClosed)
-	m_desktop.openApp(view)
+	m_desktop.openApp(view, "Mail")
 
 
 func _onMessagingClosed() -> void:
@@ -289,8 +300,16 @@ func _onPauseQuit() -> void:
 func openTraining() -> void:
 	if not _closeOpenedApp():
 		return
+	# si le quiz est réduit on le rouvre au lieu d'ouvrir une deuxième formation
+	if m_desktop.hasMinimizedApp():
+		m_desktop.restoreMinimizedApp()
+		return
 	var view = load("res://scenes/FormationScene.tscn").instantiate()
-	m_desktop.openApp(view)
+	m_desktop.openApp(view, "Formation")
+	view.quizMinimized.connect(
+		func() -> void:
+			m_desktop.minimizeApp(preload("res://content/scene_assets/Desktop/quizIcon.svg"), "Quiz"),
+	)
 
 	var trainings: Array[Training] = []
 	var owned: Array = []

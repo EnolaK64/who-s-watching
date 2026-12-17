@@ -103,13 +103,13 @@ layout_mode = 2
 [node name="TitleLabel" type="Label" parent="RootMargin/MainLayout/Header" unique_id=890765275]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 18
 text = "Messages privés"
 
 [node name="CostLabel" type="Label" parent="RootMargin/MainLayout/Header" unique_id=491813404]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.36, 0.88, 0.9, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 14
 text = "Coût : 1 h / réponse"
 
 [node name="CloseButton" type="Button" parent="RootMargin/MainLayout/Header" unique_id=1052980181]
@@ -149,7 +149,7 @@ theme_override_constants/separation = 12
 [node name="SenderLabel" type="Label" parent="RootMargin/MainLayout/Body/ChatPanel/ChatLayout" unique_id=1662659634]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.36, 0.88, 0.9, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 16
 text = "Sélectionne une conversation"
 
 [node name="MessageScroll" type="ScrollContainer" parent="RootMargin/MainLayout/Body/ChatPanel/ChatLayout" unique_id=954599631]
@@ -168,7 +168,7 @@ theme_override_styles/panel = SubResource("StyleBox_incomingBubble")
 
 [node name="IncomingText" type="Label" parent="RootMargin/MainLayout/Body/ChatPanel/ChatLayout/MessageScroll/MessagesBox/IncomingBubble" unique_id=1254872424]
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 14
 text = "..."
 autowrap_mode = 3
 
@@ -179,7 +179,7 @@ theme_override_styles/panel = SubResource("StyleBox_replyBubble")
 
 [node name="ReplyText" type="Label" parent="RootMargin/MainLayout/Body/ChatPanel/ChatLayout/MessageScroll/MessagesBox/ReplyBubble" unique_id=1794937575]
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 14
 autowrap_mode = 3
 
 [node name="FeedbackBox" type="PanelContainer" parent="RootMargin/MainLayout/Body/ChatPanel/ChatLayout/MessageScroll/MessagesBox" unique_id=591581988]
@@ -190,14 +190,14 @@ theme_override_styles/panel = SubResource("StyleBox_feedbackBox")
 [node name="FeedbackText" type="Label" parent="RootMargin/MainLayout/Body/ChatPanel/ChatLayout/MessageScroll/MessagesBox/FeedbackBox" unique_id=1374140966]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.55, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 12
 autowrap_mode = 3
 
 [node name="StatusLabel" type="Label" parent="RootMargin/MainLayout/Body/ChatPanel/ChatLayout" unique_id=651896558]
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.45, 0.45, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 12
 text = "Pas assez de temps disponible pour répondre aujourd'hui."
 
 [node name="ResponsesBox" type="VBoxContainer" parent="RootMargin/MainLayout/Body/ChatPanel/ChatLayout" unique_id=1504386490]
