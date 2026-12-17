@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://ykuye6xpeq2f"]
+
+[ext_resource type="Script" path="res://scripts/classes/graphics/EndMenuScene.gd" id="1_wfns0"]
+[ext_resource type="Texture2D" path="res://content/scene_assets/EndMenu/arrowRight.png" id="2_ckmov"]
+[ext_resource type="Texture2D" uid="uid://c3pj8crj82fja" path="res://content/scene_assets/EndMenu/background.png" id="2_knyn4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ieo0w"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.36078432, 0.88235295, 0.9019608, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_ckmov"]
+font_size = 23
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_pwmvq"]
+font_size = 37
+
+[node name="EndMenu" type="Control" unique_id=165965687]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wfns0")
+
+[node name="imgBackground" type="TextureRect" parent="." unique_id=880820198]
+custom_minimum_size = Vector2(1000, 400)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.065972224
+anchor_top = 0.19135803
+anchor_right = 0.9340278
+anchor_bottom = 0.80864197
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_knyn4")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="imgBackground" unique_id=947321888]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.003
+anchor_top = 0.2275
+anchor_right = 0.997
+anchor_bottom = 1.01
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="imgBackground/MarginContainer" unique_id=2097155549]
+layout_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel2" type="PanelContainer" parent="imgBackground/MarginContainer/VBoxContainer" unique_id=636992948]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_ieo0w")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="imgBackground/MarginContainer/VBoxContainer/Panel2" unique_id=778237218]
+layout_mode = 2
+
+[node name="lblTotalFollow" type="Label" parent="imgBackground/MarginContainer/VBoxContainer/Panel2/HBoxContainer" unique_id=1414002681]
+layout_mode = 2
+text = "Nombre total d'abonnés : "
+label_settings = SubResource("LabelSettings_ckmov")
+vertical_alignment = 1
+
+[node name="lblTotalFollowFill" type="Label" parent="imgBackground/MarginContainer/VBoxContainer/Panel2/HBoxContainer" unique_id=277716645]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_ckmov")
+vertical_alignment = 1
+
+[node name="Panel" type="PanelContainer" parent="imgBackground/MarginContainer/VBoxContainer" unique_id=1929480404]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_ieo0w")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="imgBackground/MarginContainer/VBoxContainer/Panel" unique_id=845833498]
+layout_mode = 2
+
+[node name="lblTotalSensitized" type="Label" parent="imgBackground/MarginContainer/VBoxContainer/Panel/HBoxContainer3" unique_id=1024526919]
+layout_mode = 2
+text = "Nombre total de personnes sensibilisés : "
+label_settings = SubResource("LabelSettings_ckmov")
+vertical_alignment = 1
+
+[node name="lblTotalSensitizedFill" type="Label" parent="imgBackground/MarginContainer/VBoxContainer/Panel/HBoxContainer3" unique_id=615934404]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_ckmov")
+vertical_alignment = 1
+
+[node name="Panel3" type="PanelContainer" parent="imgBackground/MarginContainer/VBoxContainer" unique_id=795356002]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_ieo0w")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="imgBackground/MarginContainer/VBoxContainer/Panel3" unique_id=1383595947]
+layout_mode = 2
+
+[node name="lblTotalRadicalized" type="Label" parent="imgBackground/MarginContainer/VBoxContainer/Panel3/HBoxContainer2" unique_id=601935596]
+layout_mode = 2
+text = "Nombre total de personnes radicalisés : "
+label_settings = SubResource("LabelSettings_ckmov")
+vertical_alignment = 1
+
+[node name="lblTotalRadicalizedFill" type="Label" parent="imgBackground/MarginContainer/VBoxContainer/Panel3/HBoxContainer2" unique_id=593785384]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_ckmov")
+vertical_alignment = 1
+
+[node name="lblTitle" type="Label" parent="imgBackground" unique_id=2048725075]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.003
+anchor_top = 0.005000002
+anchor_right = 1.001
+anchor_bottom = 0.175
+offset_right = -6.1035156e-05
+grow_horizontal = 2
+text = "Récapitulatif de fin"
+label_settings = SubResource("LabelSettings_pwmvq")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="btnNext" type="TextureButton" parent="imgBackground" unique_id=1121845016]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8307292
+anchor_top = 0.6697531
+anchor_right = 0.9175347
+anchor_bottom = 0.7808642
+offset_left = 50.270813
+offset_top = 42.098755
+offset_right = 50.270813
+offset_bottom = 42.098755
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("2_ckmov")
+texture_pressed = ExtResource("2_ckmov")
+texture_hover = ExtResource("2_ckmov")
+texture_disabled = ExtResource("2_ckmov")
+texture_focused = ExtResource("2_ckmov")
+ignore_texture_size = true
+stretch_mode = 4
+
+[connection signal="pressed" from="imgBackground/btnNext" to="." method="btnNextClick"]

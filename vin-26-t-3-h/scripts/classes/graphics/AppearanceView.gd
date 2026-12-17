@@ -34,7 +34,8 @@ func _addChoice(texture : Texture2D, title : String) -> void:
 	button.custom_minimum_size = PREVIEW_SIZE
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.tooltip_text = title
-	button.pressed.connect(func() -> void: wallpaperChosen.emit(texture))
+	# bind() donne la texture à la fonction quand on clique
+	button.pressed.connect(_onChoicePressed.bind(texture))
 	choice.add_child(button)
 
 	# L'aperçu est dessiné par-dessus le bouton, sans bloquer le clic
@@ -60,3 +61,7 @@ func _addChoice(texture : Texture2D, title : String) -> void:
 	choice.add_child(label)
 
 	grid.add_child(choice)
+
+
+func _onChoicePressed(texture : Texture2D) -> void:
+	wallpaperChosen.emit(texture)

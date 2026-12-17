@@ -1,27 +1,27 @@
 extends Node
 
-const HOURS_PER_DAY : int = 8
-const START_MONEY : float = 100.0
-const START_VIEWERS : int = 100
-const MAX_DAYS : int = 7
-const GAME_OVER_RATE : float = 0.5
+const HOURS_PER_DAY: int = 8
+const START_MONEY: float = 100.0
+const START_VIEWERS: int = 100
+const MAX_DAYS: int = 7
+const GAME_OVER_RATE: float = 0.5
 
-
-var m_day : int = 1
+var m_day: int = 1
 var m_player
 var m_community
 var m_log
-var m_messages : Array = []
+var m_messages: Array = []
 var m_view
-var m_dayStartMoney : float = 0.0
-var m_dayStartFollowers : int = 0
-var m_dayStartSensitized : int = 0
-var m_dayStartRadicalized : int = 0
+var m_dayStartMoney: float = 0.0
+var m_dayStartFollowers: int = 0
+var m_dayStartSensitized: int = 0
+var m_dayStartRadicalized: int = 0
 
-var m_loader : FileLoader
-var m_streamNumber : int = 0
-var m_streamView = null  
+var m_loader: FileLoader
+var m_streamNumber: int = 0
+var m_streamView = null
 var m_desktop = null
+
 
 func _ready() -> void:
 	add_to_group("game")
@@ -33,13 +33,15 @@ func _ready() -> void:
 	m_desktop.streamClicked.connect(openStream)
 	m_desktop.homeClicked.connect(_onHomeClicked)
 	m_desktop.powerClicked.connect(_onPowerClicked)
-	m_desktop.messageClicked.connect(func() -> void: print("TODO : ouvrir les messages"))
+	m_desktop.messageClicked.connect(
+		func() -> void:
+			print("TODO : ouvrir les messages"),
+	)
 	m_desktop.trainingClicked.connect(openTraining)
 	m_desktop.appearanceClicked.connect(openAppearance)
-	m_desktop.mailClicked.connect(func() -> void: print("TODO : ouvrir les mails"))
+	# TODO : messageClicked, trainingClicked et mailClicked (applis pas encore faites)
 	add_child(m_desktop)
 	startDay()
-
 
 
 func startDay() -> void:
@@ -63,16 +65,16 @@ func endDay() -> void:
 		max(0, m_community.getFollowers() - m_dayStartFollowers)
 	))
 	if checkGameOver():
-		print("GAME OVER")   # TODO : écran de fin
+		print("GAME OVER") # TODO : écran de fin
 		return
 	m_day += 1
 	if m_day > MAX_DAYS:
-		print("Fin de la partie")   # TODO : écran de fin
+		print("Fin de la partie") # TODO : écran de fin
 		return
 	startDay()
 
 
-func checkTime(hours : float) -> bool:
+func checkTime(hours: float) -> bool:
 	return m_player.getTime() >= hours
 
 
@@ -88,7 +90,7 @@ func _onActionChosen(action) -> void:
 		print("Pas assez de temps pour cette action")
 		return
 
-	action.execute(m_player, m_community)   
+	action.execute(m_player, m_community)
 	m_player.useTime(action.getTimeUsed())
 
 	if action is Stream:
@@ -99,12 +101,12 @@ func _onActionChosen(action) -> void:
 func openStream() -> void:
 	if m_desktop.hasOpenedApp():
 		return
-	var roundCount : int = m_loader.getStreamRoundCount()
+	var roundCount: int = m_loader.getStreamRoundCount()
 	if roundCount == 0:
 		printerr("Aucun sujet de stream")
 		return
-	var subjects : Array[Stream] = m_loader.getStreamRound(min(m_streamNumber + 1, roundCount))
-	if not subjects.any(func(stream : Stream) -> bool: return checkTime(stream.getTimeUsed())):
+	var subjects: Array[Stream] = m_loader.getStreamRound(min(m_streamNumber + 1, roundCount))
+	if not _hasEnoughTimeForOneSubject(subjects):
 		endDay()
 		return
 	m_streamNumber += 1
@@ -112,7 +114,15 @@ func openStream() -> void:
 	m_streamView = SceneLoader.getStreamView(subjects, m_loader, m_player, m_community)
 	m_streamView.subjectChosen.connect(_onActionChosen)
 	m_streamView.streamFinished.connect(_onStreamFinished)
-	m_desktop.openApp(m_streamView)  
+	m_desktop.openApp(m_streamView)
+
+
+# Vrai s'il reste assez de temps pour faire au moins un des sujets
+func _hasEnoughTimeForOneSubject(subjects: Array[Stream]) -> bool:
+	for stream: Stream in subjects:
+		if checkTime(stream.getTimeUsed()):
+			return true
+	return false
 
 
 func _onStreamFinished() -> void:
@@ -140,7 +150,7 @@ func openAppearance() -> void:
 	m_desktop.openApp(appearanceView)
 
 
-func _onWallpaperChosen(texture : Texture2D) -> void:
+func _onWallpaperChosen(texture: Texture2D) -> void:
 	m_desktop.setWallpaper(texture)
 	m_desktop.closeApp()
 
@@ -156,7 +166,8 @@ func _onPowerClicked() -> void:
 func resume() -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT
 	m_desktop.visible = true
-	
+
+
 func openTraining() -> void:
 	if m_desktop.hasOpenedApp():
 		return

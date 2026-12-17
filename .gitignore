@@ -1,3 +1,6 @@
 *.zip
 .idea
 *.DS_Store
+**.unison*
+**.uid
+**.import

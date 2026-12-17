@@ -1,0 +1,3 @@
+Dépose ici les images du faux streamer (png, jpg, jpeg, webp ou svg).
+À chaque stream sans caméra, le jeu en prend une au hasard et ajoute la pastille LIVE rouge.
+L'image remplit toute la zone de la caméra : les bords qui dépassent sont coupés.
