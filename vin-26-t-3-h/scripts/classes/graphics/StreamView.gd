@@ -191,7 +191,7 @@ static func getGainsText(stream, result, isPreview : bool) -> String:
 		effects.append("%+d abonnés" % result.getFollowersChange())
 		money = "%.2f € · " % result.getDonations()
 	var prefix : String = "≈ " if isPreview else ""
-	return "%s%s\n%s%d h" % [prefix, " · ".join(effects), money, stream.getDuration()]
+	return "%s%s\n%s%s h" % [prefix, " · ".join(effects), money, String.num(stream.getTimeUsed())]
 
 
 func _makeCardStyle(color : Color, borderColor : Color = Color.TRANSPARENT) -> StyleBoxFlat:

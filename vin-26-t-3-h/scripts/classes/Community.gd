@@ -3,6 +3,8 @@ class_name Community
 var m_sensitizedCount: int
 var m_radicalizedCount: int
 var m_viewerCount: int
+# portée : multiplie les abonnés gagnés en stream, ne baisse jamais
+var m_reach: float = 1.0
 
 signal statsChanged()
 
@@ -15,6 +17,10 @@ func _init(viewerCount: int = 0, sensitizedCount: int = 0, radicalizedCount: int
 
 func gainedFollowers(followersCount: int) -> void:
 	if followersCount >= 0:
+		# les nouveaux arrivent dans les mêmes proportions que la commu
+		if m_viewerCount > 0:
+			m_radicalizedCount += roundi(followersCount * float(m_radicalizedCount) / m_viewerCount)
+			m_sensitizedCount += roundi(followersCount * float(m_sensitizedCount) / m_viewerCount)
 		m_viewerCount += followersCount
 		statsChanged.emit()
 		return
@@ -53,6 +59,14 @@ func moveViewers(amount: int) -> void:
 	statsChanged.emit()
 
 
+# fait passer des radicalisés chez les sensibilisés (sans toucher aux neutres)
+func deradicalize(amount: int) -> void:
+	var moved: int = min(amount, m_radicalizedCount)
+	m_radicalizedCount -= moved
+	m_sensitizedCount += moved
+	statsChanged.emit()
+
+
 func getDirection() -> Enums.Orientation:
 	if m_radicalizedCount > m_sensitizedCount:
 		return Enums.Orientation.RADICALIZE
@@ -65,6 +79,15 @@ func getRadicalizationRate() -> float:
 	if m_viewerCount <= 0:
 		return 0.0
 	return float(m_radicalizedCount) / float(m_viewerCount)
+
+
+func getReach() -> float:
+	return m_reach
+
+
+func addReach(amount: float) -> void:
+	m_reach += amount
+	statsChanged.emit()
 
 
 func getFollowers() -> int:

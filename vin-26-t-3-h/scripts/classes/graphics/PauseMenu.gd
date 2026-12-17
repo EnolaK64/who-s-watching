@@ -20,8 +20,8 @@ func setup(showRestartButton : bool = true) -> void:
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	restartSlot.visible = m_showRestartButton
+	# l'image son coupé est la texture "pressed" du bouton, elle s'affiche toute seule
 	muteButton.button_pressed = AudioServer.is_bus_mute(0)
-	_updateMuteVisual(muteButton.button_pressed)
 	resumeButton.pressed.connect(_onResumePressed)
 	restartButton.pressed.connect(_onRestartPressed)
 	muteButton.toggled.connect(_onMuteToggled)
@@ -50,11 +50,6 @@ func _onRestartPressed() -> void:
 
 func _onMuteToggled(toggledOn : bool) -> void:
 	AudioServer.set_bus_mute(0, toggledOn)
-	_updateMuteVisual(toggledOn)
-
-
-func _updateMuteVisual(isMuted : bool) -> void:
-	muteButton.modulate = Color(0.45, 0.45, 0.45, 0.75) if isMuted else Color.WHITE
 
 
 func _onQuitPressed() -> void:
