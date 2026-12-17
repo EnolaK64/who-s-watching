@@ -5,7 +5,6 @@ extends Control
 # ----- Nœuds de la scène -----
 @onready var titleLabel : Label = $RootMargin/MainLayout/Header/TitleLabel
 @onready var costLabel : Label = $RootMargin/MainLayout/Header/CostLabel
-@onready var closeButton : Button = $RootMargin/MainLayout/Header/CloseButton
 @onready var contactList : VBoxContainer = $RootMargin/MainLayout/Body/ContactPanel/ContactScroll/ContactList
 @onready var senderLabel : Label = $RootMargin/MainLayout/Body/ChatPanel/ChatLayout/SenderLabel
 @onready var incomingBubble : PanelContainer = $RootMargin/MainLayout/Body/ChatPanel/ChatLayout/MessageScroll/MessagesBox/IncomingBubble
@@ -39,7 +38,6 @@ func setup(title : String, messages : Array[Message], contactNames : Array[Strin
 
 func _ready() -> void:
 	titleLabel.text = m_title
-	closeButton.pressed.connect(func() -> void: closed.emit())
 
 	# Afficher le coût en temps d'une réponse (ex: 1.0 h)
 	if not m_messages.is_empty() and m_player != null:

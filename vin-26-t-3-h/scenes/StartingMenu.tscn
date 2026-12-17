@@ -91,7 +91,7 @@ theme_override_styles/normal = ExtResource("2_btn")
 theme_override_styles/pressed = ExtResource("2_btn")
 theme_override_styles/hover = ExtResource("2_btn")
 theme_override_styles/focus = SubResource("StyleBox_focus")
-text = "Start"
+text = "Démarrer"
 
 [node name="btnCredits" type="Button" parent="." unique_id=79342496]
 layout_mode = 1

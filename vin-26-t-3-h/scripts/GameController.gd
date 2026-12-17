@@ -3,7 +3,7 @@ extends Node
 const HOURS_PER_DAY: int = 8
 const START_MONEY: float = 100.0
 const START_VIEWERS: int = 100
-const MAX_DAYS: int = 1
+const MAX_DAYS: int = 7
 const GAME_OVER_RATE: float = 0.5
 const QUIZ_HOURS : float = 0.5
 const MESSAGES_PER_DAY: int = 4
@@ -179,9 +179,14 @@ func _closeOpenedApp() -> bool:
 
 # bouton du quiz réduit dans la barre des tâches
 func _restoreMinimizedApp() -> void:
-	if not _closeOpenedApp():
+	var app = m_desktop.getMinimizedApp()
+	if app == null:
+		return
+	# si formation est encore ouverte on ne la ferme pas, on réaffiche juste le quiz
+	if not app.visible and not _closeOpenedApp():
 		return
 	m_desktop.restoreMinimizedApp()
+	app.restoreQuiz()
 
 
 # Icône ordi de la barre des tâches : on ferme l'appli ouverte et on revient au bureau
@@ -298,7 +303,7 @@ func openTraining() -> void:
 		return
 	# si le quiz est réduit on le rouvre au lieu d'ouvrir une deuxième formation
 	if m_desktop.hasMinimizedApp():
-		m_desktop.restoreMinimizedApp()
+		_restoreMinimizedApp()
 		return
 	var view = load("res://scenes/FormationScene.tscn").instantiate()
 	m_desktop.openApp(view, "Formation")
@@ -306,6 +311,7 @@ func openTraining() -> void:
 		func() -> void:
 			m_desktop.minimizeApp(preload("res://content/scene_assets/Desktop/quizIcon.svg"), "Quiz"),
 	)
+	view.minimizedQuizDropped.connect(m_desktop.dropMinimizedApp)
 
 	var trainings: Array[Training] = []
 	var owned: Array = []

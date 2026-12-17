@@ -15,6 +15,8 @@ extends Control
 
 ## Le joueur ferme le journal.
 signal closeRequested()
+## le joueur clique sur le bouton pause en haut à gauche
+signal pauseRequested()
 
 const INK : Color = Color("2a1670")
 const TEAL : Color = Color("3bc1c8")
@@ -47,6 +49,7 @@ var m_maxDays : int = 0
 @onready var logBox : VBoxContainer = find_child("LogBox")
 @onready var chart : Control = find_child("Chart")
 @onready var closeButton : Button = find_child("CloseButton")
+@onready var pauseButton : TextureButton = $Background/TextureButton
 
 
 ## Garde les données à afficher. À appeler AVANT add_child (les noeuds n'existent pas encore).
@@ -61,6 +64,7 @@ func _ready() -> void:
 	chart.custom_minimum_size = Vector2(0, CHART_HEIGHT)
 	chart.draw.connect(_drawChart)
 	closeButton.pressed.connect(closeRequested.emit)
+	pauseButton.pressed.connect(pauseRequested.emit)
 	showJournal(m_skills, m_entries)
 
 

@@ -4,6 +4,8 @@ signal trainingChosen(training : Training)
 signal quizFinished(training : Training, answers : Array[int])
 # le joueur a cliqué sur réduire dans la barre du quiz
 signal quizMinimized
+# le quiz réduit est abandonné parce qu'on a lancé une autre formation
+signal minimizedQuizDropped
 signal quizStarted(training : Training)
 
 const FILES : Array[String] = [
@@ -23,6 +25,9 @@ const QUIZ_HOURS : float = 0.5
 var m_owned : Array = []
 var m_quizBar : WindowBar = null
 var m_explainBar : WindowBar = null
+# popup caché quand on réduit (explication ou quiz) et la formation qui va avec, null si rien n'est réduit
+var m_minimizedPopup : Control = null
+var m_minimizedTraining : Training = null
 
 
 # Titres des formations déjà acquises (appelée par le contrôleur avant showTrainings)
@@ -201,7 +206,7 @@ func _addPopupBar(box : Control) -> WindowBar:
 	bar.position = Vector2(box.size.x - 150, 16)
 	bar.size = Vector2(140, 40)
 	box.add_child(bar)
-	bar.minimizeClicked.connect(quizMinimized.emit)
+	bar.minimizeClicked.connect(_onQuizMinimized)
 	bar.closeClicked.connect(_onQuizClosed)
 	return bar
 
@@ -251,6 +256,11 @@ func _select(training : Training) -> void:
 		buttonLabel.text = "Pas assez de temps (%.1f h nécessaires)" % neededTime
 
 func _onStartPressed() -> void:
+	# on lance une autre formation, le quiz qui était réduit est perdu
+	if m_minimizedPopup != null:
+		m_minimizedPopup = null
+		m_minimizedTraining = null
+		minimizedQuizDropped.emit()
 	trainingChosen.emit(m_selected)
 	var title : Label = explainBox.get_node("FormName")
 	# on laisse de la place à droite pour les boutons de la barre
@@ -287,6 +297,25 @@ func _onChoicePressed(index : int) -> void:
 func _onBackPressed() -> void:
 	backButton.hide()
 	showTrainings(m_trainings, m_money, m_time)
+
+
+# réduire : on cache juste le popup, on reste dans formation et le quiz va dans la barre des tâches
+func _onQuizMinimized() -> void:
+	m_minimizedPopup = quizPopup if quizPopup.visible else explainPopup
+	m_minimizedTraining = m_selected
+	m_minimizedPopup.hide()
+	quizMinimized.emit()
+
+
+# clic sur le quiz dans la barre des tâches : on réaffiche le popup là où on en était
+func restoreQuiz() -> void:
+	if m_minimizedPopup == null:
+		return
+	# on a pu cliquer sur une autre formation dans la liste entre temps
+	m_selected = m_minimizedTraining
+	m_minimizedPopup.show()
+	m_minimizedPopup = null
+	m_minimizedTraining = null
 
 
 # fermer le quiz : on l'abandonne et on revient à la liste des formations

@@ -128,16 +128,13 @@ func _showWindowBar(title: String) -> void:
 	appArea.offset_top = APP_AREA_TOP + (WINDOW_BAR_HEIGHT if title != "" else 0.0)
 
 
-# cache l'appli ouverte sans la fermer et met un bouton dans la barre des tâches pour la rouvrir
+# met un bouton dans la barre des tâches pour l'appli ouverte, elle reste à l'écran
+# elle ne sera cachée (et pas fermée) que quand on la quittera
 func minimizeApp(icon: Texture2D, tooltip: String) -> void:
 	if m_openedApp == null:
 		return
 	m_minimizedApp = m_openedApp
 	m_minimizedTitle = m_appTitle
-	m_minimizedApp.visible = false
-	m_openedApp = null
-	home.visible = true
-	_showWindowBar("")
 
 	m_minimizedButton = TextureButton.new()
 	m_minimizedButton.texture_normal = icon
@@ -165,6 +162,15 @@ func hasMinimizedApp() -> bool:
 	return m_minimizedApp != null
 
 
+func getMinimizedApp() -> Control:
+	return m_minimizedApp
+
+
+# l'appli réduite n'a plus rien à rouvrir, on enlève juste son bouton
+func dropMinimizedApp() -> void:
+	_clearMinimized()
+
+
 func _clearMinimized() -> void:
 	m_minimizedApp = null
 	m_minimizedTitle = ""
@@ -174,8 +180,16 @@ func _clearMinimized() -> void:
 
 
 func closeApp() -> void:
-	if m_openedApp != null:
-		m_openedApp.queue_free()
+	if m_openedApp == null:
+		return
+	# l'appli a quelque chose dans la barre des tâches : on la cache au lieu de la fermer
+	if m_openedApp == m_minimizedApp:
+		m_openedApp.visible = false
+		m_openedApp = null
+		home.visible = true
+		_showWindowBar("")
+		return
+	m_openedApp.queue_free()
 
 
 # null = fond violet par défaut

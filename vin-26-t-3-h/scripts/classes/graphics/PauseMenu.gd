@@ -27,6 +27,11 @@ func _ready() -> void:
 	muteButton.toggled.connect(_onMuteToggled)
 	quitButton.pressed.connect(_onQuitPressed)
 	ButtonHover.applyToChildren(self)
+	# l'image de chaque bouton est bien plus grande que sa case, son milieu n'est pas celui de la case
+	# on fait donc grossir le bouton depuis le milieu de la case pour qu'il reste en place
+	for button in [resumeButton, restartButton, muteButton, quitButton]:
+		# le bouton est ancré au milieu de sa case, donc ce milieu est à -offset dans le bouton
+		button.pivot_offset = -Vector2(button.offset_left, button.offset_top)
 
 
 func _input(event : InputEvent) -> void:

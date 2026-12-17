@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dffdkhmff2kro"]
 
-[ext_resource type="Script" uid="uid://bafmfjiik4seg" path="res://scripts/classes/graphics/MessagingView.gd" id="1_msgview"]
+[ext_resource type="Script" uid="uid://ctwkpfqbb2d7f" path="res://scripts/classes/graphics/MessagingView.gd" id="1_msgview"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_sidebar"]
 content_margin_left = 10.0
@@ -115,12 +115,6 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.36, 0.88, 0.9, 1)
 theme_override_font_sizes/font_size = 14
 text = "Coût : 1 h / réponse"
-
-[node name="CloseButton" type="Button" parent="RootMargin/MainLayout/Header" unique_id=1052980181]
-custom_minimum_size = Vector2(90, 32)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-text = "Fermer"
 
 [node name="Body" type="HBoxContainer" parent="RootMargin/MainLayout" unique_id=592673128]
 layout_mode = 2
