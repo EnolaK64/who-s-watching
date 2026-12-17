@@ -16,6 +16,7 @@ var m_followersGain : float
 # Catégorie du sujet : IMPACT, FOLLOWERS ou MONEY (colonne dans la grille de choix)
 var m_type : String
 var m_result : StreamResult = null
+var m_timeMultiplier : float = 1.0
 
 
 func _init(subject : String, description : String, orientation : String, baseImpact : int, duration : int, donationRate : float, followersGain : float = 0.0, type : String = "") -> void:
@@ -29,8 +30,13 @@ func _init(subject : String, description : String, orientation : String, baseImp
 	m_orientation = Enums.Orientation.get(orientation, Enums.Orientation.NEUTRAL)
 
 
+# durée réduite par les compétences, arrondie au quart d'heure
 func getTimeUsed() -> float:
-	return float(m_duration)
+	return snappedf(m_duration * m_timeMultiplier, 0.25)
+
+
+func setTimeMultiplier(multiplier : float) -> void:
+	m_timeMultiplier = multiplier
 
 
 func getMoneyUsed() -> float:
@@ -73,7 +79,11 @@ func preview(player : Player, community : Community) -> StreamResult:
 
 # baseImpact = % des abonnés déplacés
 func _computeMovedViewers(player : Player, followers : int) -> int:
-	return roundi(followers * m_baseImpact / 100.0 * player.getImpactMultiplier(m_orientation))
+	var impact : float = followers * m_baseImpact / 100.0 * player.getImpactMultiplier(m_orientation)
+	# automodération : le chat bloque une partie des streams radicaux
+	if m_orientation == Enums.Orientation.RADICALIZE:
+		impact *= maxf(0.0, 1.0 - player.getEffectBonus(Enums.SkillEffect.BLOCK_RADICAL_CHAT))
+	return roundi(impact)
 
 
 # growth = portée x bonus audience, multiplie les gains seulement

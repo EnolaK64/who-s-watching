@@ -17,6 +17,10 @@ func _init(viewerCount: int = 0, sensitizedCount: int = 0, radicalizedCount: int
 
 func gainedFollowers(followersCount: int) -> void:
 	if followersCount >= 0:
+		# les nouveaux arrivent dans les mêmes proportions que la commu
+		if m_viewerCount > 0:
+			m_radicalizedCount += roundi(followersCount * float(m_radicalizedCount) / m_viewerCount)
+			m_sensitizedCount += roundi(followersCount * float(m_sensitizedCount) / m_viewerCount)
 		m_viewerCount += followersCount
 		statsChanged.emit()
 		return
@@ -52,6 +56,14 @@ func moveViewers(amount: int) -> void:
 		var fromRadicalized: int = min(absAmount - fromNeutral, m_radicalizedCount)
 		m_sensitizedCount += fromNeutral + fromRadicalized
 		m_radicalizedCount -= fromRadicalized
+	statsChanged.emit()
+
+
+# fait passer des radicalisés chez les sensibilisés (sans toucher aux neutres)
+func deradicalize(amount: int) -> void:
+	var moved: int = min(amount, m_radicalizedCount)
+	m_radicalizedCount -= moved
+	m_sensitizedCount += moved
 	statsChanged.emit()
 
 

@@ -10,6 +10,10 @@ const MESSAGES_PER_DAY: int = 4
 const MAILS_PER_DAY: int = 3
 # abonnés perdus si aucun stream dans la journée (5 %)
 const NO_STREAM_DECAY: float = 0.05
+# effets du soir : bonus de la compétence x 10 % (ex : bonus 0.3 -> 3 % par nuit)
+const NIGHT_EFFECT_FACTOR: float = 0.1
+# seconde chance : la barre redescend à 40 % au lieu de l'arrestation
+const SECOND_CHANCE_RATE: float = 0.4
 
 
 var m_day: int = 1
@@ -23,6 +27,7 @@ var m_dayStartFollowers: int = 0
 var m_dayStartSensitized: int = 0
 var m_dayStartRadicalized: int = 0
 var m_streamedToday: bool = false
+var m_secondChanceUsed: bool = false
 
 var m_loader: FileLoader
 var m_streamNumber: int = 0
@@ -82,6 +87,7 @@ func endDay() -> void:
 	# pas de stream aujourd'hui = perte d'abonnés
 	if not m_streamedToday:
 		m_community.gainedFollowers(-roundi(m_community.getFollowers() * NO_STREAM_DECAY))
+	_applyNightEffects()
 	m_log.addDay(
 		LogData.new(
 			m_day,
@@ -110,7 +116,28 @@ func checkTime(hours: float) -> bool:
 
 
 func checkGameOver() -> bool:
-	return m_community.getRadicalizationRate() >= GAME_OVER_RATE
+	if m_community.getRadicalizationRate() < GAME_OVER_RATE:
+		return false
+	# signaleur de confiance : une seule fois, on évite l'arrestation
+	if m_player.hasEffect(Enums.SkillEffect.PREVENT_GAME_OVER) and not m_secondChanceUsed:
+		m_secondChanceUsed = true
+		var target: int = roundi(m_community.getFollowers() * SECOND_CHANCE_RATE)
+		m_community.deradicalize(m_community.getRadicalizedCount() - target)
+		return false
+	return true
+
+
+# effets des compétences qui agissent chaque soir, même sans rien faire
+func _applyNightEffects() -> void:
+	var neutral: int = m_community.getNeutralCount()
+	# chambre d'écho : des neutres se radicalisent
+	var drift: int = roundi(neutral * m_player.getEffectBonus(Enums.SkillEffect.PASSIVE_DRIFT) * NIGHT_EFFECT_FACTOR)
+	# prébunking : des neutres deviennent résistants (sensibilisés)
+	var resist: int = roundi(neutral * m_player.getEffectBonus(Enums.SkillEffect.RESISTANCE) * NIGHT_EFFECT_FACTOR)
+	m_community.moveViewers(drift - resist)
+	# pharos : des radicalisés sont signalés et sortent de la radicalisation
+	var reported: int = roundi(m_community.getRadicalizedCount() * m_player.getEffectBonus(Enums.SkillEffect.REPORT_CONTENT) * NIGHT_EFFECT_FACTOR)
+	m_community.deradicalize(reported)
 
 
 func _onActionChosen(action) -> void:
@@ -143,6 +170,8 @@ func openStream() -> void:
 		printerr("Aucun sujet de stream")
 		return
 	var subjects: Array[Stream] = m_loader.getStreamRound(min(m_streamNumber + 1, roundCount))
+	for stream: Stream in subjects:
+		stream.setTimeMultiplier(m_player.getTimeMultiplier())
 	if not _hasEnoughTimeForOneSubject(subjects):
 		endDay()
 		return
