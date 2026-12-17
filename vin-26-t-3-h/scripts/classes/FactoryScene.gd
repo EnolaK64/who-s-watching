@@ -21,6 +21,23 @@ func openEndMenu() -> void:
 
 func closePopup() -> void:
 	rootNode.removeChildren()
+
+
+func getStartingMenu() :
+	return preload("res://scenes/StartingMenu.tscn").instantiate()
+
+
+# supprime la partie en cours et revient à l'écran de départ (reset du menu pause et menu de fin)
+func goToStartingMenu() -> void:
+	get_tree().paused = false
+	closePopup()
+	for game in get_tree().get_nodes_in_group("game"):
+		game.remove_from_group("game")
+		game.queue_free()
+	# le menu principal est gardé pour la prochaine partie, on le retire juste de l'écran
+	if mainMenuScene.get_parent() != null:
+		mainMenuScene.get_parent().remove_child(mainMenuScene)
+	get_tree().current_scene.add_child(getStartingMenu())
 	
 	
 # La créations des autres scenes

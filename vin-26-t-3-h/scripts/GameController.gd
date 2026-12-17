@@ -234,7 +234,7 @@ func openAppearance() -> void:
 		return
 	var appearanceView = SceneLoader.getAppearanceView()
 	appearanceView.wallpaperChosen.connect(_onWallpaperChosen)
-	m_desktop.openApp(appearanceView)
+	m_desktop.openApp(appearanceView, "Apparence")
 
 
 func _onWallpaperChosen(texture: Texture2D) -> void:
@@ -281,15 +281,8 @@ func _onPauseResume() -> void:
 
 func _onPauseRestart() -> void:
 	_onPauseResume()
-	remove_from_group("game")
-	if m_desktop != null:
-		m_desktop.queue_free()
-		m_desktop = null
-	var newGame := Node.new()
-	newGame.name = "Game"
-	newGame.set_script(load("res://scripts/GameController.gd"))
-	get_tree().root.add_child(newGame)
-	queue_free()
+	# la partie est supprimée, la prochaine repartira de zéro quand on recliquera sur play
+	SceneLoader.goToStartingMenu()
 
 
 func _onPauseQuit() -> void:

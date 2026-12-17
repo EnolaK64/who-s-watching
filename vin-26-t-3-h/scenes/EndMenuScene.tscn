@@ -4,10 +4,8 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yqary"]
 bg_color = Color(0.35686275, 0.05490196, 0.6431373, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [sub_resource type="LabelSettings" id="LabelSettings_77a7o"]
 font_size = 35

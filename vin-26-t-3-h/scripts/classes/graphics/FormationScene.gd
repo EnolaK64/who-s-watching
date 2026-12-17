@@ -20,6 +20,7 @@ var m_list : VBoxContainer = null
 
 var m_owned : Array = []
 var m_quizBar : WindowBar = null
+var m_explainBar : WindowBar = null
 
 
 # Titres des formations déjà acquises (appelée par le contrôleur avant showTrainings)
@@ -186,13 +187,19 @@ func _setupNodes() -> void:
 	details.get_node("SourcesLabel").position.y -= 60
 	_fitPopup(explainBox)
 	_fitPopup(quizBox)
-	# boutons réduire / agrandir / fermer posés dans le bandeau "QUIZ RAPIDE"
-	m_quizBar = WindowBar.new(false)
-	m_quizBar.position = Vector2(quizBox.size.x - 150, 16)
-	m_quizBar.size = Vector2(140, 40)
-	quizBox.add_child(m_quizBar)
-	m_quizBar.minimizeClicked.connect(quizMinimized.emit)
-	m_quizBar.closeClicked.connect(_onQuizClosed)
+	# boutons réduire / agrandir / fermer dans le bandeau du haut, dès l'explication et pendant le quiz
+	m_explainBar = _addPopupBar(explainBox)
+	m_quizBar = _addPopupBar(quizBox)
+
+
+func _addPopupBar(box : Control) -> WindowBar:
+	var bar := WindowBar.new(false)
+	bar.position = Vector2(box.size.x - 150, 16)
+	bar.size = Vector2(140, 40)
+	box.add_child(bar)
+	bar.minimizeClicked.connect(quizMinimized.emit)
+	bar.closeClicked.connect(_onQuizClosed)
+	return bar
 
 
 func _write(label : Label, text : String, fontSize : int, width : float = 0.0) -> void:
@@ -241,7 +248,8 @@ func _select(training : Training) -> void:
 func _onStartPressed() -> void:
 	trainingChosen.emit(m_selected)
 	var title : Label = explainBox.get_node("FormName")
-	title.position.x = 20
+	# on laisse de la place à droite pour les boutons de la barre
+	title.position.x = 150
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_write(title, m_selected.getTitle(), 18)
 	var lines := PackedStringArray(_readEntry(m_selected.getTitle()).get("explanation", []))
@@ -277,6 +285,7 @@ func _onBackPressed() -> void:
 
 # fermer le quiz : on l'abandonne et on revient à la liste des formations
 func _onQuizClosed() -> void:
+	explainPopup.hide()
 	quizPopup.hide()
 	_onBackPressed()
 
