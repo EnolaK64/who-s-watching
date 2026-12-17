@@ -183,11 +183,15 @@ func _setupNodes() -> void:
 	_fitPopup(quizBox)
 
 
-func _write(label : Label, text : String, fontSize : int) -> void:
+func _write(label : Label, text : String, fontSize : int, width : float = 0.0) -> void:
 	label.text = text
 	label.add_theme_font_size_override("font_size", fontSize)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.size.x = (label.get_parent() as Control).size.x - label.position.x * 2
+	if width > 0.0:
+		label.custom_minimum_size.x = width
+		label.size.x = width
+	else:
+		label.size.x = (label.get_parent() as Control).size.x - label.position.x * 2
 
 
 # Description et explication, lues dans les JSON
@@ -207,8 +211,8 @@ func _select(training : Training) -> void:
 	var entry : Dictionary = _readEntry(training.getTitle())
 	_write(details.get_node("TitleLabel"), training.getTitle(), 22)
 	_write(details.get_node("DurationLabel"), "Durée : %d h" % int(training.getDuration()), 18)
-	_write(details.get_node("DescriptionLabel"), "Description : " + str(entry.get("description", "")), 18)
-	_write(details.get_node("SourcesLabel"), "Sources : " + training.getSource(), 13)
+	_write(details.get_node("DescriptionLabel"), "Description : " + str(entry.get("description", "")), 18, 630)
+	_write(details.get_node("SourcesLabel"), "Sources : " + training.getSource(), 13, 630)
 	var usable : bool = _canUse(training)
 	startButton.disabled = not usable
 	startButton.modulate = Color.WHITE if usable else Color(1, 1, 1, 0.5)
