@@ -5,8 +5,10 @@ const START_MONEY: float = 100.0
 const START_VIEWERS: int = 100
 const MAX_DAYS: int = 7
 const GAME_OVER_RATE: float = 0.5
+const QUIZ_HOURS : float = 0.5
 const MESSAGES_PER_DAY: int = 4
 const MAILS_PER_DAY: int = 3
+
 
 var m_day: int = 1
 var m_player
@@ -302,14 +304,15 @@ func openTraining() -> void:
 	view.setOwned(owned)
 
 	# Achat : seulement si la formation n'est pas déjà acquise
-	view.trainingChosen.connect(
-		func(training: Training) -> void:
-			if _findSkill(training) == null:
-				m_player.useMoney(training.getMoneyUsed())
-				m_player.useTime(training.getTimeUsed())
-			view.updateResources(m_player.getMoney(), m_player.getTime()),
-	)
+	view.trainingChosen.connect(func(training : Training) -> void:
+		if _findSkill(training) == null:
+			m_player.useMoney(training.getMoneyUsed())
+			m_player.useTime(training.getTimeUsed())
+		view.updateResources(m_player.getMoney(), m_player.getTime()))
 
+	view.quizStarted.connect(func(_training : Training) -> void:
+		m_player.useTime(QUIZ_HOURS)
+		view.updateResources(m_player.getMoney(), m_player.getTime()))
 	# Fin du quiz : nouvelle compétence, ou meilleur score gardé
 	view.quizFinished.connect(
 		func(training: Training, answers: Array[int]) -> void:

@@ -2,6 +2,7 @@ extends Control
 
 signal trainingChosen(training : Training)
 signal quizFinished(training : Training, answers : Array[int])
+signal quizStarted(training : Training)
 
 const FILES : Array[String] = [
 	"res://content/formations_sensibilisation.json",
@@ -15,6 +16,7 @@ var m_answers : Array[int] = []
 var m_money : float = INF
 var m_time : float = INF
 var m_list : VBoxContainer = null
+const QUIZ_HOURS : float = 0.5
 
 var m_owned : Array = []
 
@@ -29,7 +31,9 @@ func _isOwned(training : Training) -> bool:
 
 
 func _canUse(training : Training) -> bool:
-	return _isOwned(training) or (training.getCost() <= m_money and training.getTimeUsed() <= m_time)
+	if _isOwned(training):
+		return QUIZ_HOURS <= m_time
+	return training.getCost() <= m_money and training.getTimeUsed() + QUIZ_HOURS <= m_time
 	
 @onready var screen : Control = get_node_or_null("FormationScreen")
 @onready var listBack : Control = $FormationScreen/MainView/FormationListBack
@@ -217,14 +221,15 @@ func _select(training : Training) -> void:
 	startButton.disabled = not usable
 	startButton.modulate = Color.WHITE if usable else Color(1, 1, 1, 0.5)
 	var buttonLabel : Label = startButton.get_node("Label")
-	if _isOwned(training):
-		buttonLabel.text = "Déjà acquise : refaire le quiz"
+	var neededTime : float = QUIZ_HOURS if _isOwned(training) else training.getTimeUsed() + QUIZ_HOURS
+	if _isOwned(training) and usable:
+		buttonLabel.text = "Refaire le quiz (%.1f h)" % QUIZ_HOURS
 	elif usable:
-		buttonLabel.text = "Passer la formation : %d €" % int(training.getCost())
-	elif training.getCost() > m_money:
+		buttonLabel.text = "Passer la formation : %d € · %.1f h" % [int(training.getCost()), neededTime]
+	elif not _isOwned(training) and training.getCost() > m_money:
 		buttonLabel.text = "Pas assez d'argent"
 	else:
-		buttonLabel.text = "Pas assez de temps (%d h nécessaires)" % int(training.getTimeUsed())
+		buttonLabel.text = "Pas assez de temps (%.1f h nécessaires)" % neededTime
 
 func _onStartPressed() -> void:
 	trainingChosen.emit(m_selected)
@@ -240,6 +245,7 @@ func _onStartPressed() -> void:
 func _onQuizStartPressed() -> void:
 	m_answers.clear()
 	m_questionIndex = 0
+	quizStarted.emit(m_selected)
 	explainPopup.hide()
 	var questions : Array[Question] = m_selected.getQuiz().getQuestions()
 	if questions.is_empty():
