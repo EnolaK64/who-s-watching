@@ -16,6 +16,11 @@ func getMainMenuScene() :
 
 func openEndMenu() -> void:
 	rootNode.removeChildren()
+	# le menu de fin s'affiche par-dessus l'écran de départ, pas par-dessus le bureau
+	# la partie reste en mémoire le temps que le menu de fin lise ses chiffres
+	for game in get_tree().get_nodes_in_group("game"):
+		game.m_desktop.visible = false
+	_showStartingMenu()
 	var endMenuScene = preload("res://scenes/EndMenuScene.tscn").instantiate()
 	rootNode.addNode(endMenuScene)
 
@@ -37,6 +42,14 @@ func goToStartingMenu() -> void:
 	# le menu principal est gardé pour la prochaine partie, on le retire juste de l'écran
 	if mainMenuScene.get_parent() != null:
 		mainMenuScene.get_parent().remove_child(mainMenuScene)
+	_showStartingMenu()
+
+
+# ajoute l'écran de départ seulement s'il n'est pas déjà affiché (après le menu de fin il l'est déjà)
+func _showStartingMenu() -> void:
+	for child in get_tree().current_scene.get_children():
+		if child.scene_file_path == "res://scenes/StartingMenu.tscn":
+			return
 	get_tree().current_scene.add_child(getStartingMenu())
 	
 	
