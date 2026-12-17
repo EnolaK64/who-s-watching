@@ -4,6 +4,7 @@ signal trainingChosen(training : Training)
 signal quizFinished(training : Training, answers : Array[int])
 # le joueur a cliqué sur réduire dans la barre du quiz
 signal quizMinimized
+signal quizStarted(training : Training)
 
 const FILES : Array[String] = [
 	"res://content/formations_sensibilisation.json",
