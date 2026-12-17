@@ -63,9 +63,6 @@ func getEffectMultiplier(effect : Enums.SkillEffect) -> float:
 func getEffectBonus(effect : Enums.SkillEffect) -> float:
 	return getEffectMultiplier(effect) - 1.0
 
-func hasEffect(effect : Enums.SkillEffect) -> bool:
-	return getEffectBonus(effect) > 0.0
-
 func getTimeMultiplier() -> float:
 	var mult : float = 1.0
 	for skill : Skill in m_skills:

@@ -4,7 +4,6 @@ const HOURS_PER_DAY: int = 8
 const START_MONEY: float = 100.0
 const START_VIEWERS: int = 100
 const MAX_DAYS: int = 7
-const GAME_OVER_RATE: float = 0.5
 const QUIZ_HOURS : float = 0.5
 const MESSAGES_PER_DAY: int = 4
 const MAILS_PER_DAY: int = 3
@@ -12,8 +11,6 @@ const MAILS_PER_DAY: int = 3
 const NO_STREAM_DECAY: float = 0.05
 # effets du soir : bonus de la compétence x 10 % (ex : bonus 0.3 -> 3 % par nuit)
 const NIGHT_EFFECT_FACTOR: float = 0.1
-# seconde chance : la barre redescend à 40 % au lieu de l'arrestation
-const SECOND_CHANCE_RATE: float = 0.4
 
 
 var m_day: int = 1
@@ -27,7 +24,6 @@ var m_dayStartFollowers: int = 0
 var m_dayStartSensitized: int = 0
 var m_dayStartRadicalized: int = 0
 var m_streamedToday: bool = false
-var m_secondChanceUsed: bool = false
 
 var m_loader: FileLoader
 var m_streamNumber: int = 0
@@ -98,11 +94,6 @@ func endDay() -> void:
 			max(0, m_community.getFollowers() - m_dayStartFollowers),
 		)
 	)
-	if checkGameOver():
-		print("GAME OVER") # TODO : écran de fin
-		SceneLoader.openEndMenu()
-
-		return
 	m_day += 1
 	if m_day > MAX_DAYS:
 		print("Fin de la partie") # TODO : écran de fin
@@ -113,18 +104,6 @@ func endDay() -> void:
 
 func checkTime(hours: float) -> bool:
 	return m_player.getTime() >= hours
-
-
-func checkGameOver() -> bool:
-	if m_community.getRadicalizationRate() < GAME_OVER_RATE:
-		return false
-	# signaleur de confiance : une seule fois, on évite l'arrestation
-	if m_player.hasEffect(Enums.SkillEffect.PREVENT_GAME_OVER) and not m_secondChanceUsed:
-		m_secondChanceUsed = true
-		var target: int = roundi(m_community.getFollowers() * SECOND_CHANCE_RATE)
-		m_community.deradicalize(m_community.getRadicalizedCount() - target)
-		return false
-	return true
 
 
 # effets des compétences qui agissent chaque soir, même sans rien faire
