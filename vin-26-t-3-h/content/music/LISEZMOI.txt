@@ -1,0 +1,11 @@
+Musique d'ambiance du jeu
+
+Pour changer la musique : dépose un fichier .mp3, .ogg ou .wav dans ce dossier,
+et supprime ambiance.wav si tu ne veux plus l'entendre.
+Ouvre ensuite Godot une fois pour qu'il importe le fichier, puis lance le jeu.
+
+S'il y a plusieurs morceaux, ils sont joués l'un après l'autre, en boucle.
+Le volume se règle avec VOLUME_DB dans scripts/classes/MusicPlayer.gd.
+
+ambiance.wav a été générée par un programme pour ce projet : elle ne reprend aucun morceau existant.
+Si tu ajoutes un autre morceau, vérifie qu'il est libre de droits.

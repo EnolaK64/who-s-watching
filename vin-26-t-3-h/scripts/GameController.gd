@@ -108,16 +108,16 @@ func _onActionChosen(action) -> void:
 		print("Pas assez de temps pour cette action")
 		return
 
-	# pour le stream, l'argent et les abonnés ne sont donnés qu'à la fin (_onStreamFinished)
+	# Les gains d'un stream ne s'affichent sur le bureau qu'à la fin du live
+	var viewersBefore: int = m_community.getFollowers()
 	if action is Stream:
-		action.computeResult(m_player, m_community)
-	else:
-		action.execute(m_player, m_community)
+		m_desktop.setLocked(true)
+
+	action.execute(m_player, m_community)
 	m_player.useTime(action.getTimeUsed())
 
 	if action is Stream:
-		m_currentStream = action
-		m_streamView.startLive(action, action.getResult(), m_community.getFollowers())
+		m_streamView.startLive(action, action.getResult(), viewersBefore)
 	# TODO : Training et Message
 
 
@@ -136,6 +136,7 @@ func openStream() -> void:
 
 	m_streamView = SceneLoader.getStreamView(subjects, m_loader, m_player, m_community)
 	m_streamView.subjectChosen.connect(_onActionChosen)
+	m_streamView.liveEnded.connect(m_desktop.setLocked.bind(false))
 	m_streamView.streamFinished.connect(_onStreamFinished)
 	m_desktop.openApp(m_streamView)
 

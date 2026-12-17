@@ -27,6 +27,7 @@ const CURSOR_MIN : float = 0.03
 const CURSOR_MAX : float = 0.97
 const CURSOR_HALF_HEIGHT : float = 5.0
 const CURSOR_ANIM_TIME : float = 0.4
+const LOCKED_BUTTON_ALPHA : float = 0.4
 
 var m_player : Player = null
 var m_community : Community = null
@@ -35,6 +36,7 @@ var m_maxDays : int = 1
 var m_cursorTween : Tween = null
 var m_cursorRatio : float = 0.5
 var m_openedApp : Control = null
+var m_isLocked : bool = false
 
 
 func setup(player : Player, community : Community, day : int, maxDays : int) -> void:
@@ -103,6 +105,16 @@ func setWallpaper(texture : Texture2D) -> void:
 	wallpaper.visible = texture != null
 
 
+# Pendant un live : on ne peut plus quitter, et les labels et la jauge ne bougent pas.
+# En déverrouillant, on affiche d'un coup les nouvelles valeurs.
+func setLocked(locked : bool) -> void:
+	m_isLocked = locked
+	for button : TextureButton in [btnHome, btnPower]:
+		button.disabled = locked
+		button.modulate.a = LOCKED_BUTTON_ALPHA if locked else 1.0
+	refresh()
+
+
 func hasOpenedApp() -> bool:
 	return m_openedApp != null
 
@@ -115,7 +127,7 @@ func _onAppClosed(view : Control) -> void:
 
 
 func refresh() -> void:
-	if not is_node_ready() or m_player == null or m_community == null:
+	if m_isLocked or not is_node_ready() or m_player == null or m_community == null:
 		return
 	dayLabel.text = "Jours : %d / %d" % [m_day, m_maxDays]
 	timeLabel.text = "Temps : %s h" % _formatNumber(m_player.getTime())
