@@ -7,6 +7,8 @@ signal quizMinimized
 # le quiz réduit est abandonné parce qu'on a lancé une autre formation
 signal minimizedQuizDropped
 signal quizStarted(training : Training)
+# vrai quand les questions sont à l'écran, faux quand le quiz est fini, fermé ou réduit
+signal quizRunningChanged(running : bool)
 
 const FILES : Array[String] = [
 	"res://content/formations_sensibilisation.json",
@@ -28,6 +30,8 @@ var m_explainBar : WindowBar = null
 # popup caché quand on réduit (explication ou quiz) et la formation qui va avec, null si rien n'est réduit
 var m_minimizedPopup : Control = null
 var m_minimizedTraining : Training = null
+# vrai entre la première question et la fin du quiz
+var m_quizRunning : bool = false
 
 
 # Titres des formations déjà acquises (appelée par le contrôleur avant showTrainings)
@@ -283,6 +287,7 @@ func _onQuizStartPressed() -> void:
 		return
 	quizPopup.show()
 	showQuestion(questions[0])
+	_setQuizRunning(true)
 
 
 func _onChoicePressed(index : int) -> void:
@@ -292,6 +297,7 @@ func _onChoicePressed(index : int) -> void:
 	if m_questionIndex < questions.size():
 		showQuestion(questions[m_questionIndex])
 	else:
+		_setQuizRunning(false)
 		quizFinished.emit(m_selected, m_answers)
 
 func _onBackPressed() -> void:
@@ -304,6 +310,8 @@ func _onQuizMinimized() -> void:
 	m_minimizedPopup = quizPopup if quizPopup.visible else explainPopup
 	m_minimizedTraining = m_selected
 	m_minimizedPopup.hide()
+	# réduit, on doit pouvoir cliquer sur son bouton dans la barre des tâches
+	quizRunningChanged.emit(false)
 	quizMinimized.emit()
 
 
@@ -314,6 +322,8 @@ func restoreQuiz() -> void:
 	# on a pu cliquer sur une autre formation dans la liste entre temps
 	m_selected = m_minimizedTraining
 	m_minimizedPopup.show()
+	if m_minimizedPopup == quizPopup and m_quizRunning:
+		quizRunningChanged.emit(true)
 	m_minimizedPopup = null
 	m_minimizedTraining = null
 
@@ -322,7 +332,13 @@ func restoreQuiz() -> void:
 func _onQuizClosed() -> void:
 	explainPopup.hide()
 	quizPopup.hide()
+	_setQuizRunning(false)
 	_onBackPressed()
+
+
+func _setQuizRunning(running : bool) -> void:
+	m_quizRunning = running
+	quizRunningChanged.emit(running)
 
 func _runDemo() -> void:
 	var loader := FileLoader.new()

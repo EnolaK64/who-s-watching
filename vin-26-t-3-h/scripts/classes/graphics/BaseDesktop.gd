@@ -209,6 +209,16 @@ func setLocked(locked: bool) -> void:
 	refresh()
 
 
+# pendant un quiz : tous les boutons de la barre du bas sont grisés et pas cliquables
+func setTaskbarLocked(locked: bool) -> void:
+	var buttons: Array = [btnHome, btnPower]
+	buttons.append_array($Screen/Taskbar/Apps.get_children())
+	for button in buttons:
+		if button is TextureButton:
+			button.disabled = locked
+			button.modulate.a = LOCKED_BUTTON_ALPHA if locked else 1.0
+
+
 func hasOpenedApp() -> bool:
 	return m_openedApp != null
 
