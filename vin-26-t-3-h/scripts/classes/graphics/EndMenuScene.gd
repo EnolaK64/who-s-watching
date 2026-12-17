@@ -40,4 +40,4 @@ func _process(delta: float) -> void:
 
 
 func btnQuit() -> void:
-	SceneLoader.closePopup() # devrai fermer le menu de fin rien d'autre
+	SceneLoader.goToStartingMenu()

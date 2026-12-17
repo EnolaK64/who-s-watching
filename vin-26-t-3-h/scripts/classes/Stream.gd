@@ -1,7 +1,7 @@
 class_name Stream
 extends Action
 
-const DONATION_FACTOR : float = 0.1
+const DONATION_FACTOR : float = 0.25
 
 var m_subject : String
 var m_description : String

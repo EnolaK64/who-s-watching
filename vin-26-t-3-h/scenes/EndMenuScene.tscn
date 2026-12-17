@@ -1,13 +1,21 @@
 [gd_scene format=3 uid="uid://bklv02xfudqvl"]
 
 [ext_resource type="Script" uid="uid://o3ynnvwdjtcg" path="res://scripts/classes/graphics/EndMenuScene.gd" id="1_wfns0"]
+[ext_resource type="Texture2D" uid="uid://berpdx5rr1htp" path="res://content/scene_assets/EndMenu/backgroundcity.webp" id="2_rim1j"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yqary"]
 bg_color = Color(0.35686275, 0.05490196, 0.6431373, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.23137255, 0.75686276, 0.78431374, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.23137255, 0.75686276, 0.78431374, 1)
+shadow_size = 3
 
 [sub_resource type="LabelSettings" id="LabelSettings_77a7o"]
 font_size = 35
@@ -80,13 +88,15 @@ corner_radius_bottom_left = 12
 [node name="EndMenu" type="CanvasLayer" unique_id=1638344503]
 script = ExtResource("1_wfns0")
 
-[node name="mouseFilter" type="Control" parent="." unique_id=2132178828]
-layout_mode = 3
+[node name="mouseFilter" type="TextureRect" parent="." unique_id=906027441]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("2_rim1j")
+expand_mode = 1
+stretch_mode = 6
 metadata/_edit_use_anchors_ = true
 
 [node name="imgBackground" type="Panel" parent="mouseFilter" unique_id=344398948]

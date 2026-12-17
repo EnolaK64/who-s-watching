@@ -21,9 +21,11 @@ extends Control
 @onready var fakeStreamer : Control = $LivePanel/Screens/Camera/FakeStreamer
 
 signal subjectChosen(stream)
-signal streamFinished
+signal liveEnded        # le live est fini, le récap s'affiche
+signal streamFinished   # le joueur a fermé le récap
 
-const CHAT_LINES_PER_STREAM : int = 45
+const LIVE_DURATION : float = 5.0   # durée du live en secondes
+const CHAT_LINES_PER_STREAM : int = 15
 const MAX_CHAT_LINES : int = 60
 const DONATION_LINES : int = 4
 const CAMERA_RETRIES : int = 20
@@ -43,9 +45,9 @@ const CARD_HOVER_COLOR : Color = Color(0.4, 0.28, 0.7, 1)
 const TEXT_COLOR : Color = Color(1, 1, 1, 1)
 const DONATION_COLOR : Color = Color(0.23, 0.77, 0.78, 1)
 const CARD_MARGIN : float = 6.0
-const CARD_FONT_SIZE : int = 16
-const CARD_INFO_FONT_SIZE : int = 14
-const HEADER_FONT_SIZE : int = 18
+const CARD_FONT_SIZE : int = 14
+const CARD_INFO_FONT_SIZE : int = 12
+const HEADER_FONT_SIZE : int = 15
 const CARD_BORDER : int = 3
 const MUTED_COLOR : Color = Color(1, 1, 1, 0.75)
 
@@ -63,7 +65,7 @@ const ORIENTATION_COLORS : Dictionary = {
 	Enums.Orientation.NEUTRAL: Color(0.75, 0.75, 0.8, 1),
 	Enums.Orientation.SENSITIZE: Color(0.86, 0, 1, 1),
 }
-const CHAT_FONT_SIZE : int = 22
+const CHAT_FONT_SIZE : int = 16
 
 var m_subjects : Array = []
 var m_loader : FileLoader = null
@@ -71,6 +73,7 @@ var m_player : Player = null
 var m_community : Community = null
 var m_stream = null
 var m_result = null
+var m_isLive : bool = false
 var m_lineCount : int = 0
 var m_donationsLeft : float = 0.0
 var m_donationLinesLeft : int = 0
@@ -212,6 +215,7 @@ func _onSubjectPressed(stream) -> void:
 func startLive(stream, result, viewers : int = 0) -> void:
 	m_stream = stream
 	m_result = result
+	m_isLive = true
 	m_lineCount = 0
 	m_donationsLeft = result.getDonations()
 	m_donationLinesLeft = DONATION_LINES
@@ -222,11 +226,13 @@ func startLive(stream, result, viewers : int = 0) -> void:
 	# Le faux streamer est affiché tant que la vraie caméra n'envoie pas d'image
 	_showFakeStreamer()
 	_startCamera()
-	chatTimer.start()
+	chatTimer.start(LIVE_DURATION / CHAT_LINES_PER_STREAM)
 
 
 func _onChatTick() -> void:
-	if m_donationLinesLeft > 0 and randi() % 5 == 0:
+	# Sur les dernières lignes, on force les dons restants pour que le total du chat soit celui du récap
+	var linesLeft : int = CHAT_LINES_PER_STREAM - m_lineCount
+	if m_donationLinesLeft > 0 and (randi() % 5 == 0 or linesLeft <= m_donationLinesLeft):
 		showChatLine("", _makeDonationLine(), DONATION_COLOR)
 	else:
 		var message : ChatMessage = _pickChatMessage()
@@ -235,8 +241,10 @@ func _onChatTick() -> void:
 	m_lineCount += 1
 	if m_lineCount >= CHAT_LINES_PER_STREAM:
 		chatTimer.stop()
+		m_isLive = false
 		_stopCamera()
 		showResult(m_result)
+		liveEnded.emit()
 
 
 func showChatLine(pseudo : String, text : String, color : Color = TEXT_COLOR) -> void:
@@ -262,7 +270,8 @@ func _startCamera(retriesLeft : int = CAMERA_RETRIES) -> void:
 	if CameraServer.get_feed_count() == 0:
 		if retriesLeft > 0 and is_inside_tree():
 			await get_tree().create_timer(CAMERA_RETRY_DELAY).timeout
-			if is_inside_tree():
+			# Le live a pu se terminer pendant l'attente : on n'allume plus la caméra
+			if is_inside_tree() and m_isLive:
 				_startCamera(retriesLeft - 1)
 		return
 
@@ -382,7 +391,7 @@ func showResult(result) -> void:
 	donationsLabel.text = "Dons reçus : %.2f €" % result.getDonations()
 	recapTitle.text = "%s\n%s" % [m_stream.getSubject(), ORIENTATION_NAMES[m_stream.getOrientation()]]
 	recapTitle.add_theme_color_override("font_color", ORIENTATION_COLORS[m_stream.getOrientation()])
-	recapTitle.add_theme_font_size_override("font_size", 28)
+	recapTitle.add_theme_font_size_override("font_size", 22)
 	recapTitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	resultOverlay.visible = true
 
