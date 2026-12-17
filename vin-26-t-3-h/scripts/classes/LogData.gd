@@ -7,16 +7,18 @@ var m_moneyEarned: float
 var m_sensitizedCount: int
 var m_radicalizedCount: int
 var m_lostCount: int
+var m_gainedCount: int
 
-##Un jour.  money_earned est facultatif(0 par défaut).
-func _init(day: int, sensitized: int, radicalized: int, lost: int, money_earned: float = 0.0) -> void:
+func _init(day: int, sensitized: int, radicalized: int, lost: int, money_earned: float = 0.0, gained: int = 0) -> void:
 	m_day = day
 	m_sensitizedCount = sensitized
 	m_radicalizedCount = radicalized
 	m_lostCount = lost
 	m_moneyEarned = money_earned
+	m_gainedCount = gained
 
-
+func getGained() -> int:
+	return m_gainedCount
 
 ## Numéro du jour.
 func getDay() -> int:
