@@ -65,6 +65,7 @@ func _ready() -> void:
 	chart.draw.connect(_drawChart)
 	closeButton.pressed.connect(closeRequested.emit)
 	pauseButton.pressed.connect(pauseRequested.emit)
+	ButtonHover.apply(pauseButton)
 	showJournal(m_skills, m_entries)
 
 

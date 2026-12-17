@@ -205,6 +205,7 @@ func setLocked(locked: bool) -> void:
 	for button: TextureButton in [btnHome, btnPower]:
 		button.disabled = locked
 		button.modulate.a = LOCKED_BUTTON_ALPHA if locked else 1.0
+	m_windowBar.setLocked(locked)
 	refresh()
 
 

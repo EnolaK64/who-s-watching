@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d2ahgf2qmjnvs"]
 
-[ext_resource type="Script" uid="uid://b0hgluomyrniw" path="res://scripts/classes/graphics/FormationScene.gd" id="1_52g32"]
-[ext_resource type="Texture2D" uid="uid://ce1xlsh0rksrt" path="res://content/scene_assets/FormationScene/bakg.png" id="2_m2hq2"]
+[ext_resource type="Script" uid="uid://batp1uhj56mow" path="res://scripts/classes/graphics/FormationScene.gd" id="1_52g32"]
+[ext_resource type="Texture2D" uid="uid://c21x25qq6vjyr" path="res://content/scene_assets/FormationScene/bakg.png" id="2_m2hq2"]
 [ext_resource type="StyleBox" uid="uid://b4arg1jctnyiw" path="res://content/background_images/glow_panel.tres" id="3_47ila"]
 [ext_resource type="StyleBox" uid="uid://dpqtsl5b52sgu" path="res://content/background_images/button_answer.tres" id="4_47ila"]
 
@@ -60,6 +60,20 @@ shadow_size = 3
 bg_color = Color(0.69716287, 0.613064, 0.9340254, 1)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m2hq2"]
+bg_color = Color(0.07999063, 0.048305735, 0.17773849, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.23137255, 0.75686276, 0.78431374, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.23137255, 0.75686276, 0.78431374, 1)
+shadow_size = 3
 
 [node name="FormationScene" type="Control" unique_id=849960750]
 layout_mode = 3
@@ -261,38 +275,41 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_jy2f2")
 text = "Passer le quiz"
 
 [node name="QuizPopup" type="Panel" parent="FormationScreen" unique_id=411633267]
-visible = false
 layout_mode = 0
-offset_right = 1152.0
-offset_bottom = 648.0
+anchor_right = 1.0008688
+anchor_bottom = 1.0015455
 theme_override_styles/panel = SubResource("StyleBoxFlat_w7nxh")
+metadata/_edit_use_anchors_ = true
 
 [node name="TextureRec" type="Panel" parent="FormationScreen/QuizPopup" unique_id=896535240]
 layout_mode = 0
-offset_left = 192.0
-offset_top = 96.0
-offset_right = 960.0
-offset_bottom = 616.0
+anchor_left = 0.16666667
+anchor_top = 0.14814815
+anchor_right = 0.8333333
+anchor_bottom = 0.9506173
 theme_override_styles/panel = SubResource("StyleBoxFlat_wxst4")
+metadata/_edit_use_anchors_ = true
 
 [node name="Panel" type="Panel" parent="FormationScreen/QuizPopup/TextureRec" unique_id=1887566427]
 layout_mode = 0
-offset_left = 2.0
-offset_top = 2.0
-offset_right = 766.0
-offset_bottom = 73.0
+anchor_left = 0.0026041667
+anchor_top = 0.0038461538
+anchor_right = 0.9973958
+anchor_bottom = 0.14038461
 theme_override_styles/panel = SubResource("StyleBoxFlat_v8won")
+metadata/_edit_use_anchors_ = true
 
 [node name="Quiz" type="Label" parent="FormationScreen/QuizPopup/TextureRec" unique_id=1016928521]
 layout_mode = 0
-offset_left = 51.0
-offset_top = 14.0
-offset_right = 249.0
-offset_bottom = 59.0
+anchor_left = 0.06640625
+anchor_top = 0.026923077
+anchor_right = 0.32421875
+anchor_bottom = 0.11346154
 theme_override_font_sizes/font_size = 24
 text = "QUIZ RAPIDE"
 horizontal_alignment = 1
 justification_flags = 171
+metadata/_edit_use_anchors_ = true
 
 [node name="Question" type="Label" parent="FormationScreen/QuizPopup/TextureRec" unique_id=1642030581]
 layout_mode = 0
@@ -305,66 +322,78 @@ text = "Question"
 
 [node name="Formationbtn" type="Button" parent="FormationScreen/QuizPopup/TextureRec" unique_id=1354696657]
 layout_mode = 0
-offset_left = 106.0
-offset_top = 369.0
-offset_right = 674.0
-offset_bottom = 424.0
+anchor_left = 0.13802083
+anchor_top = 0.7096154
+anchor_right = 0.8776042
+anchor_bottom = 0.8153846
 theme_override_styles/normal = ExtResource("4_47ila")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_m2hq2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_m2hq2")
+metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="FormationScreen/QuizPopup/TextureRec/Formationbtn" unique_id=52803143]
 layout_mode = 0
-offset_left = 87.0
-offset_top = 3.0
-offset_right = 483.0
-offset_bottom = 48.0
+anchor_left = 0.15316902
+anchor_top = 0.054545455
+anchor_right = 0.8503521
+anchor_bottom = 0.8727273
 theme_override_colors/font_color = Color(0.9297146, 0.9297147, 0.9297146, 1)
 theme_override_font_sizes/font_size = 24
 text = "Passer la formation : cout"
 horizontal_alignment = 1
 vertical_alignment = 1
 justification_flags = 171
+metadata/_edit_use_anchors_ = true
 
 [node name="Formationbtn2" type="Button" parent="FormationScreen/QuizPopup/TextureRec" unique_id=2116164263]
 layout_mode = 0
-offset_left = 106.0
-offset_top = 289.0
-offset_right = 674.0
-offset_bottom = 344.0
+anchor_left = 0.13802083
+anchor_top = 0.5557692
+anchor_right = 0.8776042
+anchor_bottom = 0.6615385
 theme_override_styles/normal = ExtResource("4_47ila")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_m2hq2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_m2hq2")
+metadata/_edit_use_anchors_ = true
 
 [node name="Option2" type="Label" parent="FormationScreen/QuizPopup/TextureRec/Formationbtn2" unique_id=721498310]
 layout_mode = 0
-offset_left = 96.0
-offset_top = 4.0
-offset_right = 492.0
-offset_bottom = 49.0
+anchor_left = 0.16901408
+anchor_top = 0.07272727
+anchor_right = 0.86619717
+anchor_bottom = 0.8909091
 theme_override_colors/font_color = Color(0.9340804, 0.9340805, 0.93408036, 1)
 theme_override_font_sizes/font_size = 24
 text = "Passer la formation : cout"
 horizontal_alignment = 1
 vertical_alignment = 1
 justification_flags = 171
+metadata/_edit_use_anchors_ = true
 
 [node name="Formationbtn3" type="Button" parent="FormationScreen/QuizPopup/TextureRec" unique_id=688372847]
 layout_mode = 0
-offset_left = 108.0
-offset_top = 210.0
-offset_right = 676.0
-offset_bottom = 265.0
+anchor_left = 0.140625
+anchor_top = 0.40384614
+anchor_right = 0.8802083
+anchor_bottom = 0.50961536
 theme_override_styles/normal = ExtResource("4_47ila")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_m2hq2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_m2hq2")
+metadata/_edit_use_anchors_ = true
 
 [node name="Option3" type="Label" parent="FormationScreen/QuizPopup/TextureRec/Formationbtn3" unique_id=1398885662]
 layout_mode = 0
-offset_left = 89.0
-offset_top = 2.0
-offset_right = 485.0
-offset_bottom = 47.0
+anchor_left = 0.15669014
+anchor_top = 0.036363635
+anchor_right = 0.85387325
+anchor_bottom = 0.8545455
 theme_override_colors/font_color = Color(0.91228896, 0.9122889, 0.91228884, 1)
 theme_override_font_sizes/font_size = 24
 text = "Passer la formation : cout"
 horizontal_alignment = 1
 vertical_alignment = 1
 justification_flags = 171
+metadata/_edit_use_anchors_ = true
 
 [node name="BackBtn" type="Button" parent="FormationScreen/QuizPopup/TextureRec" unique_id=1660403586]
 layout_mode = 0

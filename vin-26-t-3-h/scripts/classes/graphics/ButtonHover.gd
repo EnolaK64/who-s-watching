@@ -38,6 +38,9 @@ static func _onReleased(button : BaseButton) -> void:
 # self_modulate et pas modulate : certains boutons (le son dans le menu pause)
 # utilisent déjà modulate pour afficher leur état
 static func _animate(button : BaseButton, targetScale : Vector2, targetColor : Color) -> void:
+	# un bouton grisé ne réagit pas au survol
+	if button.disabled and targetScale != Vector2.ONE:
+		return
 	var tween := button.create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(button, "scale", targetScale, ANIM_TIME)
 	tween.tween_property(button, "self_modulate", targetColor, ANIM_TIME)

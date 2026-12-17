@@ -63,6 +63,14 @@ func setTitle(text : String) -> void:
 	m_title.text = text
 
 
+# pendant un live on ne peut pas quitter : réduire et fermer sont grisés comme agrandir
+func setLocked(locked : bool) -> void:
+	for button in [m_btnMinimize, m_btnClose]:
+		button.disabled = locked
+		button.modulate = Color(1, 1, 1, 0.3) if locked else Color.WHITE
+		button.mouse_default_cursor_shape = Control.CURSOR_ARROW if locked else Control.CURSOR_POINTING_HAND
+
+
 func _makeButton(icon : Texture2D, tooltip : String) -> TextureButton:
 	var button := TextureButton.new()
 	button.texture_normal = icon
