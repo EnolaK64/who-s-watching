@@ -34,7 +34,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="MessageApp" unique_id=84997973]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 18
 text = "Message"
 horizontal_alignment = 1
 
@@ -56,7 +56,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="StreamApp" unique_id=2123260130]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 18
 text = "Stream"
 horizontal_alignment = 1
 
@@ -78,7 +78,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="TrainingApp" unique_id=39508618]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 18
 text = "Formation"
 horizontal_alignment = 1
 
@@ -100,7 +100,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="AppearanceApp" unique_id=1629001677]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 18
 text = "Apparence"
 horizontal_alignment = 1
 
@@ -123,6 +123,6 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="MailApp" unique_id=1687017568]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 18
 text = "Mail"
 horizontal_alignment = 1

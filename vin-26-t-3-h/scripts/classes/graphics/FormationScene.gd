@@ -2,6 +2,8 @@ extends Control
 
 signal trainingChosen(training : Training)
 signal quizFinished(training : Training, answers : Array[int])
+# le joueur a cliqué sur réduire dans la barre du quiz
+signal quizMinimized
 
 const FILES : Array[String] = [
 	"res://content/formations_sensibilisation.json",
@@ -17,6 +19,8 @@ var m_time : float = INF
 var m_list : VBoxContainer = null
 
 var m_owned : Array = []
+var m_quizBar : WindowBar = null
+var m_explainBar : WindowBar = null
 
 
 # Titres des formations déjà acquises (appelée par le contrôleur avant showTrainings)
@@ -73,6 +77,8 @@ func _ready() -> void:
 		_ignoreMouse(screen)
 		explainPopup.mouse_filter = Control.MOUSE_FILTER_STOP
 		quizPopup.mouse_filter = Control.MOUSE_FILTER_STOP
+		# on descend un peu le contenu pour laisser la place à la barre de fenêtre
+		$FormationScreen/MainView.position.y += 12
 	
 	_setupNodes()
 	startButton.pressed.connect(_onStartPressed)
@@ -114,7 +120,7 @@ func showTrainings(trainings : Array[Training], money : float = INF, time : floa
 			button.text = "%s\nCoût : %d € · %d h" % [training.getTitle(), int(training.getCost()), int(training.getDuration())]
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.custom_minimum_size = Vector2(template.size.x, 80)
-		button.add_theme_font_size_override("font_size", 15)
+		button.add_theme_font_size_override("font_size", 13)
 		
 		m_list.add_child(button)
 		button.pressed.connect(_select.bind(training))
@@ -122,7 +128,7 @@ func showTrainings(trainings : Array[Training], money : float = INF, time : floa
 	explainPopup.hide()
 	quizPopup.hide()
 	if ordered.is_empty():
-		_write(details.get_node("TitleLabel"), "Aucune formation disponible", 22)
+		_write(details.get_node("TitleLabel"), "Aucune formation disponible", 18)
 		startButton.disabled = true
 	else:
 		_select(ordered[0])
@@ -138,7 +144,7 @@ func updateResources(money : float, time : float) -> void:
 	
 func showQuestion(question : Question) -> void:
 	var total : int = m_selected.getQuiz().getQuestionCount()
-	_write(quizBox.get_node("Question"), "%d/%d - %s" % [m_questionIndex + 1, total, question.getText()], 20)
+	_write(quizBox.get_node("Question"), "%d/%d - %s" % [m_questionIndex + 1, total, question.getText()], 16)
 	var choices : Array[String] = question.getChoices()
 	for i in answerButtons.size():
 		answerButtons[i].visible = i < choices.size()
@@ -153,7 +159,7 @@ func showScore(score : float, skill : Skill) -> void:
 	var text : String = "Score : %d / %d (%d %%)" % [int(round(score * total)), total, int(round(score * 100.0))]
 	if skill != null:
 		text += "\n\nCompétence : %s\n%s" % [skill.getName(), skill.getDescription()]
-	_write(quizBox.get_node("Question"), text, 20)
+	_write(quizBox.get_node("Question"), text, 16)
 	for button in answerButtons:
 		button.hide()
 	backButton.show()
@@ -177,10 +183,23 @@ func _setupNodes() -> void:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		label.add_theme_font_size_override("font_size", 18)
+		label.add_theme_font_size_override("font_size", 15)
 	details.get_node("SourcesLabel").position.y -= 60
 	_fitPopup(explainBox)
 	_fitPopup(quizBox)
+	# boutons réduire / agrandir / fermer dans le bandeau du haut, dès l'explication et pendant le quiz
+	m_explainBar = _addPopupBar(explainBox)
+	m_quizBar = _addPopupBar(quizBox)
+
+
+func _addPopupBar(box : Control) -> WindowBar:
+	var bar := WindowBar.new(false)
+	bar.position = Vector2(box.size.x - 150, 16)
+	bar.size = Vector2(140, 40)
+	box.add_child(bar)
+	bar.minimizeClicked.connect(quizMinimized.emit)
+	bar.closeClicked.connect(_onQuizClosed)
+	return bar
 
 
 func _write(label : Label, text : String, fontSize : int, width : float = 0.0) -> void:
@@ -209,10 +228,10 @@ func _readEntry(title : String) -> Dictionary:
 func _select(training : Training) -> void:
 	m_selected = training
 	var entry : Dictionary = _readEntry(training.getTitle())
-	_write(details.get_node("TitleLabel"), training.getTitle(), 22)
-	_write(details.get_node("DurationLabel"), "Durée : %d h" % int(training.getDuration()), 18)
-	_write(details.get_node("DescriptionLabel"), "Description : " + str(entry.get("description", "")), 18, 630)
-	_write(details.get_node("SourcesLabel"), "Sources : " + training.getSource(), 13, 630)
+	_write(details.get_node("TitleLabel"), training.getTitle(), 18)
+	_write(details.get_node("DurationLabel"), "Durée : %d h" % int(training.getDuration()), 15)
+	_write(details.get_node("DescriptionLabel"), "Description : " + str(entry.get("description", "")), 15, 630)
+	_write(details.get_node("SourcesLabel"), "Sources : " + training.getSource(), 11, 630)
 	var usable : bool = _canUse(training)
 	startButton.disabled = not usable
 	startButton.modulate = Color.WHITE if usable else Color(1, 1, 1, 0.5)
@@ -229,11 +248,12 @@ func _select(training : Training) -> void:
 func _onStartPressed() -> void:
 	trainingChosen.emit(m_selected)
 	var title : Label = explainBox.get_node("FormName")
-	title.position.x = 20
+	# on laisse de la place à droite pour les boutons de la barre
+	title.position.x = 150
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_write(title, m_selected.getTitle(), 22)
+	_write(title, m_selected.getTitle(), 18)
 	var lines := PackedStringArray(_readEntry(m_selected.getTitle()).get("explanation", []))
-	_write(explainBox.get_node("FormExplanation"), "• " + "\n• ".join(lines), 18)
+	_write(explainBox.get_node("FormExplanation"), "• " + "\n• ".join(lines), 15)
 	explainPopup.show()
 
 
@@ -262,6 +282,13 @@ func _onBackPressed() -> void:
 	backButton.hide()
 	showTrainings(m_trainings, m_money, m_time)
 
+
+# fermer le quiz : on l'abandonne et on revient à la liste des formations
+func _onQuizClosed() -> void:
+	explainPopup.hide()
+	quizPopup.hide()
+	_onBackPressed()
+
 func _runDemo() -> void:
 	var loader := FileLoader.new()
 	var trainings : Array[Training] = []
@@ -286,11 +313,11 @@ func _ignoreMouse(node : Node) -> void:
 	for child in node.get_children():
 		_ignoreMouse(child)
 		
-# Réduit et centre une fenêtre dans la zone violette du bureau
+# Réduit et centre une fenêtre dans la zone violette du bureau, sous la barre de fenêtre
 func _fitPopup(box : Control) -> void:
-	var factor : float = minf(1.0, 430.0 / box.size.y)
+	var factor : float = minf(1.0, 400.0 / box.size.y)
 	box.scale = Vector2(factor, factor)
-	box.global_position = Vector2(631, 340) - box.size * factor / 2.0
+	box.global_position = Vector2(631, 357) - box.size * factor / 2.0
 
 func _updateList() -> void:
 	for button : Button in m_list.get_children():

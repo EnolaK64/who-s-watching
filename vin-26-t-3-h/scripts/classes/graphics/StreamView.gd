@@ -45,9 +45,9 @@ const CARD_HOVER_COLOR : Color = Color(0.4, 0.28, 0.7, 1)
 const TEXT_COLOR : Color = Color(1, 1, 1, 1)
 const DONATION_COLOR : Color = Color(0.23, 0.77, 0.78, 1)
 const CARD_MARGIN : float = 6.0
-const CARD_FONT_SIZE : int = 16
-const CARD_INFO_FONT_SIZE : int = 14
-const HEADER_FONT_SIZE : int = 18
+const CARD_FONT_SIZE : int = 14
+const CARD_INFO_FONT_SIZE : int = 12
+const HEADER_FONT_SIZE : int = 15
 const CARD_BORDER : int = 3
 const MUTED_COLOR : Color = Color(1, 1, 1, 0.75)
 
@@ -65,7 +65,7 @@ const ORIENTATION_COLORS : Dictionary = {
 	Enums.Orientation.NEUTRAL: Color(0.75, 0.75, 0.8, 1),
 	Enums.Orientation.SENSITIZE: Color(0.86, 0, 1, 1),
 }
-const CHAT_FONT_SIZE : int = 22
+const CHAT_FONT_SIZE : int = 16
 
 var m_subjects : Array = []
 var m_loader : FileLoader = null
@@ -391,7 +391,7 @@ func showResult(result) -> void:
 	donationsLabel.text = "Dons reçus : %.2f €" % result.getDonations()
 	recapTitle.text = "%s\n%s" % [m_stream.getSubject(), ORIENTATION_NAMES[m_stream.getOrientation()]]
 	recapTitle.add_theme_color_override("font_color", ORIENTATION_COLORS[m_stream.getOrientation()])
-	recapTitle.add_theme_font_size_override("font_size", 28)
+	recapTitle.add_theme_font_size_override("font_size", 22)
 	recapTitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	resultOverlay.visible = true
 
