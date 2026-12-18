@@ -54,10 +54,10 @@ Tous les fichiers sont sur la **[page des releases](https://git.unistra.fr/meime
 
 | Système | Fichier | Type |
 |---|---|---|
-| **Windows** (10 / 11, 64 bits) | `VIN26-T3-H-Setup.exe` | installateur (recommandé) |
+| **Windows** (10 / 11, 64 bits) | `VIN26-T3-H-Windows-Setup.exe` | installateur (recommandé) |
 | **Windows** (10 / 11, 64 bits) | `VIN26-T3-H.exe` | exécutable seul, sans installation |
-| **Linux** (Debian, Ubuntu, Mint…, 64 bits) | `whoswatching.deb` | paquet à installer (distributions basées sur Debian uniquement) |
-| **Linux** (toutes distributions, 64 bits) | `whosWatching.x86_64` | exécutable seul, sans installation |
+| **Linux** (Debian, Ubuntu, Mint…, 64 bits) | `VIN26-T3-H.deb` | paquet à installer (distributions basées sur Debian uniquement) |
+| **Linux** (toutes distributions, 64 bits) | `VIN26-T3-H.x86_64` | exécutable seul, sans installation |
 
 Le code source est sur le [dépôt GitLab](https://git.unistra.fr/meimei-std/vin26-t3-h).
 
@@ -67,7 +67,7 @@ Le code source est sur le [dépôt GitLab](https://git.unistra.fr/meimei-std/vin
 
 ### Windows (installateur)
 
-1. Télécharger **`VIN26-T3-H-Setup.exe`** depuis la [page des releases](https://git.unistra.fr/meimei-std/vin26-t3-h/-/releases).
+1. Télécharger **`VIN26-T3-H-Windows-Setup.exe`** depuis la [page des releases](https://git.unistra.fr/meimei-std/vin26-t3-h/-/releases).
 2. Double-cliquer dessus.
    - Si Windows affiche « Windows a protégé votre PC » : cliquer sur **Informations complémentaires** puis **Exécuter quand même** (l'application n'est pas signée, c'est normal pour un projet étudiant).
 3. Suivre l'installation (pas besoin de droits administrateur). Le jeu est installé dans `C:\Users\<toi>\AppData\Local\Programs\VIN26-T3-H`.
@@ -87,10 +87,10 @@ Rien n'est installé : pour supprimer le jeu, il suffit de supprimer le fichier.
 
 Ce paquet ne fonctionne que sur les distributions basées sur Debian. Pour les autres, utiliser l'exécutable seul (section suivante).
 
-1. Télécharger **`whoswatching.deb`** depuis la [page des releases](https://git.unistra.fr/meimei-std/vin26-t3-h/-/releases).
+1. Télécharger **`VIN26-T3-H.deb`** depuis la [page des releases](https://git.unistra.fr/meimei-std/vin26-t3-h/-/releases).
 2. Installer le paquet :
    ```bash
-   sudo apt install ./whoswatching.deb
+   sudo apt install ./VIN26-T3-H.deb
    ```
 3. Lancer **Who's Watching** depuis le menu des applications (catégorie Jeux), ou en terminal :
    ```bash
@@ -101,11 +101,11 @@ Ce paquet ne fonctionne que sur les distributions basées sur Debian. Pour les a
 
 ### Linux (exécutable seul, toutes distributions)
 
-1. Télécharger **`whosWatching.x86_64`** depuis la [page des releases](https://git.unistra.fr/meimei-std/vin26-t3-h/-/releases).
+1. Télécharger **`VIN26-T3-H.x86_64`** depuis la [page des releases](https://git.unistra.fr/meimei-std/vin26-t3-h/-/releases).
 2. Le rendre exécutable puis le lancer :
    ```bash
-   chmod +x whosWatching.x86_64
-   ./whosWatching.x86_64
+   chmod +x VIN26-T3-H.x86_64
+   ./VIN26-T3-H.x86_64
    ```
    (ou clic droit → Propriétés → cocher « Autoriser l'exécution », puis double-clic)
 
@@ -236,10 +236,10 @@ Les valeurs principales sont des constantes en haut des fichiers :
 1. Dans Godot : **Projet → Exporter → Linux → Exporter le projet** (crée `exportLinux/opt/monjeu/whosWatching.x86_64`).
 2. Construire le paquet :
    ```bash
-   dpkg-deb --build exportLinux whoswatching.deb
+   dpkg-deb --build exportLinux VIN26-T3-H.deb
    ```
 
-Envoyer ensuite les fichiers (`VIN26-T3-H-Setup.exe`, `VIN26-T3-H.exe`, `whoswatching.deb`, `whosWatching.x86_64`) dans le **Package Registry** du projet, puis les ajouter comme liens dans une nouvelle **release** GitLab (*Release assets → Add another link*). Ces fichiers sont ignorés par git (`.gitignore`) : ils ne doivent pas être commités.
+Envoyer ensuite les fichiers dans le **Package Registry** sous les noms `VIN26-T3-H-Windows-Setup.exe`, `VIN26-T3-H.exe`, `VIN26-T3-H.deb` et `VIN26-T3-H.x86_64`, puis les ajouter comme liens dans une nouvelle **release** GitLab (*Release assets → Add another link*). Ces fichiers sont ignorés par git (`.gitignore`) : ils ne doivent pas être commités.
 
 ---
 
