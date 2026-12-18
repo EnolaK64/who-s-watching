@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Who's Watching
+Exec=/opt/monjeu/whosWatching.x86_64
+Icon=/opt/monjeu/icon.png
+Type=Application
+Categories=Game;

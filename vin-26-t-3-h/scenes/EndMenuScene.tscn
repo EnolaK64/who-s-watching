@@ -1,0 +1,326 @@
+[gd_scene format=3 uid="uid://bklv02xfudqvl"]
+
+[ext_resource type="Script" uid="uid://o3ynnvwdjtcg" path="res://scripts/classes/graphics/EndMenuScene.gd" id="1_wfns0"]
+[ext_resource type="Texture2D" uid="uid://berpdx5rr1htp" path="res://content/scene_assets/EndMenu/backgroundcity.webp" id="2_rim1j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yqary"]
+bg_color = Color(0.35686275, 0.05490196, 0.6431373, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.23137255, 0.75686276, 0.78431374, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.23137255, 0.75686276, 0.78431374, 1)
+shadow_size = 3
+
+[sub_resource type="LabelSettings" id="LabelSettings_77a7o"]
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_rim1j"]
+font_size = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_77a7o"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.21953481, 0.019963866, 0.41076785, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rim1j"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.5474411, 0.15498602, 0.9559143, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_pwmvq"]
+font_size = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_gaugeClip"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="Gradient" id="Gradient_gauge"]
+colors = PackedColorArray(0.86, 0, 1, 1, 1, 0.66, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture_gauge"]
+gradient = SubResource("Gradient_gauge")
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_cursor"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_gaugeBorder"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="EndMenu" type="CanvasLayer" unique_id=1638344503]
+script = ExtResource("1_wfns0")
+
+[node name="mouseFilter" type="TextureRect" parent="." unique_id=906027441]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_rim1j")
+expand_mode = 1
+stretch_mode = 6
+metadata/_edit_use_anchors_ = true
+
+[node name="imgBackground" type="Panel" parent="mouseFilter" unique_id=344398948]
+custom_minimum_size = Vector2(1000, 400)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.065972224
+anchor_top = 0.19135803
+anchor_right = 0.9340278
+anchor_bottom = 0.80864197
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yqary")
+metadata/_edit_use_anchors_ = true
+
+[node name="lblTitle" type="Label" parent="mouseFilter/imgBackground" unique_id=2048725075]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3315
+anchor_right = 0.6685
+anchor_bottom = 0.1275
+grow_horizontal = 2
+text = "Récapitulatif de fin"
+label_settings = SubResource("LabelSettings_77a7o")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="lblTitle2" type="Label" parent="mouseFilter/imgBackground" unique_id=1820245471]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.262
+anchor_top = 0.0989011
+anchor_right = 0.741
+anchor_bottom = 0.21098901
+grow_horizontal = 2
+text = "Voici l'impact de vos choix sur votre communauté"
+label_settings = SubResource("LabelSettings_rim1j")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="btnNext" type="Button" parent="mouseFilter/imgBackground" unique_id=2073162007]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.353
+anchor_top = 0.815
+anchor_right = 0.647
+anchor_bottom = 0.935
+offset_left = 41.0
+offset_top = 17.0
+offset_right = -41.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_77a7o")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_77a7o")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rim1j")
+text = "Revenir au menu principal"
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="mouseFilter/imgBackground" unique_id=1103793564]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.017
+anchor_top = 0.2571429
+anchor_right = 0.795
+anchor_bottom = 0.3621429
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="lblNbInflu" type="Label" parent="mouseFilter/imgBackground/HBoxContainer" unique_id=1500483442]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Nombres d'abonnés influencé : "
+label_settings = SubResource("LabelSettings_pwmvq")
+metadata/_edit_use_anchors_ = true
+
+[node name="lblTotalInfluenced" type="Label" parent="mouseFilter/imgBackground/HBoxContainer" unique_id=1443886966]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+label_settings = SubResource("LabelSettings_pwmvq")
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="mouseFilter/imgBackground" unique_id=912339516]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.018
+anchor_top = 0.32307693
+anchor_right = 0.796
+anchor_bottom = 0.42807692
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="lblFollowers" type="Label" parent="mouseFilter/imgBackground/HBoxContainer4" unique_id=844568480]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Nombres final d'abonné : "
+label_settings = SubResource("LabelSettings_rim1j")
+metadata/_edit_use_anchors_ = true
+
+[node name="lblTotalFollowers" type="Label" parent="mouseFilter/imgBackground/HBoxContainer4" unique_id=358656626]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+label_settings = SubResource("LabelSettings_rim1j")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="mouseFilter/imgBackground" unique_id=216840891]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.673
+anchor_top = 0.6725275
+anchor_right = 0.894
+anchor_bottom = 0.77752745
+grow_horizontal = 0
+alignment = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="lblRadi" type="Label" parent="mouseFilter/imgBackground/HBoxContainer2" unique_id=1643730205]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Radicalisés: "
+label_settings = SubResource("LabelSettings_pwmvq")
+metadata/_edit_use_anchors_ = true
+
+[node name="lblTotalRadi" type="Label" parent="mouseFilter/imgBackground/HBoxContainer2" unique_id=891294642]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+label_settings = SubResource("LabelSettings_pwmvq")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="mouseFilter/imgBackground" unique_id=1511211088]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.048
+anchor_top = 0.6725275
+anchor_right = 0.311
+anchor_bottom = 0.77752745
+metadata/_edit_use_anchors_ = true
+
+[node name="lblSensi" type="Label" parent="mouseFilter/imgBackground/HBoxContainer3" unique_id=1258244357]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Sensibilisé : "
+label_settings = SubResource("LabelSettings_pwmvq")
+metadata/_edit_use_anchors_ = true
+
+[node name="lblTotalSensi" type="Label" parent="mouseFilter/imgBackground/HBoxContainer3" unique_id=2032572745]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+label_settings = SubResource("LabelSettings_pwmvq")
+
+[node name="Gauge" type="Control" parent="mouseFilter/imgBackground" unique_id=731904562]
+layout_mode = 1
+anchor_left = 0.05
+anchor_top = 0.44
+anchor_right = 0.95
+anchor_bottom = 0.58
+mouse_filter = 2
+
+[node name="GaugeClip" type="Panel" parent="mouseFilter/imgBackground/Gauge" unique_id=918273645]
+clip_children = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_gaugeClip")
+
+[node name="Gradient" type="TextureRect" parent="mouseFilter/imgBackground/Gauge/GaugeClip" unique_id=645120987]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture_gauge")
+expand_mode = 1
+
+[node name="MiddleLine" type="ColorRect" parent="mouseFilter/imgBackground/Gauge/GaugeClip" unique_id=502816349]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="Cursor" type="Panel" parent="mouseFilter/imgBackground/Gauge/GaugeClip" unique_id=374650218]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = 2.0
+offset_right = 5.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_cursor")
+
+[node name="GaugeBorder" type="Panel" parent="mouseFilter/imgBackground/Gauge" unique_id=286415973]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_gaugeBorder")
+
+[connection signal="pressed" from="mouseFilter/imgBackground/btnNext" to="." method="btnQuit"]

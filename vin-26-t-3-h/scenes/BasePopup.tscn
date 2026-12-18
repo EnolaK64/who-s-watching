@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bptbs3nop4p7r"]
+
+[ext_resource type="Script" path="res://scripts/classes/graphics/basePopup.gd" id="1_se86r"]
+
+[node name="BasePopup" type="Control" unique_id=922625759]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_se86r")
+metadata/_edit_use_anchors_ = true
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=409557960]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true

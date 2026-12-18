@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://cplf1snur1sl2"]
+
+[node name="TrainingView" type="Control" unique_id=893897333]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=805217772]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Root" type="VBoxContainer" parent="Margin" unique_id=222381080]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="Margin/Root" unique_id=542793066]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BackButton" type="Button" parent="Margin/Root/Header" unique_id=940881485]
+unique_name_in_owner = true
+layout_mode = 2
+text = "← Retour"
+
+[node name="TitleLabel" type="Label" parent="Margin/Root/Header" unique_id=1692831252]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Formation"
+
+[node name="ListPage" type="HBoxContainer" parent="Margin/Root" unique_id=1288344900]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="ListScroll" type="ScrollContainer" parent="Margin/Root/ListPage" unique_id=423979373]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="TrainingList" type="VBoxContainer" parent="Margin/Root/ListPage/ListScroll" unique_id=469064952]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Detail" type="VBoxContainer" parent="Margin/Root/ListPage" unique_id=80722953]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="DetailTitle" type="Label" parent="Margin/Root/ListPage/Detail" unique_id=1644429951]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 3
+
+[node name="DetailMeta" type="Label" parent="Margin/Root/ListPage/Detail" unique_id=1333291817]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="DetailSkill" type="Label" parent="Margin/Root/ListPage/Detail" unique_id=1872856504]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="DetailSource" type="Label" parent="Margin/Root/ListPage/Detail" unique_id=1448773719]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="SourceLink" type="LinkButton" parent="Margin/Root/ListPage/Detail" unique_id=1758730914]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ouvrir le document"
+
+[node name="Spacer" type="Control" parent="Margin/Root/ListPage/Detail" unique_id=1997063049]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StartButton" type="Button" parent="Margin/Root/ListPage/Detail" unique_id=693205423]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Passer le quiz"
+
+[node name="QuizPage" type="VBoxContainer" parent="Margin/Root" unique_id=2110996940]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="ProgressLabel" type="Label" parent="Margin/Root/QuizPage" unique_id=1379198420]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="QuestionLabel" type="Label" parent="Margin/Root/QuizPage" unique_id=276041440]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 3
+
+[node name="ChoicesBox" type="VBoxContainer" parent="Margin/Root/QuizPage" unique_id=101426609]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ResultPage" type="VBoxContainer" parent="Margin/Root" unique_id=1993589232]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="ScoreLabel" type="Label" parent="Margin/Root/ResultPage" unique_id=854078500]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+
+[node name="SkillLabel" type="Label" parent="Margin/Root/ResultPage" unique_id=1366633094]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="ResultButton" type="Button" parent="Margin/Root/ResultPage" unique_id=1814506363]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Retour aux formations"

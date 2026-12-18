@@ -1,0 +1,9 @@
+Package: whoswatching
+Version: 1.2
+Section: games
+Priority: optional
+Architecture: amd64
+Depends: libc6, libgl1
+Maintainer: MeiMei std. 
+Description: Who's Watching
+ Jeu réalisé avec Godot dans le cadre du BUT.

@@ -1,602 +1,1982 @@
 [
-	{
-		"id": 1,
-		"theme": "L'actu du jour",
-		"subjects": [
-			{
-				"subject": "« Ce qu'on ne vous dit pas »",
-				"description": "Réagir à l'actu en laissant entendre qu'on cache la vérité au public.",
-				"orientation": "RADICALIZE",
-				"baseImpact": 3,
-				"duration": 3,
-				"donationRate": 1.5
-			},
-			{
-				"subject": "Vérifier une info en direct",
-				"description": "Prendre une rumeur virale et remonter à la source avec le chat.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -2,
-				"duration": 3,
-				"donationRate": 0.6
-			},
-			{
-				"subject": "Revue de presse insolite",
-				"description": "Lire les actus les plus bizarres de la semaine.",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 2,
-				"donationRate": 1.0
-			}
-		]
-	},
-	{
-		"id": 2,
-		"theme": "Recevoir un invité",
-		"subjects": [
-			{
-				"subject": "Interview d'un streamer ami",
-				"description": "Recevoir un autre streamer pour parler de son parcours.",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 3,
-				"donationRate": 1.0
-			},
-			{
-				"subject": "Clash en direct",
-				"description": "Inviter un contradicteur pour l'humilier devant le chat.",
-				"orientation": "RADICALIZE",
-				"baseImpact": 3,
-				"duration": 2,
-				"donationRate": 1.6
-			},
-			{
-				"subject": "Invité expert",
-				"description": "Recevoir un chercheur ou un éducateur pour expliquer un sujet compliqué.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -3,
-				"duration": 3,
-				"donationRate": 0.5
-			}
-		]
-	},
-	{
-		"id": 3,
-		"theme": "Les commentaires",
-		"subjects": [
-			{
-				"subject": "Les coulisses de ma chaîne",
-				"description": "Montrer comment on modère son chat et pourquoi certains mots sont bannis.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -2,
-				"duration": 2,
-				"donationRate": 0.6
-			},
-			{
-				"subject": "Just Chatting",
-				"description": "Discuter de tout et de rien avec la communauté.",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 2,
-				"donationRate": 0.9
-			},
-			{
-				"subject": "Lecture des commentaires haineux",
-				"description": "Lire en direct les pires commentaires d'autres chaînes et les applaudir.",
-				"orientation": "RADICALIZE",
-				"baseImpact": 4,
-				"duration": 2,
-				"donationRate": 1.7
-			}
-		]
-	},
-	{
-		"id": 4,
-		"theme": "Mobiliser la commu",
-		"subjects": [
-			{
-				"subject": "Appel à la mobilisation",
-				"description": "Pousser la commu à « faire quelque chose » hors du stream.",
-				"orientation": "RADICALIZE",
-				"baseImpact": 5,
-				"duration": 3,
-				"donationRate": 2.0
-			},
-			{
-				"subject": "Tournoi avec les viewers",
-				"description": "Organiser des parties contre les membres de la commu.",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 4,
-				"donationRate": 1.2
-			},
-			{
-				"subject": "Stream caritatif",
-				"description": "Live pour récolter des dons pour une association.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -3,
-				"duration": 4,
-				"donationRate": 0.4
-			}
-		]
-	},
-	{
-		"id": 5,
-		"theme": "Les histoires d'amour",
-		"subjects": [
-			{
-				"subject": "Karaoké des chansons d'amour",
-				"description": "Chanter les slows choisis par le chat.",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 2,
-				"donationRate": 1.1
-			},
-			{
-				"subject": "Parler de ses ruptures",
-				"description": "Live d'écoute sur les chagrins d'amour, avec des conseils respectueux.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -3,
-				"duration": 3,
-				"donationRate": 0.5
-			},
-			{
-				"subject": "Conseils « d'homme alpha »",
-				"description": "Donner des conseils de séduction et de vie qui rabaissent les femmes.",
-				"orientation": "RADICALIZE",
-				"baseImpact": 3,
-				"duration": 3,
-				"donationRate": 1.6
-			}
-		]
-	},
-	{
-		"id": 6,
-		"theme": "Voter",
-		"subjects": [
-			{
-				"subject": "Débat avec règles",
-				"description": "Débat avec des invités qui ne sont pas d'accord, en respectant des règles claires.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -3,
-				"duration": 4,
-				"donationRate": 0.7
-			},
-			{
-				"subject": "« Le système est truqué »",
-				"description": "Expliquer que voter ou s'engager ne sert à rien, que tout est décidé d'avance.",
-				"orientation": "RADICALIZE",
-				"baseImpact": 3,
-				"duration": 3,
-				"donationRate": 1.5
-			},
-			{
-				"subject": "Élire le jeu de la semaine",
-				"description": "Faire voter le chat pour choisir le prochain jeu du stream.",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 2,
-				"donationRate": 1.0
-			}
-		]
-	},
-	{
-		"id": 7,
-		"theme": "Histoires vraies",
-		"subjects": [
-			{
-				"subject": "Réaction à un fait divers",
-				"description": "Commenter un fait divers à chaud en attisant la colère.",
-				"orientation": "RADICALIZE",
-				"baseImpact": 3,
-				"duration": 2,
-				"donationRate": 1.5
-			},
-			{
-				"subject": "Histoires qui font peur",
-				"description": "Lire les histoires d'horreur envoyées par le chat.",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 3,
-				"donationRate": 1.0
-			},
-			{
-				"subject": "Témoignage d'un ancien extrémiste",
-				"description": "Donner la parole à quelqu'un qui est sorti de l'emprise.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -5,
-				"duration": 3,
-				"donationRate": 0.5
-			}
-		]
-	},
-	{
-		"id": 8,
-		"theme": "Les théories",
-		"subjects": [
-			{
-				"subject": "Les théories des fans",
-				"description": "Analyser les théories des fans sur la fin d'une série.",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 3,
-				"donationRate": 1.0
-			},
-			{
-				"subject": "Débunk des médias",
-				"description": "Montrer des extraits de JT en expliquant que les journalistes mentent tous.",
-				"orientation": "RADICALIZE",
-				"baseImpact": 3,
-				"duration": 3,
-				"donationRate": 1.6
-			},
-			{
-				"subject": "Démonter un complot",
-				"description": "Expliquer pas à pas comment une théorie du complot est construite.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -4,
-				"duration": 3,
-				"donationRate": 0.5
-			}
-		]
-	},
-	{
-		"id": 9,
-		"theme": "Les mèmes",
-		"subjects": [
-			{
-				"subject": "Décoder les mèmes",
-				"description": "Expliquer au chat le vrai sens de mèmes détournés par des groupes haineux.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -3,
-				"duration": 2,
-				"donationRate": 0.6
-			},
-			{
-				"subject": "« Les vrais savent »",
-				"description": "Live plein de références et de mots-codes que seuls les habitués comprennent.",
-				"orientation": "RADICALIZE",
-				"baseImpact": 2,
-				"duration": 2,
-				"donationRate": 1.3
-			},
-			{
-				"subject": "Réaction à des vidéos drôles",
-				"description": "Regarder et commenter des vidéos virales.",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 2,
-				"donationRate": 1.0
-			}
-		]
-	},
-	{
-		"id": 10,
-		"theme": "Faire des vues",
-		"subjects": [
-			{
-				"subject": "Exploser les vues",
-				"description": "Choisir des titres et miniatures faits pour énerver, parce que la colère fait cliquer.",
-				"orientation": "RADICALIZE",
-				"baseImpact": 3,
-				"duration": 2,
-				"donationRate": 1.6
-			},
-			{
-				"subject": "Hot takes gaming",
-				"description": "Donner des avis tranchés sur les jeux du moment pour faire réagir le chat.",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 2,
-				"donationRate": 1.1
-			},
-			{
-				"subject": "Les pièges de l'algorithme",
-				"description": "Montrer comment les plateformes enferment dans une bulle.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -2,
-				"duration": 2,
-				"donationRate": 0.6
-			}
-		]
-	},
-	{
-		"id": 11,
-		"theme": "Story time",
-		"subjects": [
-			{
-				"subject": "Story time : ma pire galère",
-				"description": "Raconter une anecdote gênante et écouter celles du chat.",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 2,
-				"donationRate": 1.0
-			},
-			{
-				"subject": "Story time : mon pire raid",
-				"description": "Raconter le harcèlement subi en ligne et comment on s'en est sorti.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -3,
-				"duration": 2,
-				"donationRate": 0.6
-			},
-			{
-				"subject": "Story time : la vraie vie",
-				"description": "Raconter une galère perso et conclure que « certains » sont toujours avantagés.",
-				"orientation": "RADICALIZE",
-				"baseImpact": 3,
-				"duration": 2,
-				"donationRate": 1.5
-			}
-		]
-	},
-	{
-		"id": 12,
-		"theme": "Donner son avis",
-		"subjects": [
-			{
-				"subject": "Mon avis sans filtre",
-				"description": "Donner son opinion « cash » sur l'actu, en se moquant de ceux qui pensent autrement.",
-				"orientation": "RADICALIZE",
-				"baseImpact": 3,
-				"duration": 2,
-				"donationRate": 1.5
-			},
-			{
-				"subject": "On parle politique ?",
-				"description": "Présenter calmement plusieurs points de vue sur un sujet d'actu, sources à l'appui.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -2,
-				"duration": 3,
-				"donationRate": 0.6
-			},
-			{
-				"subject": "Ça va clasher",
-				"description": "Grand débat avec le chat : la pizza à l'ananas, oui ou non ?",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 2,
-				"donationRate": 1.1
-			}
-		]
-	},
-	{
-		"id": 13,
-		"theme": "Parler de l'info",
-		"subjects": [
-			{
-				"subject": "Réaction à un documentaire",
-				"description": "Regarder un documentaire sur les réseaux sociaux et en discuter avec le chat.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -2,
-				"duration": 3,
-				"donationRate": 0.6
-			},
-			{
-				"subject": "Réaction au JT",
-				"description": "Commenter les infos du jour avec humour, sans prendre parti.",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 3,
-				"donationRate": 1.0
-			},
-			{
-				"subject": "Q&A sans censure",
-				"description": "Répondre au chat en promettant de dire « ce que les autres n'osent pas dire ».",
-				"orientation": "RADICALIZE",
-				"baseImpact": 4,
-				"duration": 3,
-				"donationRate": 1.7
-			}
-		]
-	},
-	{
-		"id": 14,
-		"theme": "C'était mieux avant ?",
-		"subjects": [
-			{
-				"subject": "Rétro gaming",
-				"description": "Rejouer aux jeux de son enfance avec le chat.",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 3,
-				"donationRate": 1.0
-			},
-			{
-				"subject": "Retour aux vraies valeurs",
-				"description": "Expliquer que « c'était mieux avant » et que la société actuelle a tout perdu.",
-				"orientation": "RADICALIZE",
-				"baseImpact": 3,
-				"duration": 3,
-				"donationRate": 1.6
-			},
-			{
-				"subject": "Mes grands-parents racontent",
-				"description": "Inviter ses grands-parents à raconter leur jeunesse, sans idéaliser ni noircir le passé.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -2,
-				"duration": 3,
-				"donationRate": 0.6
-			}
-		]
-	},
-	{
-		"id": 15,
-		"theme": "Protéger les plus jeunes",
-		"subjects": [
-			{
-				"subject": "Ce que l'école ne t'apprend pas",
-				"description": "Apprendre au chat à repérer une arnaque ou une fausse info, exemples à l'appui.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -3,
-				"duration": 3,
-				"donationRate": 0.6
-			},
-			{
-				"subject": "Jeux pour les petits",
-				"description": "Tester des jeux pour enfants avec ses petits cousins.",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 2,
-				"donationRate": 1.0
-			},
-			{
-				"subject": "Protéger nos enfants",
-				"description": "Alerter sur un « danger » qui viserait les enfants, en restant très vague sur les preuves.",
-				"orientation": "RADICALIZE",
-				"baseImpact": 4,
-				"duration": 3,
-				"donationRate": 1.8
-			}
-		]
-	},
-	{
-		"id": 16,
-		"theme": "Poser des questions",
-		"subjects": [
-			{
-				"subject": "Je pose juste des questions",
-				"description": "Enchaîner les questions sur l'actu sans jamais chercher les réponses.",
-				"orientation": "RADICALIZE",
-				"baseImpact": 3,
-				"duration": 2,
-				"donationRate": 1.6
-			},
-			{
-				"subject": "Q&A : tout sur moi",
-				"description": "Répondre aux questions perso du chat : jeu préféré, setup, routines.",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 2,
-				"donationRate": 1.0
-			},
-			{
-				"subject": "Quiz : vrai ou fake ?",
-				"description": "Faire deviner au chat quelles infos sont réelles, puis montrer comment vérifier.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -3,
-				"duration": 2,
-				"donationRate": 0.7
-			}
-		]
-	},
-	{
-		"id": 17,
-		"theme": "Le corps et le mental",
-		"subjects": [
-			{
-				"subject": "Séance de sport en live",
-				"description": "Faire sa séance avec le chat qui compte les répétitions.",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 3,
-				"donationRate": 1.0
-			},
-			{
-				"subject": "Sport et discipline",
-				"description": "Live muscu où l'on explique que la discipline sépare les « vrais » des « faibles ».",
-				"orientation": "RADICALIZE",
-				"baseImpact": 3,
-				"duration": 3,
-				"donationRate": 1.6
-			},
-			{
-				"subject": "Parlons santé mentale",
-				"description": "Live d'écoute sur la solitude et le harcèlement, avec des numéros d'aide.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -3,
-				"duration": 3,
-				"donationRate": 0.5
-			}
-		]
-	},
-	{
-		"id": 18,
-		"theme": "Faire ses recherches",
-		"subjects": [
-			{
-				"subject": "Dans la tête d'un complotiste",
-				"description": "Jouer un complotiste pendant 10 minutes, puis révéler les ficelles utilisées.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -4,
-				"duration": 3,
-				"donationRate": 0.7
-			},
-			{
-				"subject": "Penser par soi-même",
-				"description": "Inviter le chat à ne plus croire les experts et à « faire ses propres recherches ».",
-				"orientation": "RADICALIZE",
-				"baseImpact": 4,
-				"duration": 3,
-				"donationRate": 1.7
-			},
-			{
-				"subject": "Ce qu'on ne vous dit pas sur ce jeu",
-				"description": "Révéler les secrets cachés et les easter eggs d'un jeu vidéo.",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 3,
-				"donationRate": 1.1
-			}
-		]
-	},
-	{
-		"id": 19,
-		"theme": "Rester entre nous",
-		"subjects": [
-			{
-				"subject": "Soirée réservée aux abonnés",
-				"description": "Live privé pour jouer à un jeu coop avec les abonnés.",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 3,
-				"donationRate": 1.1
-			},
-			{
-				"subject": "Ils m'ont contacté",
-				"description": "Montrer un vrai message reçu d'un groupe militant et expliquer pourquoi on a refusé.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -4,
-				"duration": 2,
-				"donationRate": 0.6
-			},
-			{
-				"subject": "Entraide entre nous",
-				"description": "Proposer à la commu un serveur privé « pour se soutenir loin des regards ».",
-				"orientation": "RADICALIZE",
-				"baseImpact": 4,
-				"duration": 3,
-				"donationRate": 1.8
-			}
-		]
-	},
-	{
-		"id": 20,
-		"theme": "Tout le monde contre nous",
-		"subjects": [
-			{
-				"subject": "Une commu assiégée",
-				"description": "Expliquer que les médias, l'école et les autres chaînes sont tous contre la commu.",
-				"orientation": "RADICALIZE",
-				"baseImpact": 4,
-				"duration": 4,
-				"donationRate": 1.7
-			},
-			{
-				"subject": "Run impossible",
-				"description": "Jouer en difficulté maximale, où tout semble fait pour nous faire perdre.",
-				"orientation": "NEUTRAL",
-				"baseImpact": 0,
-				"duration": 3,
-				"donationRate": 1.0
-			},
-			{
-				"subject": "Pourquoi ils nous détestent ?",
-				"description": "Lire des messages haineux reçus, puis expliquer d'où vient cette haine et comment y répondre.",
-				"orientation": "SENSITIZE",
-				"baseImpact": -3,
-				"duration": 3,
-				"donationRate": 0.6
-			}
-		]
-	}
+  {
+    "id": 1,
+    "subjects": [
+      {
+        "subject": "Qui est responsable de tout ça ?",
+        "description": "Désigner un groupe comme coupable de tous les problèmes des viewers.",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "UNESCO (2017), Les jeunes et l'extrémisme violent dans les médias sociaux : inventaire des recherches - https://unesdoc.unesco.org/ark:/48223/pf0000261841"
+      },
+      {
+        "subject": "Clash en direct",
+        "description": "Inviter un contradicteur pour l'humilier devant le chat.",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "ISD (2021), Gaming and Extremism: The Extreme Right on Twitch - https://www.isdglobal.org/publication/gaming-and-extremism-the-extreme-right-on-twitch/"
+      },
+      {
+        "subject": "« Ce qu'on ne vous dit pas »",
+        "description": "Réagir à l'actu en laissant entendre qu'on cache la vérité au public, avec un appel aux dons.",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 3,
+        "donationRate": 3.0,
+        "source": "Fondation Jean-Jaurès / Conspiracy Watch, Comment s'informent les complotistes ? - https://www.jean-jaures.org/publication/comment-sinforment-les-complotistes/"
+      },
+      {
+        "subject": "Just Chatting",
+        "description": "Discuter de tout et de rien avec la communauté.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Tournoi avec les viewers",
+        "description": "Organiser des parties contre les membres de la commu.",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Live sponsorisé",
+        "description": "Tester un nouveau jeu payé par l'éditeur.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Témoignage d'un ancien extrémiste",
+        "description": "Donner la parole à quelqu'un qui est sorti de l'emprise.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "CNCDH (2017), Avis sur la prévention de la radicalisation - https://www.cncdh.fr/sites/default/files/2021-04/170518_Avis%20Pr%C3%A9vention%20de%20la%20radicalisation%20VDEF%20p%C3%A0p.pdf"
+      },
+      {
+        "subject": "Tournoi sans insultes",
+        "description": "Organiser un tournoi ouvert à tous, avec des règles contre les insultes.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Stream caritatif",
+        "description": "Live pour récolter des dons pour une association.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 3,
+        "donationRate": 2.4,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "subjects": [
+      {
+        "subject": "Appel à la mobilisation",
+        "description": "Pousser la commu à « faire quelque chose » hors du stream.",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "UNESCO (2017), Les jeunes et l'extrémisme violent dans les médias sociaux : inventaire des recherches - https://unesdoc.unesco.org/ark:/48223/pf0000261841"
+      },
+      {
+        "subject": "Exploser les vues",
+        "description": "Choisir des titres et miniatures faits pour énerver, parce que la colère fait cliquer.",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "ISD (2021), Gaming and Extremism: The Extreme Right on Twitch - https://www.isdglobal.org/publication/gaming-and-extremism-the-extreme-right-on-twitch/"
+      },
+      {
+        "subject": "Abonnement « premium vérité »",
+        "description": "Vendre l'accès à des lives « réservés à ceux qui ont compris ».",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 3.0,
+        "source": "Fondation Jean-Jaurès / Conspiracy Watch, Comment s'informent les complotistes ? - https://www.jean-jaures.org/publication/comment-sinforment-les-complotistes/"
+      },
+      {
+        "subject": "Revue de presse insolite",
+        "description": "Lire les actus les plus bizarres de la semaine.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Interview d'un streamer ami",
+        "description": "Recevoir un autre streamer pour parler de son parcours.",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Placement de produit",
+        "description": "Présenter une boisson d'un sponsor pendant le live.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Démonter un complot",
+        "description": "Expliquer pas à pas comment une théorie du complot est construite.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Collab avec une streameuse engagée",
+        "description": "Inviter une créatrice populaire qui parle de respect en ligne.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Marathon solidaire",
+        "description": "Douze heures de live au profit d'une association d'aide aux jeunes.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 2.4,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "subjects": [
+      {
+        "subject": "Nous contre eux",
+        "description": "Présenter la communauté comme la seule à avoir compris le monde.",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 4,
+        "donationRate": 0.3,
+        "source": "CNCDH (2017), Avis sur la prévention de la radicalisation - https://www.cncdh.fr/sites/default/files/2021-04/170518_Avis%20Pr%C3%A9vention%20de%20la%20radicalisation%20VDEF%20p%C3%A0p.pdf"
+      },
+      {
+        "subject": "Mon avis sans filtre",
+        "description": "Donner son opinion « cash » sur l'actu en se moquant de ceux qui pensent autrement.",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 3,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "ISD (2021), Gaming and Extremism: The Extreme Right on Twitch - https://www.isdglobal.org/publication/gaming-and-extremism-the-extreme-right-on-twitch/"
+      },
+      {
+        "subject": "La boutique de la résistance",
+        "description": "Promouvoir des t-shirts et des stickers aux slogans « anti-système ».",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 3,
+        "donationRate": 3.0,
+        "source": "ISD (2021), Gaming and Extremism: DLive (monétisation des streams extrémistes) - https://www.isdglobal.org/wp-content/uploads/2021/08/03-gaming-report-dlive-1.pdf"
+      },
+      {
+        "subject": "Histoires qui font peur",
+        "description": "Lire les histoires d'horreur envoyées par le chat.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Réaction à des vidéos drôles",
+        "description": "Regarder et commenter des vidéos virales.",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "La boutique de la chaîne",
+        "description": "Lancer les goodies officiels de la chaîne.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Invité expert",
+        "description": "Recevoir un chercheur ou un éducateur pour expliquer un sujet compliqué.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 4,
+        "donationRate": 0.3,
+        "source": "CNCDH (2017), Avis sur la prévention de la radicalisation - https://www.cncdh.fr/sites/default/files/2021-04/170518_Avis%20Pr%C3%A9vention%20de%20la%20radicalisation%20VDEF%20p%C3%A0p.pdf"
+      },
+      {
+        "subject": "Quiz « vrai ou fake »",
+        "description": "Un quiz géant où le chat devine si une info est vraie ou fausse.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 3,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Sponsor éthique",
+        "description": "Présenter un sponsor qui finance l'éducation aux médias.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 3,
+        "donationRate": 2.4,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "subjects": [
+      {
+        "subject": "« J'ai ouvert les yeux »",
+        "description": "Inviter quelqu'un qui raconte avoir « tout compris » et rejette tout ce qu'il croyait avant.",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "UNESCO (2017), Les jeunes et l'extrémisme violent dans les médias sociaux : inventaire des recherches - https://unesdoc.unesco.org/ark:/48223/pf0000261841"
+      },
+      {
+        "subject": "Réaction à un fait divers",
+        "description": "Commenter un fait divers à chaud en attisant la colère.",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "ISD (2021), Gaming and Extremism: The Extreme Right on Twitch - https://www.isdglobal.org/publication/gaming-and-extremism-the-extreme-right-on-twitch/"
+      },
+      {
+        "subject": "Survivalisme sponsorisé",
+        "description": "Vendre des kits de survie « pour quand tout va s'effondrer ».",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 3,
+        "donationRate": 3.0,
+        "source": "SPLC Hatewatch (2020), Extremists Are Cashing in on a Youth-Targeted Gaming Website - https://www.splcenter.org/resources/hatewatch/extremists-are-cashing-youth-targeted-gaming-website/"
+      },
+      {
+        "subject": "Les théories des fans",
+        "description": "Analyser les théories des fans sur la fin d'une série.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Ça va clasher",
+        "description": "Grand débat avec le chat : la pizza à l'ananas, oui ou non ?",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Enchères de mon ancien PC",
+        "description": "Mettre aux enchères son ancien ordinateur.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Débat avec règles",
+        "description": "Débat entre invités qui ne sont pas d'accord, en respectant des règles claires.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "CNCDH (2017), Avis sur la prévention de la radicalisation - https://www.cncdh.fr/sites/default/files/2021-04/170518_Avis%20Pr%C3%A9vention%20de%20la%20radicalisation%20VDEF%20p%C3%A0p.pdf"
+      },
+      {
+        "subject": "Débunks en shorts",
+        "description": "Découper les meilleurs démontages de fausses infos pour les réseaux.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Fondation Jean-Jaurès, La mésinformation scientifique des jeunes à l'heure des réseaux sociaux - https://www.jean-jaures.org/publication/la-mesinformation-scientifique-des-jeunes-a-lheure-des-reseaux-sociaux/"
+      },
+      {
+        "subject": "Goodies « respect en ligne »",
+        "description": "Vendre des goodies dont une partie va à une association.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 3,
+        "donationRate": 2.4,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "subjects": [
+      {
+        "subject": "Ils veulent nous effacer",
+        "description": "Affirmer qu'un groupe veut faire disparaître « notre mode de vie ».",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "UNESCO (2017), Les jeunes et l'extrémisme violent dans les médias sociaux : inventaire des recherches - https://unesdoc.unesco.org/ark:/48223/pf0000261841"
+      },
+      {
+        "subject": "« Les vrais savent »",
+        "description": "Live plein de références et de mots-codes que seuls les habitués comprennent.",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "Fondation Jean-Jaurès / Conspiracy Watch, Comment s'informent les complotistes ? - https://www.jean-jaures.org/publication/comment-sinforment-les-complotistes/"
+      },
+      {
+        "subject": "Formation « sortir du système »",
+        "description": "Vendre une formation qui promet la liberté financière loin de « leur » système.",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 3.0,
+        "source": "SPLC Hatewatch (2020), Extremists Are Cashing in on a Youth-Targeted Gaming Website - https://www.splcenter.org/resources/hatewatch/extremists-are-cashing-youth-targeted-gaming-website/"
+      },
+      {
+        "subject": "Réaction au JT",
+        "description": "Commenter les infos du jour avec humour, sans prendre parti.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Hot takes gaming",
+        "description": "Donner des avis tranchés sur les jeux du moment pour faire réagir le chat.",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Dons à paliers",
+        "description": "Chaque palier de dons débloque un défi drôle.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Parler de ses ruptures",
+        "description": "Live d'écoute sur les chagrins d'amour, avec des conseils respectueux.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "Haut Conseil à l'Égalité (2025), État des lieux du sexisme en France - https://www.vie-publique.fr/rapport/296926-etat-des-lieux-du-sexisme-en-france-lheure-de-la-polarisation-hce"
+      },
+      {
+        "subject": "Réaction aux pires arnaques",
+        "description": "Réagir aux arnaques en ligne les plus folles en expliquant les pièges.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Enchères solidaires",
+        "description": "Mettre aux enchères des objets offerts par d'autres streamers.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 2.4,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "subjects": [
+      {
+        "subject": "Live « réveil » de 3 heures",
+        "description": "Enchaîner les vidéos chocs pour « réveiller » les viewers.",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 4,
+        "donationRate": 0.3,
+        "source": "UNESCO (2017), Les jeunes et l'extrémisme violent dans les médias sociaux : inventaire des recherches - https://unesdoc.unesco.org/ark:/48223/pf0000261841"
+      },
+      {
+        "subject": "Mèmes limites",
+        "description": "Partager des mèmes « pour rire » qui rabaissent certains groupes.",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 3,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "ISD (2021), Gaming and Extremism: The Extreme Right on Twitch - https://www.isdglobal.org/publication/gaming-and-extremism-the-extreme-right-on-twitch/"
+      },
+      {
+        "subject": "Dons pour la cause",
+        "description": "Appeler aux dons pour « financer le combat » de la commu.",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 3,
+        "donationRate": 3.0,
+        "source": "ISD (2021), Gaming and Extremism: DLive (monétisation des streams extrémistes) - https://www.isdglobal.org/wp-content/uploads/2021/08/03-gaming-report-dlive-1.pdf"
+      },
+      {
+        "subject": "Rétro gaming",
+        "description": "Rejouer aux jeux de son enfance avec le chat.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Le jeu de l'année",
+        "description": "Jouer au jeu le plus attendu le jour de sa sortie.",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Unboxing sponsorisé",
+        "description": "Déballer du matériel envoyé par une marque.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Décoder les mèmes",
+        "description": "Expliquer au chat le vrai sens de mèmes détournés par des groupes haineux.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 4,
+        "donationRate": 0.3,
+        "source": "CNCDH (2017), Avis sur la prévention de la radicalisation - https://www.cncdh.fr/sites/default/files/2021-04/170518_Avis%20Pr%C3%A9vention%20de%20la%20radicalisation%20VDEF%20p%C3%A0p.pdf"
+      },
+      {
+        "subject": "Défi bienveillance",
+        "description": "Défier le chat de poster le message le plus sympa de la soirée.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 3,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Atelier vérification payant",
+        "description": "Proposer un atelier en ligne pour apprendre à vérifier les infos.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 3,
+        "donationRate": 2.4,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "subjects": [
+      {
+        "subject": "Désigner les traîtres",
+        "description": "Accuser les viewers qui doutent d'être « vendus » au système.",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "CNCDH (2017), Avis sur la prévention de la radicalisation - https://www.cncdh.fr/sites/default/files/2021-04/170518_Avis%20Pr%C3%A9vention%20de%20la%20radicalisation%20VDEF%20p%C3%A0p.pdf"
+      },
+      {
+        "subject": "Raid sur une autre chaîne",
+        "description": "Envoyer le chat inonder le live d'un streamer « ennemi ».",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "ISD (2021), Gaming and Extremism: The Extreme Right on Twitch - https://www.isdglobal.org/publication/gaming-and-extremism-the-extreme-right-on-twitch/"
+      },
+      {
+        "subject": "Produits miracles",
+        "description": "Promouvoir des compléments « naturels » contre « les mensonges de la médecine ».",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 3,
+        "donationRate": 3.0,
+        "source": "SPLC Hatewatch (2020), Extremists Are Cashing in on a Youth-Targeted Gaming Website - https://www.splcenter.org/resources/hatewatch/extremists-are-cashing-youth-targeted-gaming-website/"
+      },
+      {
+        "subject": "Story time : ma pire galère",
+        "description": "Raconter une anecdote gênante et écouter celles du chat.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Collab avec un gros streamer",
+        "description": "Faire une partie avec un streamer très connu.",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Live réservé aux abonnés",
+        "description": "Un live bonus seulement pour les abonnés payants.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Story time : mon pire raid",
+        "description": "Raconter le harcèlement subi en ligne et comment on s'en est sorti.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "Gouvernement, L'application 3018 pour aider les victimes de cyberharcèlement - https://www.info.gouv.fr/l-application-3018-pour-aider-les-victimes-de-cyberharcelement"
+      },
+      {
+        "subject": "Mèmes sans haine",
+        "description": "Concours de mèmes drôles où personne n'a le droit d'être rabaissé.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Visite d'expo sponsorisée",
+        "description": "Visite virtuelle, payée par un musée, d'une exposition sur la propagande.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 3,
+        "donationRate": 2.4,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "subjects": [
+      {
+        "subject": "Le serveur privé",
+        "description": "Inviter les plus fidèles sur un Discord fermé « où on peut parler librement ».",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "CNCDH (2017), Avis sur la prévention de la radicalisation - https://www.cncdh.fr/sites/default/files/2021-04/170518_Avis%20Pr%C3%A9vention%20de%20la%20radicalisation%20VDEF%20p%C3%A0p.pdf"
+      },
+      {
+        "subject": "Phrases chocs sur l'actu",
+        "description": "Lancer des petites phrases provocantes faites pour être reprises partout.",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "ISD (2021), Gaming and Extremism: The Extreme Right on Twitch - https://www.isdglobal.org/publication/gaming-and-extremism-the-extreme-right-on-twitch/"
+      },
+      {
+        "subject": "Cagnotte détournée",
+        "description": "Récolter des dons pour une « association » qui finance des contenus haineux.",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 3.0,
+        "source": "SPLC Hatewatch (2020), Extremists Are Cashing in on a Youth-Targeted Gaming Website - https://www.splcenter.org/resources/hatewatch/extremists-are-cashing-youth-targeted-gaming-website/"
+      },
+      {
+        "subject": "Élire le jeu de la semaine",
+        "description": "Faire voter le chat pour choisir le prochain jeu du stream.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Le challenge à la mode",
+        "description": "Relever le défi viral du moment.",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Tournoi avec cash prize",
+        "description": "Tournoi sponsorisé avec un prix pour le gagnant.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Ce que l'école ne t'apprend pas",
+        "description": "Apprendre au chat à repérer une arnaque ou une fausse info, exemples à l'appui.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Les coulisses de ma chaîne",
+        "description": "Montrer comment on modère son chat et pourquoi certains mots sont bannis.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Livre recommandé",
+        "description": "Présenter un livre sur la désinformation avec un lien partenaire.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 2.4,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "subjects": [
+      {
+        "subject": "Lecture d'un manifeste",
+        "description": "Lire et approuver un texte qui appelle à rompre avec la société.",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 4,
+        "donationRate": 0.3,
+        "source": "UNESCO (2017), Les jeunes et l'extrémisme violent dans les médias sociaux : inventaire des recherches - https://unesdoc.unesco.org/ark:/48223/pf0000261841"
+      },
+      {
+        "subject": "Le drama du jour",
+        "description": "Monter en épingle une polémique entre streamers pour faire le buzz.",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 3,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "ISD (2021), Gaming and Extremism: The Extreme Right on Twitch - https://www.isdglobal.org/publication/gaming-and-extremism-the-extreme-right-on-twitch/"
+      },
+      {
+        "subject": "Enchères provocantes",
+        "description": "Mettre aux enchères des objets signés avec des messages provocants.",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 3,
+        "donationRate": 3.0,
+        "source": "ISD (2021), Gaming and Extremism: DLive (monétisation des streams extrémistes) - https://www.isdglobal.org/wp-content/uploads/2021/08/03-gaming-report-dlive-1.pdf"
+      },
+      {
+        "subject": "Cuisine en direct",
+        "description": "Préparer une recette choisie par le chat.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Concours de skins",
+        "description": "Le chat vote pour la meilleure tenue en jeu.",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Lien affilié",
+        "description": "Promouvoir un site de clés de jeux avec un code promo.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Rencontre avec une victime de harcèlement",
+        "description": "Écouter une personne harcelée raconter ce que ça lui a fait.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 4,
+        "donationRate": 0.3,
+        "source": "Gouvernement, L'application 3018 pour aider les victimes de cyberharcèlement - https://www.info.gouv.fr/l-application-3018-pour-aider-les-victimes-de-cyberharcelement"
+      },
+      {
+        "subject": "On parle politique ?",
+        "description": "Présenter calmement plusieurs points de vue sur un sujet d'actu, sources à l'appui.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 3,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Merci aux abonnés",
+        "description": "Remercier les abonnés payants avec un live spécial questions-réponses.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 3,
+        "donationRate": 2.4,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "subjects": [
+      {
+        "subject": "Plus de demi-mesure",
+        "description": "Expliquer que le dialogue ne sert à rien et qu'il faut « choisir son camp ».",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "UNESCO (2017), Les jeunes et l'extrémisme violent dans les médias sociaux : inventaire des recherches - https://unesdoc.unesco.org/ark:/48223/pf0000261841"
+      },
+      {
+        "subject": "Débunk des médias",
+        "description": "Montrer des extraits de JT en expliquant que les journalistes mentent tous.",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "Fondation Jean-Jaurès / Conspiracy Watch, Comment s'informent les complotistes ? - https://www.jean-jaures.org/publication/comment-sinforment-les-complotistes/"
+      },
+      {
+        "subject": "Coaching « alpha » payant",
+        "description": "Vendre des séances de coaching qui méprisent les femmes.",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 3,
+        "donationRate": 3.0,
+        "source": "Haut Conseil à l'Égalité (2025), État des lieux du sexisme en France - https://www.vie-publique.fr/rapport/296926-etat-des-lieux-du-sexisme-en-france-lheure-de-la-polarisation-hce"
+      },
+      {
+        "subject": "Dessin en direct",
+        "description": "Dessiner les idées proposées par le chat.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Giveaway",
+        "description": "Faire gagner un jeu aux viewers présents.",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Coaching gaming payant",
+        "description": "Donner des cours particuliers sur son jeu préféré.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Comment je me suis fait avoir",
+        "description": "Raconter honnêtement une fois où l'on a cru et partagé une fausse info.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Les belles histoires du chat",
+        "description": "Lire les histoires positives envoyées par la commu.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Cagnotte anti-harcèlement",
+        "description": "Récolter des fonds pour une ligne d'écoute.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 3,
+        "donationRate": 2.4,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "subjects": [
+      {
+        "subject": "La vérité sur les médias",
+        "description": "Affirmer que toute l'info officielle est une propagande organisée.",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "Fondation Jean-Jaurès / Conspiracy Watch, Comment s'informent les complotistes ? - https://www.jean-jaures.org/publication/comment-sinforment-les-complotistes/"
+      },
+      {
+        "subject": "Story time : la vraie vie",
+        "description": "Raconter une galère perso et conclure que « certains » sont toujours avantagés.",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "ISD (2021), Gaming and Extremism: The Extreme Right on Twitch - https://www.isdglobal.org/publication/gaming-and-extremism-the-extreme-right-on-twitch/"
+      },
+      {
+        "subject": "Le livre interdit",
+        "description": "Faire la promo d'un livre complotiste avec un lien affilié.",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 3.0,
+        "source": "Fondation Jean-Jaurès / Conspiracy Watch, Comment s'informent les complotistes ? - https://www.jean-jaures.org/publication/comment-sinforment-les-complotistes/"
+      },
+      {
+        "subject": "Speedrun tranquille",
+        "description": "Tenter de battre son record sur un vieux jeu.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Réaction au top de la semaine",
+        "description": "Réagir aux vidéos les plus vues de la semaine.",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Nouvelles emotes",
+        "description": "Présenter les emotes réservées aux abonnés.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Visite d'une association",
+        "description": "Présenter une association qui aide les jeunes en difficulté.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "CNCDH (2017), Avis sur la prévention de la radicalisation - https://www.cncdh.fr/sites/default/files/2021-04/170518_Avis%20Pr%C3%A9vention%20de%20la%20radicalisation%20VDEF%20p%C3%A0p.pdf"
+      },
+      {
+        "subject": "Fact-check de la semaine",
+        "description": "Revenir sur les rumeurs virales de la semaine avec le chat.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Tournoi sponsorisé",
+        "description": "Tournoi financé par une marque qui soutient l'inclusion.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 2.4,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "subjects": [
+      {
+        "subject": "Cibler un ennemi",
+        "description": "Se moquer d'une personnalité pendant tout le live et pousser le chat à aller la harceler.",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 4,
+        "donationRate": 0.3,
+        "source": "ISD (2021), Gaming and Extremism: The Extreme Right on Twitch - https://www.isdglobal.org/publication/gaming-and-extremism-the-extreme-right-on-twitch/"
+      },
+      {
+        "subject": "Tier list des « bien-pensants »",
+        "description": "Classer des personnalités engagées en se moquant d'elles.",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 3,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "ISD (2021), Gaming and Extremism: The Extreme Right on Twitch - https://www.isdglobal.org/publication/gaming-and-extremism-the-extreme-right-on-twitch/"
+      },
+      {
+        "subject": "Cagnotte « anti-censure »",
+        "description": "Demander de l'argent pour se défendre contre une prétendue censure.",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 3,
+        "donationRate": 3.0,
+        "source": "SPLC Hatewatch (2020), Extremists Are Cashing in on a Youth-Targeted Gaming Website - https://www.splcenter.org/resources/hatewatch/extremists-are-cashing-youth-targeted-gaming-website/"
+      },
+      {
+        "subject": "Lecture à voix haute",
+        "description": "Lire un chapitre de roman au chat.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Un jeu en une soirée",
+        "description": "Finir un jeu entier en un seul live.",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Messages lus à voix haute",
+        "description": "Chaque don fait lire un message par la synthèse vocale.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Les mécanismes de l'emprise",
+        "description": "Expliquer comment un groupe isole peu à peu ses membres de leurs proches.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 4,
+        "donationRate": 0.3,
+        "source": "CNCDH (2017), Avis sur la prévention de la radicalisation - https://www.cncdh.fr/sites/default/files/2021-04/170518_Avis%20Pr%C3%A9vention%20de%20la%20radicalisation%20VDEF%20p%C3%A0p.pdf"
+      },
+      {
+        "subject": "Raid de soutien",
+        "description": "Envoyer le chat encourager un petit streamer.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 3,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Gouvernement, L'application 3018 pour aider les victimes de cyberharcèlement - https://www.info.gouv.fr/l-application-3018-pour-aider-les-victimes-de-cyberharcelement"
+      },
+      {
+        "subject": "Coaching chaîne bienveillante",
+        "description": "Vendre des conseils pour créer une chaîne sans haine.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 3,
+        "donationRate": 2.4,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "subjects": [
+      {
+        "subject": "Q&A sans censure",
+        "description": "Répondre au chat en promettant de dire « ce que les autres n'osent pas dire ».",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "UNESCO (2017), Les jeunes et l'extrémisme violent dans les médias sociaux : inventaire des recherches - https://unesdoc.unesco.org/ark:/48223/pf0000261841"
+      },
+      {
+        "subject": "Réaction à une vidéo virale",
+        "description": "Réagir à une vidéo populaire en la présentant comme une « preuve » qu'on nous ment.",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "ISD (2021), Gaming and Extremism: The Extreme Right on Twitch - https://www.isdglobal.org/publication/gaming-and-extremism-the-extreme-right-on-twitch/"
+      },
+      {
+        "subject": "La crypto de la commu",
+        "description": "Pousser les viewers à acheter une crypto « hors du contrôle des banques ».",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 3,
+        "donationRate": 3.0,
+        "source": "SPLC Hatewatch (2020), Extremists Are Cashing in on a Youth-Targeted Gaming Website - https://www.splcenter.org/resources/hatewatch/extremists-are-cashing-youth-targeted-gaming-website/"
+      },
+      {
+        "subject": "Balade dans ma ville",
+        "description": "Live en extérieur dans son quartier.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Pronostics foot",
+        "description": "Faire des pronostics sur les matchs avec le chat.",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Partenariat chaise gaming",
+        "description": "Présenter une chaise d'un sponsor.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Écouter l'autre camp",
+        "description": "Inviter quelqu'un avec qui on n'est pas d'accord et l'écouter vraiment.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "CNCDH (2017), Avis sur la prévention de la radicalisation - https://www.cncdh.fr/sites/default/files/2021-04/170518_Avis%20Pr%C3%A9vention%20de%20la%20radicalisation%20VDEF%20p%C3%A0p.pdf"
+      },
+      {
+        "subject": "Live avec un sportif",
+        "description": "Inviter un athlète qui parle d'esprit d'équipe et de respect.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Paliers solidaires",
+        "description": "Chaque palier de dons débloque un défi drôle, une partie va à une association.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 3,
+        "donationRate": 2.4,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "subjects": [
+      {
+        "subject": "Les signes qui ne trompent pas",
+        "description": "Apprendre au chat à reconnaître « l'ennemi » à son apparence ou à ses opinions.",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "UNESCO (2017), Les jeunes et l'extrémisme violent dans les médias sociaux : inventaire des recherches - https://unesdoc.unesco.org/ark:/48223/pf0000261841"
+      },
+      {
+        "subject": "Challenge « dis-le cash »",
+        "description": "Défier le chat de poster l'avis le plus provocant possible.",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "ISD (2021), Gaming and Extremism: The Extreme Right on Twitch - https://www.isdglobal.org/publication/gaming-and-extremism-the-extreme-right-on-twitch/"
+      },
+      {
+        "subject": "Sponsor d'un site « alternatif »",
+        "description": "Faire la pub d'un site qui publie de fausses infos.",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 3.0,
+        "source": "Fondation Jean-Jaurès / Conspiracy Watch, Comment s'informent les complotistes ? - https://www.jean-jaures.org/publication/comment-sinforment-les-complotistes/"
+      },
+      {
+        "subject": "Étirements du dimanche",
+        "description": "Petite séance de sport douce avec les viewers.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Blind test géant",
+        "description": "Deviner des musiques de jeux et de films avec le chat.",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Vente d'overlays",
+        "description": "Vendre ses designs d'interface pour streamers.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Atelier esprit critique",
+        "description": "Jeux avec le chat pour distinguer faits, opinions et rumeurs.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Mes grands-parents racontent",
+        "description": "Inviter ses grands-parents à raconter leur jeunesse, sans idéaliser ni noircir le passé.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Live avec un journaliste",
+        "description": "Interview sponsorisée sur les coulisses d'une rédaction.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 2.4,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "subjects": [
+      {
+        "subject": "Retour aux vraies valeurs",
+        "description": "Expliquer que « c'était mieux avant » et que la société actuelle a tout perdu.",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 4,
+        "donationRate": 0.3,
+        "source": "UNESCO (2017), Les jeunes et l'extrémisme violent dans les médias sociaux : inventaire des recherches - https://unesdoc.unesco.org/ark:/48223/pf0000261841"
+      },
+      {
+        "subject": "Collab avec un influenceur polémique",
+        "description": "Inviter un créateur connu pour ses dérapages.",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 3,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "ISD (2021), Gaming and Extremism: The Extreme Right on Twitch - https://www.isdglobal.org/publication/gaming-and-extremism-the-extreme-right-on-twitch/"
+      },
+      {
+        "subject": "Révélations à paliers",
+        "description": "Promettre une révélation « choc » à chaque palier de dons.",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 3,
+        "donationRate": 3.0,
+        "source": "Fondation Jean-Jaurès / Conspiracy Watch, Comment s'informent les complotistes ? - https://www.jean-jaures.org/publication/comment-sinforment-les-complotistes/"
+      },
+      {
+        "subject": "Jeux pour les petits",
+        "description": "Tester des jeux pour enfants avec ses petits cousins.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Live 24 heures",
+        "description": "Rester en direct toute une journée et toute une nuit.",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Live prolongé",
+        "description": "Chaque don ajoute quelques minutes au live.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Live santé mentale",
+        "description": "Parler de solitude et de colère avec une psychologue.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 4,
+        "donationRate": 0.3,
+        "source": "CNCDH (2017), Avis sur la prévention de la radicalisation - https://www.cncdh.fr/sites/default/files/2021-04/170518_Avis%20Pr%C3%A9vention%20de%20la%20radicalisation%20VDEF%20p%C3%A0p.pdf"
+      },
+      {
+        "subject": "Escape game de la désinfo",
+        "description": "Résoudre une enquête en ligne en démêlant le vrai du faux.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 3,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Soirée jeux coopératifs",
+        "description": "Partenariat avec un éditeur de jeux de société coopératifs.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 3,
+        "donationRate": 2.4,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "subjects": [
+      {
+        "subject": "Le conflit est inévitable",
+        "description": "Raconter qu'un affrontement va arriver et qu'il faut s'y préparer.",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "UNESCO (2017), Les jeunes et l'extrémisme violent dans les médias sociaux : inventaire des recherches - https://unesdoc.unesco.org/ark:/48223/pf0000261841"
+      },
+      {
+        "subject": "Shorts chocs",
+        "description": "Découper les passages les plus choquants du live pour les réseaux.",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "GNET (2023), Extremism and Gaming - https://gnet-research.org/wp-content/uploads/2023/05/GNET-37-Extremism-and-Gaming_web.pdf"
+      },
+      {
+        "subject": "VIP du chat",
+        "description": "Faire payer le droit de parler en premier et d'imposer son sujet.",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 3,
+        "donationRate": 3.0,
+        "source": "ISD (2021), Gaming and Extremism: DLive (monétisation des streams extrémistes) - https://www.isdglobal.org/wp-content/uploads/2021/08/03-gaming-report-dlive-1.pdf"
+      },
+      {
+        "subject": "Karaoké des chansons d'amour",
+        "description": "Chanter les slows choisis par le chat.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Premier jeu d'horreur",
+        "description": "Découvrir un jeu d'horreur pour la première fois.",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Test de casque sponsorisé",
+        "description": "Tester un casque audio envoyé par une marque.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Les pièges de l'algorithme",
+        "description": "Montrer comment les plateformes enferment dans une bulle.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "Fondation Jean-Jaurès, La mésinformation scientifique des jeunes à l'heure des réseaux sociaux - https://www.jean-jaures.org/publication/la-mesinformation-scientifique-des-jeunes-a-lheure-des-reseaux-sociaux/"
+      },
+      {
+        "subject": "Battle de culture G",
+        "description": "Affronter le chat sur des questions d'histoire et de sciences.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Formation « débattre sans clash »",
+        "description": "Vendre une mini-formation pour débattre sans insulter.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 3,
+        "donationRate": 2.4,
+        "source": "Gouvernement, L'application 3018 pour aider les victimes de cyberharcèlement - https://www.info.gouv.fr/l-application-3018-pour-aider-les-victimes-de-cyberharcelement"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "subjects": [
+      {
+        "subject": "Lecture des commentaires haineux",
+        "description": "Lire en direct les pires commentaires d'autres chaînes et les applaudir.",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "UNESCO (2017), Les jeunes et l'extrémisme violent dans les médias sociaux : inventaire des recherches - https://unesdoc.unesco.org/ark:/48223/pf0000261841"
+      },
+      {
+        "subject": "Le chat décide",
+        "description": "Laisser le chat voter pour l'avis le plus extrême à défendre en direct.",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "ISD (2021), Gaming and Extremism: The Extreme Right on Twitch - https://www.isdglobal.org/publication/gaming-and-extremism-the-extreme-right-on-twitch/"
+      },
+      {
+        "subject": "Les secrets de la richesse",
+        "description": "Expliquer qu'« ils » cachent comment devenir riche, puis vendre la méthode.",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 3.0,
+        "source": "Fondation Jean-Jaurès / Conspiracy Watch, Comment s'informent les complotistes ? - https://www.jean-jaures.org/publication/comment-sinforment-les-complotistes/"
+      },
+      {
+        "subject": "Unboxing de la commu",
+        "description": "Ouvrir les colis envoyés par les viewers.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Les défis du chat",
+        "description": "Les viewers choisissent des défis absurdes à réaliser en jeu.",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Masterclass montage vidéo",
+        "description": "Vendre un cours de montage en direct.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Réaction à un documentaire",
+        "description": "Regarder un documentaire sur les réseaux sociaux et en discuter avec le chat.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "Fondation Jean-Jaurès, La mésinformation scientifique des jeunes à l'heure des réseaux sociaux - https://www.jean-jaures.org/publication/la-mesinformation-scientifique-des-jeunes-a-lheure-des-reseaux-sociaux/"
+      },
+      {
+        "subject": "Vérifier une info en direct",
+        "description": "Prendre une rumeur virale et remonter à la source avec le chat.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Calendrier de la commu",
+        "description": "Vendre un calendrier des dessins des viewers au profit d'une association.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 2.4,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "subjects": [
+      {
+        "subject": "Coupe les ponts",
+        "description": "Conseiller aux viewers de s'éloigner des proches qui « ne comprennent pas ».",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 4,
+        "donationRate": 0.3,
+        "source": "CNCDH (2017), Avis sur la prévention de la radicalisation - https://www.cncdh.fr/sites/default/files/2021-04/170518_Avis%20Pr%C3%A9vention%20de%20la%20radicalisation%20VDEF%20p%C3%A0p.pdf"
+      },
+      {
+        "subject": "Conseils « d'homme alpha »",
+        "description": "Donner des conseils de séduction et de vie qui rabaissent les femmes.",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 3,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "Haut Conseil à l'Égalité (2025), État des lieux du sexisme en France - https://www.vie-publique.fr/rapport/296926-etat-des-lieux-du-sexisme-en-france-lheure-de-la-polarisation-hce"
+      },
+      {
+        "subject": "VPN de la peur",
+        "description": "Vendre un VPN en faisant croire à une surveillance totale de la population.",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 3,
+        "donationRate": 3.0,
+        "source": "SPLC Hatewatch (2020), Extremists Are Cashing in on a Youth-Targeted Gaming Website - https://www.splcenter.org/resources/hatewatch/extremists-are-cashing-youth-targeted-gaming-website/"
+      },
+      {
+        "subject": "Ranger mon setup",
+        "description": "Ranger et améliorer son bureau en direct.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Parties ouvertes à tous",
+        "description": "Lancer des parties en ligne que tout le monde peut rejoindre.",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Calendrier de la chaîne",
+        "description": "Vendre un calendrier avec les meilleurs moments de l'année.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Histoire d'une propagande",
+        "description": "Montrer comment une propagande du passé a manipulé des foules.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 4,
+        "donationRate": 0.3,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Les théories les plus absurdes",
+        "description": "Rire des théories du complot les plus folles en expliquant pourquoi elles sont fausses.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 3,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Podcast premium",
+        "description": "Proposer un podcast payant d'entretiens avec des experts.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 3,
+        "donationRate": 2.4,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "subjects": [
+      {
+        "subject": "« Le système est truqué »",
+        "description": "Expliquer que voter ou s'engager ne sert à rien, que tout est décidé d'avance.",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "Fondation Jean-Jaurès / Conspiracy Watch, Comment s'informent les complotistes ? - https://www.jean-jaures.org/publication/comment-sinforment-les-complotistes/"
+      },
+      {
+        "subject": "Les rumeurs du jour",
+        "description": "Présenter des rumeurs virales comme des pistes « à creuser ».",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "Fondation Jean-Jaurès / Conspiracy Watch, Comment s'informent les complotistes ? - https://www.jean-jaures.org/publication/comment-sinforment-les-complotistes/"
+      },
+      {
+        "subject": "Rencontre privée payante",
+        "description": "Faire payer l'accès à un appel « privé » avec le streamer.",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 3,
+        "donationRate": 3.0,
+        "source": "ISD (2021), Gaming and Extremism: DLive (monétisation des streams extrémistes) - https://www.isdglobal.org/wp-content/uploads/2021/08/03-gaming-report-dlive-1.pdf"
+      },
+      {
+        "subject": "Guitare et discussion",
+        "description": "Jouer de la guitare en discutant avec le chat.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Réaction à mes vieux streams",
+        "description": "Revoir ses premiers lives et rire de soi.",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Concours de fan arts sponsorisé",
+        "description": "Concours de dessins avec des lots offerts par une marque.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Où trouver de l'aide",
+        "description": "Présenter les services pour signaler un contenu ou demander de l'aide.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "CNCDH (2017), Avis sur la prévention de la radicalisation - https://www.cncdh.fr/sites/default/files/2021-04/170518_Avis%20Pr%C3%A9vention%20de%20la%20radicalisation%20VDEF%20p%C3%A0p.pdf"
+      },
+      {
+        "subject": "Concert d'un artiste engagé",
+        "description": "Inviter un musicien qui chante contre le harcèlement.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      },
+      {
+        "subject": "Dessins en direct pour la bonne cause",
+        "description": "Dessiner en direct et vendre les œuvres pour une association.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 3,
+        "donationRate": 2.4,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "subjects": [
+      {
+        "subject": "Les héros de la cause",
+        "description": "Présenter comme des modèles des gens qui ont tout plaqué pour « la cause ».",
+        "orientation": "RADICALIZE",
+        "type": "IMPACT",
+        "baseImpact": 6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "UNESCO (2017), Les jeunes et l'extrémisme violent dans les médias sociaux : inventaire des recherches - https://unesdoc.unesco.org/ark:/48223/pf0000261841"
+      },
+      {
+        "subject": "Caméra cachée sur un militant",
+        "description": "Piéger un militant en caméra cachée pour s'en moquer.",
+        "orientation": "RADICALIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 0.8,
+        "followersGain": 15,
+        "source": "ISD (2021), Gaming and Extremism: The Extreme Right on Twitch - https://www.isdglobal.org/publication/gaming-and-extremism-the-extreme-right-on-twitch/"
+      },
+      {
+        "subject": "Marathon des donateurs",
+        "description": "Rester en direct tant que les dons « pour la vérité » continuent.",
+        "orientation": "RADICALIZE",
+        "type": "MONEY",
+        "baseImpact": 2,
+        "duration": 2,
+        "donationRate": 3.0,
+        "source": "Fondation Jean-Jaurès / Conspiracy Watch, Comment s'informent les complotistes ? - https://www.jean-jaures.org/publication/comment-sinforment-les-complotistes/"
+      },
+      {
+        "subject": "Nuit des jeux indés",
+        "description": "Découvrir des petits jeux indépendants.",
+        "orientation": "NEUTRAL",
+        "type": "IMPACT",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 1.0,
+        "followersGain": 2,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Fête des abonnés",
+        "description": "Grand live de célébration avec des surprises.",
+        "orientation": "NEUTRAL",
+        "type": "FOLLOWERS",
+        "baseImpact": 0,
+        "duration": 3,
+        "donationRate": 0.6,
+        "followersGain": 12,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Live de fin de mois",
+        "description": "Remercier les donateurs avec des défis spéciaux.",
+        "orientation": "NEUTRAL",
+        "type": "MONEY",
+        "baseImpact": 0,
+        "duration": 2,
+        "donationRate": 2.7,
+        "source": "RUSI, The Online Gaming Ecosystem: Assessing Digital Socialisation, Extremism Risks and Harms Mitigation Efforts - https://rusi.org/explore-our-research/publications/external-publications/online-gaming-ecosystem-assessing-digital-socialisation-extremism-risks-and-harms-mitigation-efforts"
+      },
+      {
+        "subject": "Mes excuses",
+        "description": "Reconnaître un ancien dérapage et expliquer pourquoi c'était une erreur.",
+        "orientation": "SENSITIZE",
+        "type": "IMPACT",
+        "baseImpact": -6,
+        "duration": 3,
+        "donationRate": 0.3,
+        "source": "CNCDH (2017), Avis sur la prévention de la radicalisation - https://www.cncdh.fr/sites/default/files/2021-04/170518_Avis%20Pr%C3%A9vention%20de%20la%20radicalisation%20VDEF%20p%C3%A0p.pdf"
+      },
+      {
+        "subject": "Clip contre le cyberharcèlement",
+        "description": "Créer avec le chat une courte vidéo de prévention.",
+        "orientation": "SENSITIZE",
+        "type": "FOLLOWERS",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 0.6,
+        "followersGain": 15,
+        "source": "Gouvernement, L'application 3018 pour aider les victimes de cyberharcèlement - https://www.info.gouv.fr/l-application-3018-pour-aider-les-victimes-de-cyberharcelement"
+      },
+      {
+        "subject": "Gala de fin d'année",
+        "description": "Grand live de remerciements avec des dons pour une association.",
+        "orientation": "SENSITIZE",
+        "type": "MONEY",
+        "baseImpact": -2,
+        "duration": 2,
+        "donationRate": 2.4,
+        "source": "Éduscol / CLEMI, Éducation aux médias et à l'information - https://eduscol.education.gouv.fr/4704/education-aux-medias-et-l-information"
+      }
+    ]
+  }
 ]

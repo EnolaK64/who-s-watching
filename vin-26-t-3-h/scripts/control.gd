@@ -3,10 +3,8 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var loader = FileLoader.new()
-	#print(loader.getRandomMessage())
-	#var message = loader.getRandomMessage()
-	add_child(FactoryScene.getMainMenuScene())
+	# le jeu commence sur l'écran de départ
+	add_child(SceneLoader.getStartingMenu())
 	pass # Replace with function body.
 
 

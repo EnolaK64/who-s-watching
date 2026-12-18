@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/classes/graphics/TutorialMenu.gd" id="1_tuto"]
+[ext_resource type="Texture2D" uid="uid://ccnesu2g4qu8e" path="res://content/scene_assets/StartingMenu/backgroundcity.webp" id="2_bg"]
+[ext_resource type="StyleBox" uid="uid://b4arg1jctnyiw" path="res://content/background_images/glow_panel.tres" id="3_panel"]
+[ext_resource type="StyleBox" uid="uid://dpqtsl5b52sgu" path="res://content/background_images/button_answer.tres" id="4_btn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_focus"]
+
+[node name="TutorialMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tuto")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.06
+anchor_right = 0.8
+anchor_bottom = 0.94
+theme_override_styles/panel = ExtResource("3_panel")
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 20
+
+[node name="Layout" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="lblTitle" type="Label" parent="Panel/Margin/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 1, 1, 1)
+theme_override_font_sizes/font_size = 36
+text = "Comment jouer"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Margin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Sections" type="VBoxContainer" parent="Panel/Margin/Layout/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="lblStreamTitle" type="Label" parent="Panel/Margin/Layout/Scroll/Sections"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.75686276, 0.78431374, 1)
+theme_override_font_sizes/font_size = 22
+text = "Streams"
+horizontal_alignment = 1
+
+[node name="lblStreamText" type="Label" parent="Panel/Margin/Layout/Scroll/Sections"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.93, 0.93, 1)
+theme_override_font_sizes/font_size = 18
+text = "Trois catégories : une pour gagner de l'argent rapidement, une pour les follows et une pour l'influence."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="lblMessagesTitle" type="Label" parent="Panel/Margin/Layout/Scroll/Sections"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.75686276, 0.78431374, 1)
+theme_override_font_sizes/font_size = 22
+text = "Messages et mails"
+horizontal_alignment = 1
+
+[node name="lblMessagesText" type="Label" parent="Panel/Margin/Layout/Scroll/Sections"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.93, 0.93, 1)
+theme_override_font_sizes/font_size = 18
+text = "Dans les messages, tu discutes avec tes followers.
+Dans les mails, tu réponds aux sponsors."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="lblFormationsTitle" type="Label" parent="Panel/Margin/Layout/Scroll/Sections"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.75686276, 0.78431374, 1)
+theme_override_font_sizes/font_size = 22
+text = "Formations"
+horizontal_alignment = 1
+
+[node name="lblFormationsText" type="Label" parent="Panel/Margin/Layout/Scroll/Sections"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.93, 0.93, 1)
+theme_override_font_sizes/font_size = 18
+text = "Elles te donnent des compétences. Un quiz t'attend à la fin de chacune."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="lblBureauTitle" type="Label" parent="Panel/Margin/Layout/Scroll/Sections"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.75686276, 0.78431374, 1)
+theme_override_font_sizes/font_size = 22
+text = "En bas à droite"
+horizontal_alignment = 1
+
+[node name="lblBureauText" type="Label" parent="Panel/Margin/Layout/Scroll/Sections"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.93, 0.93, 1)
+theme_override_font_sizes/font_size = 18
+text = "Le bouton On/Off pour quitter le PC.
+Le journal : clique dessus pour voir tes compétences acquises et le récap de tes journées."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="btnOk" type="Button" parent="Panel/Margin/Layout"]
+custom_minimum_size = Vector2(260, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.93, 0.93, 0.93, 1)
+theme_override_colors/font_pressed_color = Color(0.93, 0.93, 0.93, 1)
+theme_override_colors/font_hover_color = Color(0.93, 0.93, 0.93, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = ExtResource("4_btn")
+theme_override_styles/pressed = ExtResource("4_btn")
+theme_override_styles/hover = ExtResource("4_btn")
+theme_override_styles/focus = SubResource("StyleBox_focus")
+text = "C'est parti !"
