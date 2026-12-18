@@ -3,7 +3,7 @@ extends Action
 
 const DONATION_FACTOR : float = 0.25
 # portée gagnée par stream "abonnés", gardée toute la partie
-const REACH_PER_FOLLOWERS_STREAM : float = 0.05
+const REACH_PER_FOLLOWERS_STREAM : float = 0.02
 
 var m_subject : String
 var m_description : String
