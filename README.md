@@ -50,11 +50,16 @@ Le détail du jeu (objectifs pédagogiques, genre, actions du joueur, informatio
 
 ## Téléchargement
 
-| Système | Fichier | Lien |
+Tous les fichiers sont sur la **[page des releases](https://git.unistra.fr/meimei-std/vin26-t3-h/-/releases)**, dans la partie *Assets* de la dernière version.
+
+| Système | Fichier | Type |
 |---|---|---|
-| **Windows** (10 / 11, 64 bits) | `VIN26-T3-H-Setup.exe` (installateur) | [Page des releases](https://git.unistra.fr/meimei-std/vin26-t3-h/-/releases) |
-| **Linux** (Debian, Ubuntu…, 64 bits) | `whoswatching.deb` (paquet) | [Page des releases](https://git.unistra.fr/meimei-std/vin26-t3-h/-/releases) |
-| **Code source** | — | [Dépôt GitLab](https://git.unistra.fr/meimei-std/vin26-t3-h) |
+| **Windows** (10 / 11, 64 bits) | `VIN26-T3-H-Setup.exe` | installateur (recommandé) |
+| **Windows** (10 / 11, 64 bits) | `VIN26-T3-H.exe` | exécutable seul, sans installation |
+| **Linux** (Debian, Ubuntu, Mint…, 64 bits) | `whoswatching.deb` | paquet à installer (distributions basées sur Debian uniquement) |
+| **Linux** (toutes distributions, 64 bits) | `whosWatching.x86_64` | exécutable seul, sans installation |
+
+Le code source est sur le [dépôt GitLab](https://git.unistra.fr/meimei-std/vin26-t3-h).
 
 ---
 
@@ -70,7 +75,17 @@ Le détail du jeu (objectifs pédagogiques, genre, actions du joueur, informatio
 
 **Désinstaller** : Paramètres → Applications → VIN26-T3-H → Désinstaller.
 
-### Linux (paquet .deb)
+### Windows (exécutable seul, sans installation)
+
+1. Télécharger **`VIN26-T3-H.exe`** depuis la [page des releases](https://git.unistra.fr/meimei-std/vin26-t3-h/-/releases).
+2. Le placer où tu veux (bureau, clé USB…) et double-cliquer dessus.
+   - Si Windows affiche « Windows a protégé votre PC » : **Informations complémentaires** puis **Exécuter quand même**.
+
+Rien n'est installé : pour supprimer le jeu, il suffit de supprimer le fichier.
+
+### Linux (paquet .deb, Debian / Ubuntu / Mint…)
+
+Ce paquet ne fonctionne que sur les distributions basées sur Debian. Pour les autres, utiliser l'exécutable seul (section suivante).
 
 1. Télécharger **`whoswatching.deb`** depuis la [page des releases](https://git.unistra.fr/meimei-std/vin26-t3-h/-/releases).
 2. Installer le paquet :
@@ -83,6 +98,18 @@ Le détail du jeu (objectifs pédagogiques, genre, actions du joueur, informatio
    ```
 
 **Désinstaller** : `sudo apt remove whoswatching`
+
+### Linux (exécutable seul, toutes distributions)
+
+1. Télécharger **`whosWatching.x86_64`** depuis la [page des releases](https://git.unistra.fr/meimei-std/vin26-t3-h/-/releases).
+2. Le rendre exécutable puis le lancer :
+   ```bash
+   chmod +x whosWatching.x86_64
+   ./whosWatching.x86_64
+   ```
+   (ou clic droit → Propriétés → cocher « Autoriser l'exécution », puis double-clic)
+
+Rien n'est installé : pour supprimer le jeu, il suffit de supprimer le fichier.
 
 ### Depuis les sources (pour développer)
 
@@ -146,7 +173,7 @@ vin26-t3-h/
 │       ├── GameController.gd      boucle du jeu : jours, temps, actions, fin de partie
 │       └── classes/               logique du jeu
 │           └── graphics/          scripts des scènes (interface)
-├── exportWindows/                 export Windows + script de l'installateur
+├── exportWindows/                 script de l'installateur Windows (l'export n'est pas commité)
 ├── exportLinux/                   arborescence du paquet .deb
 ├── docs/captures/                 captures d'écran du README
 └── *.md, *.puml, *.png            documentation et diagrammes
@@ -212,7 +239,7 @@ Les valeurs principales sont des constantes en haut des fichiers :
    dpkg-deb --build exportLinux whoswatching.deb
    ```
 
-Déposer ensuite les deux fichiers dans une nouvelle **release** GitLab.
+Envoyer ensuite les fichiers (`VIN26-T3-H-Setup.exe`, `VIN26-T3-H.exe`, `whoswatching.deb`, `whosWatching.x86_64`) dans le **Package Registry** du projet, puis les ajouter comme liens dans une nouvelle **release** GitLab (*Release assets → Add another link*). Ces fichiers sont ignorés par git (`.gitignore`) : ils ne doivent pas être commités.
 
 ---
 

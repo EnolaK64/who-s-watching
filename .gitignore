@@ -4,5 +4,9 @@
 **.unison*
 **.uid
 **.import
-exportLinux/opt/monjeu/whosWatching.x86_64
+
+# exports du jeu (publiés dans les releases GitLab)
+*.exe
+*.pck
 *.deb
+*.x86_64
