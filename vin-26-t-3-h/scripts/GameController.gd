@@ -121,7 +121,7 @@ func _applyNightEffects() -> void:
 
 func _onActionChosen(action) -> void:
 	if action is Message:
-		action.setTimeMultiplier(m_player.getTimeMultiplier())
+		action.setTimeMultiplier(m_player.getMessageTimeMultiplier())
 
 	if not checkTime(action.getTimeUsed()):
 		print("Pas assez de temps pour cette action")
