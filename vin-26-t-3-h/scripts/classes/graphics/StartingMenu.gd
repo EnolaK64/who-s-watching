@@ -18,8 +18,23 @@ func _ready() -> void:
 	ButtonHover.apply(btnQuit)
 
 
-# start : on crée la partie puis on passe au menu principal (le bureau avec le bouton play)
+# le tuto ne s'affiche qu'au tout premier démarrer, pas quand on recommence une partie
+static var tutorialShown : bool = false
+
+
+# start : on montre le tuto la première fois, la partie se lance quand il est fermé
 func _onStartPressed() -> void:
+	if tutorialShown:
+		_startGame()
+		return
+	tutorialShown = true
+	var tutorial : Node = preload("res://scenes/TutorialMenu.tscn").instantiate()
+	tutorial.closed.connect(_startGame)
+	add_child(tutorial)
+
+
+# on crée la partie puis on passe au menu principal (le bureau avec le bouton play)
+func _startGame() -> void:
 	# la partie est créée avant le menu pour qu'il puisse lire le jour, l'argent et le temps
 	var game : Node = get_tree().get_first_node_in_group("game")
 	if game == null:
