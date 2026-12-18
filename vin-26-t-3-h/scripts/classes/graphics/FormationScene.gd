@@ -1,12 +1,14 @@
 extends Control
 
-signal trainingChosen(training : Training)
 signal quizFinished(training : Training, answers : Array[int])
 # le joueur a cliqué sur réduire dans la barre du quiz
 signal quizMinimized
 # le quiz réduit est abandonné parce qu'on a lancé une autre formation
 signal minimizedQuizDropped
-signal quizStarted(training : Training)
+# le joueur a payé et le quiz commence, price = prix payé (moitié prix si la formation est déjà acquise)
+signal quizStarted(training : Training, price : float)
+# le joueur ferme le quiz avant la fin : formation achetée mais score de 0
+signal quizAbandoned(training : Training)
 # vrai quand les questions sont à l'écran, faux quand le quiz est fini, fermé ou réduit
 signal quizRunningChanged(running : bool)
 
@@ -43,10 +45,18 @@ func _isOwned(training : Training) -> bool:
 	return training.getTitle() in m_owned
 
 
+# repasser une formation déjà acquise coûte moitié prix
+func _priceOf(training : Training) -> float:
+	return training.getCost() / 2.0 if _isOwned(training) else training.getCost()
+
+
+# le temps (formation + quiz) est le même la première fois et quand on repasse
+func _hoursOf(training : Training) -> float:
+	return training.getTimeUsed() + QUIZ_HOURS
+
+
 func _canUse(training : Training) -> bool:
-	if _isOwned(training):
-		return QUIZ_HOURS <= m_time
-	return training.getCost() <= m_money and training.getTimeUsed() + QUIZ_HOURS <= m_time
+	return _priceOf(training) <= m_money and _hoursOf(training) <= m_time
 	
 @onready var screen : Control = get_node_or_null("FormationScreen")
 @onready var listBack : Control = $FormationScreen/MainView/FormationListBack
@@ -128,9 +138,9 @@ func showTrainings(trainings : Array[Training], money : float = INF, time : floa
 		for child in button.get_children():
 			child.hide()
 		if _isOwned(training):
-			button.text = "%s\nAcquise · refaire le quiz" % training.getTitle()
+			button.text = "%s\nAcquise · repasser : %s € · %s h" % [training.getTitle(), _formatNumber(_priceOf(training)), _formatNumber(_hoursOf(training))]
 		else:
-			button.text = "%s\nCoût : %d € · %d h" % [training.getTitle(), int(training.getCost()), int(training.getDuration())]
+			button.text = "%s\nCoût : %s € · %s h" % [training.getTitle(), _formatNumber(_priceOf(training)), _formatNumber(_hoursOf(training))]
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.custom_minimum_size = Vector2(template.size.x, 80)
 		button.add_theme_font_size_override("font_size", 13)
@@ -166,8 +176,7 @@ func showQuestion(question : Question) -> void:
 
 
 func showScore(score : float, skill : Skill) -> void:
-	if not m_selected.getTitle() in m_owned:
-		m_owned.append(m_selected.getTitle())
+	_markOwned(m_selected)
 	var total : int = m_selected.getQuiz().getQuestionCount()
 	var text : String = "Score : %d / %d (%d %%)" % [int(round(score * total)), total, int(round(score * 100.0))]
 	if skill != null:
@@ -249,23 +258,39 @@ func _select(training : Training) -> void:
 	startButton.disabled = not usable
 	startButton.modulate = Color.WHITE if usable else Color(1, 1, 1, 0.5)
 	var buttonLabel : Label = startButton.get_node("Label")
-	var neededTime : float = QUIZ_HOURS if _isOwned(training) else training.getTimeUsed() + QUIZ_HOURS
-	if _isOwned(training) and usable:
-		buttonLabel.text = "Refaire le quiz (%.1f h)" % QUIZ_HOURS
-	elif usable:
-		buttonLabel.text = "Passer la formation : %d € · %.1f h" % [int(training.getCost()), neededTime]
-	elif not _isOwned(training) and training.getCost() > m_money:
-		buttonLabel.text = "Pas assez d'argent"
+	var price : String = _formatNumber(_priceOf(training))
+	var hours : String = _formatNumber(_hoursOf(training))
+	if usable:
+		var action : String = "Repasser la formation" if _isOwned(training) else "Passer la formation"
+		buttonLabel.text = "%s : %s € · %s h" % [action, price, hours]
+	elif _priceOf(training) > m_money:
+		buttonLabel.text = "Pas assez d'argent (%s € nécessaires)" % price
 	else:
-		buttonLabel.text = "Pas assez de temps (%.1f h nécessaires)" % neededTime
+		buttonLabel.text = "Pas assez de temps (%s h nécessaires)" % hours
 
+
+# 2 -> "2", 2.5 -> "2.5"
+func _formatNumber(value : float) -> String:
+	if is_equal_approx(value, roundf(value)):
+		return str(int(roundf(value)))
+	return "%.1f" % value
+
+# ouvre l'explication de la formation, on ne paye qu'en cliquant sur le bouton du quiz
 func _onStartPressed() -> void:
 	# on lance une autre formation, le quiz qui était réduit est perdu
 	if m_minimizedPopup != null:
+		# déjà payé : il compte comme abandonné
+		if m_quizRunning:
+			_setQuizRunning(false)
+			_markOwned(m_minimizedTraining)
+			quizAbandoned.emit(m_minimizedTraining)
 		m_minimizedPopup = null
 		m_minimizedTraining = null
 		minimizedQuizDropped.emit()
-	trainingChosen.emit(m_selected)
+	quizPopup.hide()
+	backButton.hide()
+	var quizButton : Button = explainBox.get_node("QuizBtn")
+	quizButton.text = "Payer %s € et passer le quiz" % _formatNumber(_priceOf(m_selected))
 	var title : Label = explainBox.get_node("FormName")
 	# on laisse de la place à droite pour les boutons de la barre
 	title.position.x = 150
@@ -279,7 +304,8 @@ func _onStartPressed() -> void:
 func _onQuizStartPressed() -> void:
 	m_answers.clear()
 	m_questionIndex = 0
-	quizStarted.emit(m_selected)
+	# on paye ici, le temps est retiré à la fin du quiz
+	quizStarted.emit(m_selected, _priceOf(m_selected))
 	explainPopup.hide()
 	var questions : Array[Question] = m_selected.getQuiz().getQuestions()
 	if questions.is_empty():
@@ -328,12 +354,28 @@ func restoreQuiz() -> void:
 	m_minimizedTraining = null
 
 
-# fermer le quiz : on l'abandonne et on revient à la liste des formations
+# fermer le quiz : on revient à la liste des formations
+# si le quiz était commencé, la formation est achetée mais avec un score de 0
 func _onQuizClosed() -> void:
 	explainPopup.hide()
 	quizPopup.hide()
-	_setQuizRunning(false)
+	if m_quizRunning:
+		_setQuizRunning(false)
+		_markOwned(m_selected)
+		quizAbandoned.emit(m_selected)
 	_onBackPressed()
+
+
+func _markOwned(training : Training) -> void:
+	if not training.getTitle() in m_owned:
+		m_owned.append(training.getTitle())
+
+
+# formation fermée pendant le quiz (bouton fermer de la fenêtre) : pareil que la croix du quiz
+func _exit_tree() -> void:
+	if m_quizRunning:
+		m_quizRunning = false
+		quizAbandoned.emit(m_minimizedTraining if m_minimizedTraining != null else m_selected)
 
 
 func _setQuizRunning(running : bool) -> void:
@@ -345,16 +387,17 @@ func _runDemo() -> void:
 	var trainings : Array[Training] = []
 	for title in loader.getAllTrainingsTitle():
 		trainings.append(loader.getTrainingDetails(title))
-	trainingChosen.connect(_demoPay)
+	quizStarted.connect(_demoPay)
 	quizFinished.connect(_demoQuizDone)
 	showTrainings(trainings, 500.0, 12.0)
 
 
-func _demoPay(training : Training) -> void:
-	updateResources(m_money - training.getMoneyUsed(), m_time - training.getTimeUsed())
+func _demoPay(_training : Training, price : float) -> void:
+	updateResources(m_money - price, m_time)
 
 
 func _demoQuizDone(training : Training, answers : Array[int]) -> void:
+	updateResources(m_money, m_time - _hoursOf(training))
 	var score : float = training.getQuiz().getScore(answers)
 	showScore(score, training.createSkill(score))
 

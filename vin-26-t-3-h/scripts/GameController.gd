@@ -165,6 +165,8 @@ func _onActionChosen(action) -> void:
 func openStream() -> void:
 	if not _closeOpenedApp():
 		return
+	if _endDayIfNothingToDo():
+		return
 	var roundCount: int = m_loader.getStreamRoundCount()
 	if roundCount == 0:
 		printerr("Aucun sujet de stream")
@@ -182,6 +184,38 @@ func openStream() -> void:
 	m_streamView.liveEnded.connect(m_desktop.setLocked.bind(false))
 	m_streamView.streamFinished.connect(_onStreamFinished)
 	m_desktop.openApp(m_streamView, "Stream")
+
+
+# clic sur stream, messages, mails ou formation alors qu'il ne reste plus assez de temps
+# pour aucune action : on passe au jour suivant au lieu d'ouvrir l'appli
+func _endDayIfNothingToDo() -> bool:
+	if _hasTimeForAnyAction():
+		return false
+	endDay()
+	return true
+
+
+func _hasTimeForAnyAction() -> bool:
+	# stream : un des sujets du prochain stream
+	var roundCount: int = m_loader.getStreamRoundCount()
+	if roundCount > 0:
+		var subjects: Array[Stream] = m_loader.getStreamRound(min(m_streamNumber + 1, roundCount))
+		for stream: Stream in subjects:
+			stream.setTimeMultiplier(m_player.getTimeMultiplier())
+		if _hasEnoughTimeForOneSubject(subjects):
+			return true
+	# messages et mails : un message pas encore répondu
+	for message: Message in m_dailyViewerMessages + m_dailyPartyMessages:
+		message.setTimeMultiplier(m_player.getTimeMultiplier())
+		if not message.isAnswered() and checkTime(message.getTimeUsed()):
+			return true
+	# formation : formation + quiz, et assez d'argent (moitié prix si déjà acquise)
+	for title in m_loader.getAllTrainingsTitle():
+		var training: Training = m_loader.getTrainingDetails(title)
+		var price: float = training.getCost() / 2.0 if _findSkill(training) != null else training.getCost()
+		if checkTime(training.getTimeUsed() + QUIZ_HOURS) and m_player.getMoney() >= price:
+			return true
+	return false
 
 
 # Vrai s'il reste assez de temps pour faire au moins un des sujets
@@ -242,6 +276,8 @@ func _onHomeClicked() -> void:
 func openMessages() -> void:
 	if not _closeOpenedApp():
 		return
+	if _endDayIfNothingToDo():
+		return
 	var view = SceneLoader.getMessagingView(
 		"Messages privés (Viewers)",
 		m_dailyViewerMessages,
@@ -255,6 +291,8 @@ func openMessages() -> void:
 
 func openMails() -> void:
 	if not _closeOpenedApp():
+		return
+	if _endDayIfNothingToDo():
 		return
 	var view = SceneLoader.getMessagingView(
 		"Boîte Mail (Partis & Associations)",
@@ -342,6 +380,8 @@ func openTraining() -> void:
 	if m_desktop.hasMinimizedApp():
 		_restoreMinimizedApp()
 		return
+	if _endDayIfNothingToDo():
+		return
 	var view = load("res://scenes/FormationScene.tscn").instantiate()
 	m_desktop.openApp(view, "Formation")
 	view.quizRunningChanged.connect(m_desktop.setTaskbarLocked)
@@ -362,19 +402,17 @@ func openTraining() -> void:
 			owned.append(training.getTitle())
 	view.setOwned(owned)
 
-	# Achat : seulement si la formation n'est pas déjà acquise
-	view.trainingChosen.connect(func(training : Training) -> void:
-		if _findSkill(training) == null:
-			m_player.useMoney(training.getMoneyUsed())
-			m_player.useTime(training.getTimeUsed())
+	# on paye en lançant le quiz (moitié prix si on repasse la formation)
+	view.quizStarted.connect(func(_training : Training, price : float) -> void:
+		m_player.useMoney(price)
 		view.updateResources(m_player.getMoney(), m_player.getTime()))
-
-	view.quizStarted.connect(func(_training : Training) -> void:
-		m_player.useTime(QUIZ_HOURS)
-		view.updateResources(m_player.getMoney(), m_player.getTime()))
-	# Fin du quiz : nouvelle compétence, ou meilleur score gardé
+	# quiz fermé avant la fin : la formation est achetée mais avec un score de 0
+	view.quizAbandoned.connect(_onQuizAbandoned.bind(view))
+	# Fin du quiz : le temps est retiré maintenant, nouvelle compétence ou meilleur score gardé
 	view.quizFinished.connect(
 		func(training: Training, answers: Array[int]) -> void:
+			m_player.useTime(training.getTimeUsed() + QUIZ_HOURS)
+			view.updateResources(m_player.getMoney(), m_player.getTime())
 			var score: float = training.getQuiz().getScore(answers)
 			var skill: Skill = _giveSkill(training, score)
 			view.showScore(score, skill)
@@ -384,6 +422,18 @@ func openTraining() -> void:
 	)
 
 	view.showTrainings(trainings, m_player.getMoney(), m_player.getTime())
+
+
+func _onQuizAbandoned(training: Training, view) -> void:
+	m_player.useTime(training.getTimeUsed() + QUIZ_HOURS)
+	_giveSkill(training, 0.0)
+	# la partie est peut-être en train d'être supprimée (reset), dans ce cas on ne touche plus à rien
+	if is_queued_for_deletion() or not is_inside_tree():
+		return
+	if is_instance_valid(view) and view.is_inside_tree() and not view.is_queued_for_deletion():
+		view.updateResources(m_player.getMoney(), m_player.getTime())
+	if m_player.getTime() <= 0:
+		endDay()
 
 
 func getCommunity():
