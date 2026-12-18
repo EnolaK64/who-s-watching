@@ -255,7 +255,7 @@
 		"skill": {
 			"name": "Repérage des signaux",
 			"description": "Voit quels viewers sont en train de s'isoler ou de tomber sous l'influence d'autres membres de la communauté.",
-			"effect": "REVEAL_AT_RISK",
+			"effect": "DM_PROTECT",
 			"bonus": 0.5,
 			"timeReduction": 0.2
 		},
@@ -333,7 +333,7 @@
 		"skill": {
 			"name": "Signalement prioritaire",
 			"description": "S'associe à un signaleur de confiance (comme e-Enfance ou Point de contact) pour faire retirer en priorité un contenu dangereux et protéger un viewer avant qu'il ne passe à l'acte.",
-			"effect": "PREVENT_GAME_OVER",
+			"effect": "REPORT_CONTENT",
 			"bonus": 0.5,
 			"timeReduction": 0.2
 		},

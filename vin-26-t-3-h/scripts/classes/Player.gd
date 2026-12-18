@@ -63,8 +63,18 @@ func getEffectMultiplier(effect : Enums.SkillEffect) -> float:
 func getEffectBonus(effect : Enums.SkillEffect) -> float:
 	return getEffectMultiplier(effect) - 1.0
 
-func hasEffect(effect : Enums.SkillEffect) -> bool:
-	return getEffectBonus(effect) > 0.0
+# bonus des messages : DM_IMPACT et DM_PROTECT de la même orientation que la réponse
+func getMessageMultiplier(orientation : Enums.Orientation) -> float:
+	var mult : float = 1.0
+	for skill : Skill in m_skills:
+		var isDm : bool = skill.getEffect() == Enums.SkillEffect.DM_IMPACT or skill.getEffect() == Enums.SkillEffect.DM_PROTECT
+		if isDm and skill.getOrientation() == orientation:
+			mult += skill.getImpactMultiplier() - 1.0
+	return mult
+
+# temps des messages : gain général x serveur privé, jamais moins de la moitié
+func getMessageTimeMultiplier() -> float:
+	return maxf(getTimeMultiplier() * (1.0 - getEffectBonus(Enums.SkillEffect.DM_DURATION)), 0.5)
 
 func getTimeMultiplier() -> float:
 	var mult : float = 1.0

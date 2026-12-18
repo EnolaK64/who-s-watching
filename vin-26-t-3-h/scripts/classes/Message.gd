@@ -69,7 +69,10 @@ func execute(player: Player, community: Community) -> void:
 
 	var chosen: Response = m_responses[m_chosenResponse]
 
-	community.moveViewers(chosen.getImpact())
+	# impact = % des abonnés (1 = 1 %), boosté par les compétences de messages
+	var orientation: Enums.Orientation = Enums.Orientation.RADICALIZE if chosen.getImpact() > 0 else Enums.Orientation.SENSITIZE
+	var moved: float = community.getFollowers() * chosen.getImpact() / 100.0 * player.getMessageMultiplier(orientation)
+	community.moveViewers(roundi(moved))
 
 	if chosen.getMoneyEarned() > 0.0:
 		player.earnMoney(chosen.getMoneyEarned())

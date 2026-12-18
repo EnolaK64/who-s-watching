@@ -3,7 +3,9 @@ extends Action
 
 const DONATION_FACTOR : float = 0.25
 # portée gagnée par stream "abonnés", gardée toute la partie
-const REACH_PER_FOLLOWERS_STREAM : float = 0.05
+const REACH_PER_FOLLOWERS_STREAM : float = 0.02
+# la plateforme cache les chaînes radicales : -50 % de croissance si 100 % radicalisés
+const RADICAL_VISIBILITY_PENALTY : float = 0.5
 
 var m_subject : String
 var m_description : String
@@ -72,6 +74,7 @@ func applyResult(player : Player, community : Community) -> void:
 func preview(player : Player, community : Community) -> StreamResult:
 	var movedViewers : int = _computeMovedViewers(player, community.getFollowers())
 	var growth : float = community.getReach() * player.getEffectMultiplier(Enums.SkillEffect.STREAM_AUDIENCE)
+	growth *= 1.0 - community.getRadicalizationRate() * RADICAL_VISIBILITY_PENALTY
 	var followersChange : int = _computeFollowersChange(community.getDirection(), community.getFollowers(), growth)
 	var donations : float = _computeDonations(player, community.getFollowers() + followersChange)
 	return StreamResult.new(donations, movedViewers, followersChange)

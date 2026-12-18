@@ -41,7 +41,7 @@ func _ready() -> void:
 
 	# Afficher le coût en temps d'une réponse (ex: 1.0 h)
 	if not m_messages.is_empty() and m_player != null:
-		m_messages[0].setTimeMultiplier(m_player.getTimeMultiplier())
+		m_messages[0].setTimeMultiplier(m_player.getMessageTimeMultiplier())
 		costLabel.text = "Coût : %.1f h / réponse" % m_messages[0].getTimeUsed()
 	else:
 		costLabel.text = ""
@@ -98,7 +98,7 @@ func _showConversation(index : int) -> void:
 	# Cas 2 : pas encore répondu -> afficher les 3 choix de réponse
 	replyBubble.visible = false
 	feedbackBox.visible = false
-	msg.setTimeMultiplier(m_player.getTimeMultiplier())
+	msg.setTimeMultiplier(m_player.getMessageTimeMultiplier())
 	var canAfford : bool = m_player.getTime() >= msg.getTimeUsed()
 	statusLabel.visible = not canAfford
 
