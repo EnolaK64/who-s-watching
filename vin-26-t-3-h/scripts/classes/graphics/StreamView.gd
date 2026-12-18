@@ -15,6 +15,7 @@ extends Control
 @onready var donationsLabel : Label = $ResultOverlay/ResultPanel/VBoxContainer/DonationsLabel
 @onready var recapTitle : Label = $ResultOverlay/ResultPanel/VBoxContainer/RecapTitle
 @onready var endButton : Button = $ResultOverlay/ResultPanel/VBoxContainer/EndButton
+@onready var resultPanel : PanelContainer = $ResultOverlay/ResultPanel
 @onready var chatTimer : Timer = $ChatTimer
 @onready var cameraRect : TextureRect = $LivePanel/Screens/Camera/CameraRect
 @onready var cameraLabel : Label = $LivePanel/Screens/Camera/CameraLabel
@@ -93,6 +94,7 @@ func _ready() -> void:
 	chatTimer.timeout.connect(_onChatTick)
 	chatScroll.get_v_scroll_bar().changed.connect(_scrollChatToBottom)
 	endButton.pressed.connect(_onEndPressed)
+	_addResultBar()
 	subjectPanel.visible = true
 	livePanel.visible = false
 	resultOverlay.visible = false
@@ -394,6 +396,32 @@ func showResult(result) -> void:
 	recapTitle.add_theme_font_size_override("font_size", 22)
 	recapTitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	resultOverlay.visible = true
+
+
+# barre de fenêtre en haut du récap, réduire et fermer font comme continuer
+func _addResultBar() -> void:
+	const BAR_HEIGHT : float = 32.0
+	var bar := WindowBar.new()
+	bar.setTitle("Récapitulatif")
+	# coins du haut arrondis comme le récap
+	var barStyle : StyleBoxFlat = bar.get_theme_stylebox("panel").duplicate()
+	barStyle.corner_radius_top_left = 12
+	barStyle.corner_radius_top_right = 12
+	bar.add_theme_stylebox_override("panel", barStyle)
+	bar.minimizeClicked.connect(_onEndPressed)
+	bar.closeClicked.connect(_onEndPressed)
+	resultOverlay.add_child(bar)
+	# on laisse la place à la barre en haut du récap
+	var panelStyle : StyleBoxFlat = resultPanel.get_theme_stylebox("panel").duplicate()
+	panelStyle.content_margin_top += BAR_HEIGHT
+	resultPanel.add_theme_stylebox_override("panel", panelStyle)
+	# la barre suit le récap, qui peut grandir avec son texte
+	var place := func() -> void:
+		bar.position = resultPanel.position
+		bar.size = Vector2(resultPanel.size.x, BAR_HEIGHT)
+	resultPanel.resized.connect(place)
+	resultPanel.item_rect_changed.connect(place)
+	place.call()
 
 
 func _onEndPressed() -> void:
