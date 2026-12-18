@@ -75,88 +75,10 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.93, 0.93, 0.93, 1)
 theme_override_font_sizes/font_size = 18
-text = "Nom Prénom
-Nom Prénom"
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="SpaceGraphismes" type="Control" parent="Panel/Margin/Layout/Scroll/Sections"]
-custom_minimum_size = Vector2(0, 12)
-layout_mode = 2
-
-[node name="lblGraphismesTitle" type="Label" parent="Panel/Margin/Layout/Scroll/Sections"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.23137255, 0.75686276, 0.78431374, 1)
-theme_override_font_sizes/font_size = 22
-text = "Graphismes"
-horizontal_alignment = 1
-
-[node name="lblGraphismesNames" type="Label" parent="Panel/Margin/Layout/Scroll/Sections"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.93, 0.93, 0.93, 1)
-theme_override_font_sizes/font_size = 18
-text = "Nom Prénom
-Nom Prénom"
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="SpaceEncadrement" type="Control" parent="Panel/Margin/Layout/Scroll/Sections"]
-custom_minimum_size = Vector2(0, 12)
-layout_mode = 2
-
-[node name="lblEncadrementTitle" type="Label" parent="Panel/Margin/Layout/Scroll/Sections"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.23137255, 0.75686276, 0.78431374, 1)
-theme_override_font_sizes/font_size = 22
-text = "Encadrement"
-horizontal_alignment = 1
-
-[node name="lblEncadrementNames" type="Label" parent="Panel/Margin/Layout/Scroll/Sections"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.93, 0.93, 0.93, 1)
-theme_override_font_sizes/font_size = 18
-text = "Nom Prénom
-Nom Prénom"
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="SpaceSources" type="Control" parent="Panel/Margin/Layout/Scroll/Sections"]
-custom_minimum_size = Vector2(0, 12)
-layout_mode = 2
-
-[node name="lblSourcesTitle" type="Label" parent="Panel/Margin/Layout/Scroll/Sections"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.23137255, 0.75686276, 0.78431374, 1)
-theme_override_font_sizes/font_size = 22
-text = "Sources et ressources"
-horizontal_alignment = 1
-
-[node name="lblSourcesNames" type="Label" parent="Panel/Margin/Layout/Scroll/Sections"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.93, 0.93, 0.93, 1)
-theme_override_font_sizes/font_size = 18
-text = "Nom Prénom
-Nom Prénom"
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="SpaceRemerciements" type="Control" parent="Panel/Margin/Layout/Scroll/Sections"]
-custom_minimum_size = Vector2(0, 12)
-layout_mode = 2
-
-[node name="lblRemerciementsTitle" type="Label" parent="Panel/Margin/Layout/Scroll/Sections"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.23137255, 0.75686276, 0.78431374, 1)
-theme_override_font_sizes/font_size = 22
-text = "Remerciements"
-horizontal_alignment = 1
-
-[node name="lblRemerciementsNames" type="Label" parent="Panel/Margin/Layout/Scroll/Sections"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.93, 0.93, 0.93, 1)
-theme_override_font_sizes/font_size = 18
-text = "Nom Prénom
-Nom Prénom"
+text = "BIBIT Mohamed
+CHULUUNKHUU Khosgerel
+SAIPHOU Alyxiane
+VASILESCU Kevin"
 horizontal_alignment = 1
 autowrap_mode = 3
 
