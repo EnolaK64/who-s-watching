@@ -46,7 +46,7 @@ anchor_right = 0.7
 anchor_bottom = 0.29
 theme_override_colors/font_color = Color(0.25, 1, 1, 1)
 theme_override_font_sizes/font_size = 90
-text = "NAME"
+text = "Who's Watching ?"
 horizontal_alignment = 1
 vertical_alignment = 1
 

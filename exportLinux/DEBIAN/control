@@ -1,0 +1,9 @@
+Package: monjeu
+Version: 1.0
+Section: games
+Priority: optional
+Architecture: amd64
+Depends: libc6, libgl1
+Maintainer: MeiMei std. 
+Description: Mon super jeu
+ Jeu réalisé avec Godot dans le cadre du BUT.
