@@ -361,7 +361,7 @@ anchor_bottom = 0.87
 offset_left = 5.0
 offset_top = 5.0
 offset_right = -5.0
-offset_bottom = -4.0
+offset_bottom = 11.563721
 mouse_filter = 2
 
 [node name="Home" parent="Screen/AppArea" unique_id=1531634167 instance=ExtResource("10_home")]

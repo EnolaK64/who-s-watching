@@ -93,10 +93,10 @@ offset_bottom = 647.0
 [node name="TextureRect" type="TextureRect" parent="FormationScreen" unique_id=324570446]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.11642051
-anchor_top = 0.20401855
-anchor_right = 0.981755
-anchor_bottom = 0.8531685
+anchor_left = 0.09035621
+anchor_top = 0.16228747
+anchor_right = 0.99739355
+anchor_bottom = 0.97836167
 texture = ExtResource("2_m2hq2")
 expand_mode = 1
 metadata/_edit_use_anchors_ = true
@@ -275,6 +275,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_jy2f2")
 text = "Passer le quiz"
 
 [node name="QuizPopup" type="Panel" parent="FormationScreen" unique_id=411633267]
+visible = false
 layout_mode = 0
 anchor_right = 1.0008688
 anchor_bottom = 1.0015455

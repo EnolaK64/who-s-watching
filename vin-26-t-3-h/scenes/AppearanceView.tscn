@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/classes/graphics/AppearanceView.gd" id="1_appearance"]
+[ext_resource type="Texture2D" uid="uid://c21x25qq6vjyr" path="res://content/scene_assets/FormationScene/bakg.png" id="2_appbg"]
 
 [node name="AppearanceView" type="Control"]
 layout_mode = 3
@@ -10,6 +11,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_appearance")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_appbg")
+expand_mode = 1
 
 [node name="Content" type="VBoxContainer" parent="."]
 layout_mode = 1

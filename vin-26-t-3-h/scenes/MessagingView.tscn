@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dffdkhmff2kro"]
 
 [ext_resource type="Script" uid="uid://ctwkpfqbb2d7f" path="res://scripts/classes/graphics/MessagingView.gd" id="1_msgview"]
+[ext_resource type="Texture2D" uid="uid://c21x25qq6vjyr" path="res://content/scene_assets/FormationScene/bakg.png" id="2_msgbg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_sidebar"]
 content_margin_left = 10.0
@@ -84,6 +85,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_msgview")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1847362051]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_msgbg")
+expand_mode = 1
 
 [node name="RootMargin" type="MarginContainer" parent="." unique_id=585673587]
 layout_mode = 1
