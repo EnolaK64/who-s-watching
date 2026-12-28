@@ -50,14 +50,14 @@ Le détail du jeu (objectifs pédagogiques, genre, actions du joueur, informatio
 
 ## Téléchargement
 
-Tous les fichiers sont sur la **page des releases**, dans la partie *Assets* de la dernière version.
+Tous les fichiers sont sur la **[page des releases](https://github.com/EnolaK64/who-s-watching/releases/latest)**, dans la partie *Assets* de la dernière version.
 
 | Système | Fichier | Type |
 |---|---|---|
-| **Windows** (10 / 11, 64 bits) | `VIN26-T3-H-Windows-Setup.exe` | installateur (recommandé) |
-| **Windows** (10 / 11, 64 bits) | `VIN26-T3-H.exe` | exécutable seul, sans installation |
-| **Linux** (Debian, Ubuntu, Mint…, 64 bits) | `VIN26-T3-H.deb` | paquet à installer (distributions basées sur Debian uniquement) |
-| **Linux** (toutes distributions, 64 bits) | `VIN26-T3-H.x86_64` | exécutable seul, sans installation |
+| **Windows** (10 / 11, 64 bits) | [`VIN26-T3-H-Windows-Setup.exe`](https://github.com/EnolaK64/who-s-watching/releases/latest/download/VIN26-T3-H-Windows-Setup.exe) | installateur (recommandé) |
+| **Windows** (10 / 11, 64 bits) | [`VIN26-T3-H.exe`](https://github.com/EnolaK64/who-s-watching/releases/latest/download/VIN26-T3-H.exe) | exécutable seul, sans installation |
+| **Linux** (Debian, Ubuntu, Mint…, 64 bits) | [`VIN26-T3-H.deb`](https://github.com/EnolaK64/who-s-watching/releases/latest/download/VIN26-T3-H.deb) | paquet à installer (distributions basées sur Debian uniquement) |
+| **Linux** (toutes distributions, 64 bits) | [`VIN26-T3-H.x86_64`](https://github.com/EnolaK64/who-s-watching/releases/latest/download/VIN26-T3-H.x86_64) | exécutable seul, sans installation |
 
 Le code source est dans ce dépôt.
 
@@ -67,7 +67,7 @@ Le code source est dans ce dépôt.
 
 ### Windows (installateur)
 
-1. Télécharger **`VIN26-T3-H-Windows-Setup.exe`** depuis la page des releases.
+1. Télécharger **`VIN26-T3-H-Windows-Setup.exe`** depuis la [page des releases](https://github.com/EnolaK64/who-s-watching/releases/latest).
 2. Double-cliquer dessus.
    - Si Windows affiche « Windows a protégé votre PC » : cliquer sur **Informations complémentaires** puis **Exécuter quand même** (l'application n'est pas signée, c'est normal pour un projet étudiant).
 3. Suivre l'installation (pas besoin de droits administrateur). Le jeu est installé dans `C:\Users\<toi>\AppData\Local\Programs\VIN26-T3-H`.
@@ -77,7 +77,7 @@ Le code source est dans ce dépôt.
 
 ### Windows (exécutable seul, sans installation)
 
-1. Télécharger **`VIN26-T3-H.exe`** depuis la page des releases.
+1. Télécharger **`VIN26-T3-H.exe`** depuis la [page des releases](https://github.com/EnolaK64/who-s-watching/releases/latest).
 2. Le placer où tu veux (bureau, clé USB…) et double-cliquer dessus.
    - Si Windows affiche « Windows a protégé votre PC » : **Informations complémentaires** puis **Exécuter quand même**.
 
@@ -87,7 +87,7 @@ Rien n'est installé : pour supprimer le jeu, il suffit de supprimer le fichier.
 
 Ce paquet ne fonctionne que sur les distributions basées sur Debian. Pour les autres, utiliser l'exécutable seul (section suivante).
 
-1. Télécharger **`VIN26-T3-H.deb`** depuis la page des releases.
+1. Télécharger **`VIN26-T3-H.deb`** depuis la [page des releases](https://github.com/EnolaK64/who-s-watching/releases/latest).
 2. Installer le paquet :
    ```bash
    sudo apt install ./VIN26-T3-H.deb
@@ -101,7 +101,7 @@ Ce paquet ne fonctionne que sur les distributions basées sur Debian. Pour les a
 
 ### Linux (exécutable seul, toutes distributions)
 
-1. Télécharger **`VIN26-T3-H.x86_64`** depuis la page des releases.
+1. Télécharger **`VIN26-T3-H.x86_64`** depuis la [page des releases](https://github.com/EnolaK64/who-s-watching/releases/latest).
 2. Le rendre exécutable puis le lancer :
    ```bash
    chmod +x VIN26-T3-H.x86_64
@@ -117,7 +117,7 @@ Rien n'est installé : pour supprimer le jeu, il suffit de supprimer le fichier.
 
 1. Cloner le dépôt :
    ```bash
-   git clone <url-du-depot>
+   git clone https://github.com/EnolaK64/who-s-watching.git
    ```
 2. Ouvrir Godot, cliquer sur **Importer**, puis sélectionner `vin-26-t-3-h/project.godot`.
 3. Appuyer sur **F5** (ou ▶) pour lancer le jeu.
